@@ -51,12 +51,15 @@ test('企业联系方式和地址与公开配置一致', async () => {
 
 test('询价文件扩展名及限制与源码一致', async () => {
   const contact = await read('src/components/RfqForm.astro');
+  const config = await read('src/lib/rfq-config.mjs');
   const answer = data.items.find(item => item.id === 'QA-031').answer;
   const extensions = contact.match(/accept="([^"]+)"/)?.[1].split(',');
   assert.ok(extensions?.length);
   for (const extension of extensions) assert.ok(answer.includes(extension.slice(1).toUpperCase()));
-  assert.match(contact, /20 \* 1024 \* 1024/);
-  assert.match(answer, /20 MB/);
+  assert.match(contact, /8 \* 1024 \* 1024/);
+  assert.match(config, /RFQ_FILE_LIMIT = 8 \* 1024 \* 1024/);
+  assert.match(config, /file\.size > RFQ_FILE_LIMIT/);
+  assert.match(answer, /8 MB/);
   assert.match(answer, /一个附件/);
   assert.match(answer, /聊天附件限制需按客服系统另行确认/);
 });

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { definePlugin, pluginResponse } from 'emdash';
-import { parseRfqSettings, RFQ_FILE_EXTENSIONS, RFQ_REQUEST_LIMIT, safeRfqSubmission, validateRfqOptions } from '../lib/rfq-config.mjs';
+import { parseRfqSettings, RFQ_REQUEST_LIMIT, safeRfqSubmission, validateRfqAttachment, validateRfqOptions } from '../lib/rfq-config.mjs';
 
 const uploadDirectory = () => path.resolve(process.env.RFQ_PRIVATE_UPLOAD_DIR || './data/private-rfq');
 const submissionStatuses = new Set(['new', 'in_progress', 'quoted', 'closed']);
@@ -147,8 +147,9 @@ export async function handleRfqSubmission(route) {
   let attachment;
   let attachmentPath;
   if (file instanceof File && file.name) {
+    const attachmentValidation = validateRfqAttachment(file);
+    if (!attachmentValidation.ok) return json(400, { ok: false, error: attachmentValidation.error });
     const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
-    if (!RFQ_FILE_EXTENSIONS.has(extension)) return json(400, { ok: false, error: 'UNSUPPORTED_FILE' });
     const directory = uploadDirectory();
     const id = randomUUID();
     const storedName = `${id}.${extension}`;

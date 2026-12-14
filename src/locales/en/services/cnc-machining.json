@@ -116,7 +116,7 @@
           "text_1": "What files can I upload?"
         },
         "1": {
-          "text_1": "Upload one PDF, STEP, STP, IGES, IGS, X_T, DWG, DXF or ZIP file up to 20 MB. Use a ZIP for related drawings and models. A dimensioned drawing, material and quantity help us prepare a useful quotation. You can also start without an attachment."
+          "text_1": "Upload one PDF, STEP, STP, IGES, IGS, X_T, DWG, DXF or ZIP file up to 8 MB. Use a ZIP for related drawings and models. A dimensioned drawing, material and quantity help us prepare a useful quotation. You can also start without an attachment."
         }
       },
       "5": {

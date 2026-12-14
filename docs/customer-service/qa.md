@@ -372,7 +372,7 @@
 
 相似问法：可以传 STEP 或 ZIP 吗？；What file formats and upload size are allowed?
 
-回答：网站 RFQ 一次接受一个附件，支持 PDF、STEP、STP、IGES、IGS、X_T、DWG、DXF、ZIP，界面标注最大 20 MB。多个相关文件可打包为一个 ZIP，仍需满足大小限制，最终还受服务器和安全校验约束。聊天附件限制需按客服系统另行确认。
+回答：网站 RFQ 一次接受一个附件，支持 PDF、STEP、STP、IGES、IGS、X_T、DWG、DXF、ZIP，界面标注最大 8 MB。多个相关文件可打包为一个 ZIP，仍需满足大小限制，最终还受服务器和安全校验约束。聊天附件限制需按客服系统另行确认。
 
 来源：https://belaroprecision.com/contact/ 、https://belaroprecision.com/services/cnc-milling/
 
@@ -382,7 +382,7 @@
 
 分类：询价与上传
 
-相似问法：大于 20 MB 的 CAD 怎么发？；My upload failed or exceeds the size limit.
+相似问法：大于 8 MB 的 CAD 怎么发？；My upload failed or exceeds the size limit.
 
 回答：请先检查格式、文件大小、网络和页面错误提示；多个相关文件可以打包为一个 ZIP，但仍受单附件大小限制。如果仍不能提交，请联系 sales@belaroprecision.com 确认合适的文件传输方式，敏感文件先约定保密安排。
 

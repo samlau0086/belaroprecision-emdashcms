@@ -292,6 +292,7 @@
       "part_details": "零件系列：{part}\n请描述您的零件和项目要求。",
       "one_file": "请选择一个文件。多份图纸请合并为 ZIP 文件。",
       "unsupported_file": "请选择支持的图纸、CAD 或 ZIP 文件。",
+      "file_too_large": "附件不能超过 8 MB，请压缩文件后重试。",
       "request_too_large": "完整 RFQ 请求过大，请减小附件或使用 ZIP。",
       "unavailable": "在线询价暂时不可用，请通过电子邮件联系我们。",
       "submit": "提交询价单",
@@ -657,7 +658,7 @@
     "quote_title_1": "您的图纸。",
     "quote_title_2": "我们的技术评审。",
     "quote_intro": "上传图纸，获取{material}加工技术评审和报价。",
-    "quote_note": "单个文件最大 20 MB；多份图纸和模型请使用 ZIP。材料可用性、工艺范围、文件、价格和预计交期将在报价阶段确认。",
+    "quote_note": "单个文件最大 8 MB；多份图纸和模型请使用 ZIP。材料可用性、工艺范围、文件、价格和预计交期将在报价阶段确认。",
     "contact": "联系 Belaro Precision"
   }
 }

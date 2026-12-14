@@ -126,7 +126,7 @@
       "h2_1": "Your drawing.",
       "h2_2": "Our technical review.",
       "p_1": "Upload your drawing for a carbon and alloy steel machining review and quotation.",
-      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
+      "p_2": "One file up to 8 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
       "a_1": "Contact Belaro Precision"
     }
   },
@@ -285,7 +285,7 @@
       },
       {
         "question": "What files should I send?",
-        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models."
+        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 8 MB, or use a ZIP for related drawings and models."
       },
       {
         "question": "Can you guarantee a standard tolerance or delivery time?",

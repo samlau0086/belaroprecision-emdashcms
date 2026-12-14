@@ -1,4 +1,5 @@
 export const RFQ_REQUEST_LIMIT = 8 * 1024 * 1024;
+export const RFQ_FILE_LIMIT = 8 * 1024 * 1024;
 export const RFQ_FILE_EXTENSIONS = new Set(['pdf', 'step', 'stp', 'iges', 'igs', 'x_t', 'dwg', 'dxf', 'zip']);
 
 const parseJson = value => {
@@ -49,6 +50,7 @@ export function validateRfqOptions(data, settings) {
 
 export function validateRfqAttachment(file) {
   if (!file || !file.name) return { ok: true };
+  if (file.size > RFQ_FILE_LIMIT) return { ok: false, error: 'FILE_TOO_LARGE' };
   const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
   if (!RFQ_FILE_EXTENSIONS.has(extension)) return { ok: false, error: 'UNSUPPORTED_FILE' };
   return { ok: true };

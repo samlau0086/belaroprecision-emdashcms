@@ -186,7 +186,7 @@
           "text_1": "What drawings and files do you need?"
         },
         "1": {
-          "text_1": "A dimensioned PDF drawing and a STEP model, if available, help define the component. Include the revision, material condition, quantity, datums, critical tolerances and finish. Upload one file up to 20 MB, or package related files in a ZIP."
+          "text_1": "A dimensioned PDF drawing and a STEP model, if available, help define the component. Include the revision, material condition, quantity, datums, critical tolerances and finish. Upload one file up to 8 MB, or package related files in a ZIP."
         }
       },
       "2": {
@@ -333,7 +333,7 @@
       "h2_1": "Your drawing.",
       "h2_2": "Our technical review.",
       "p_1": "Upload your drawing for an aluminum machining review and quotation. Include the alloy and temper, quantity, critical dimensions and required finish when available.",
-      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Document availability and delivery timing are confirmed during quotation.",
+      "p_2": "One file up to 8 MB; use a ZIP for multiple drawings and models. Document availability and delivery timing are confirmed during quotation.",
       "a_1": "Contact Belaro Precision"
     }
   }

@@ -53,7 +53,7 @@ const orders: MaterialSection = {
   ], link: ['/services/production/', 'Explore OEM production'],
 };
 const commonFaqs: [string, string][] = [
-  ['What files should I send?', 'Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models.'],
+  ['What files should I send?', 'Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 8 MB, or use a ZIP for related drawings and models.'],
   ['Can you guarantee a standard tolerance or delivery time?', 'Tolerance feasibility, inspection methods, price and estimated lead time are confirmed for the specific drawing, material, quantity and processing route. No blanket machining tolerance or fixed delivery time applies to every part.'],
   ['How are surface finishing, price and lead time confirmed?', 'Include the required finish, appearance, masking and after-finishing dimensions in the RFQ. Any finishing route is reviewed for the specific material and supplier availability. Price and estimated lead time depend on material procurement, geometry, quantity, machining, inspection and finishing scope, and are confirmed after technical review.'],
   ['Are small quantities and material documents available?', 'There is no fixed MOQ. Request material records, dimensional reports or other documents in the RFQ. Availability, traceability, inspection coverage and cost must be agreed before order acceptance; documents are not automatically included.'],

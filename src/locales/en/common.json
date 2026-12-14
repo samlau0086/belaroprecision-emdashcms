@@ -292,6 +292,7 @@
       "part_details": "Part family: {part}\nPlease describe your component and project requirements.",
       "one_file": "Please select one file. Combine multiple drawings in a ZIP file.",
       "unsupported_file": "Please choose a supported drawing, CAD or ZIP file.",
+      "file_too_large": "The attachment must be 8 MB or smaller. Please compress the file and try again.",
       "request_too_large": "The complete RFQ request is too large. Please use a smaller attachment or ZIP.",
       "unavailable": "Online enquiries are temporarily unavailable. Please contact us by email.",
       "submit": "Submit RFQ",
@@ -657,7 +658,7 @@
     "quote_title_1": "Your drawing.",
     "quote_title_2": "Our technical review.",
     "quote_intro": "Upload your drawing for a {material} machining review and quotation.",
-    "quote_note": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
+    "quote_note": "One file up to 8 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
     "contact": "Contact Belaro Precision"
   }
 }

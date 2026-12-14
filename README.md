@@ -178,7 +178,7 @@ About 车间图库的五轴图片按用户要求恢复为 `src/assets/images/abo
 
 `/materials/aluminum-cnc-machining/` 按九个章节组织英文内容，使用现有本地图片、Astro Image 优化、共享导航及 `RfqForm.astro`，报价按钮指向页内 `#rfq-form`。Materials 导航分组现提供 Aluminum、Stainless Steel、Brass、Carbon & Alloy Steel、Titanium 与 Engineering Plastics 六个子项，分组链接仍直接进入铝合金页；未新增空的材料总览页。新路由由既有构建流程自动纳入 sitemap 与 Agent Markdown。
 
-6061、6082、7075 沿用现有询价选项，仅作为待评审牌号，不宣称实时库存或保证可采购。材料状态、加工适用性、公差、检验文件与交期按项目确认；Anodizing、bead blasting、polishing 作为外协评审请求，不承诺默认供应或自有设备。代表性零件图片不证明具体材质或客户案例。上传字段、20 MB 单文件限制和后台映射沿用现有询价流程，没有新增依赖、环境变量或后台配置。浏览器回归命令为 `node --test tests/aluminum-cnc-machining.test.mjs`，须先执行 `npm run build`；浏览器运行环境仍遵循第 10 节现有说明。
+6061、6082、7075 沿用现有询价选项，仅作为待评审牌号，不宣称实时库存或保证可采购。材料状态、加工适用性、公差、检验文件与交期按项目确认；Anodizing、bead blasting、polishing 作为外协评审请求，不承诺默认供应或自有设备。代表性零件图片不证明具体材质或客户案例。上传字段、8 MB 单文件限制和后台映射沿用现有询价流程，没有新增依赖、环境变量或后台配置。浏览器回归命令为 `node --test tests/aluminum-cnc-machining.test.mjs`，须先执行 `npm run build`；浏览器运行环境仍遵循第 10 节现有说明。
 
 ### Stainless Steel CNC Machining 材料页
 
@@ -257,7 +257,7 @@ Services 配图修复验证：`npm run build` 完成 21 页构建；`node --test
 
 `/services/cnc-machining/` 面向综合 CNC 加工询价，页头、首屏及中段主要报价按钮均指向本页 `#rfq-form`，无需跳转 Contact。页面使用现有本地图片、公开公司信息及代表性零件，不添加未经核实的认证、客户评价、固定公差或交期承诺。页头桌面/移动菜单、页脚和 Capabilities 总览提供该页面入口。
 
-`src/components/RfqForm.astro` 由新页面与 Contact 共同使用，包含原有字段、折叠选填信息、单附件（最大 20 MB）、Turnstile、异常处理及防重复提交逻辑。所有必填项和后台字段映射保持不变，没有新增依赖、环境变量或后台字段。广告归因继续遵守现有广告偏好，仅在获准后保存并提交 `gclid` / `gbraid` / `wbraid`；`generate_lead` 仅在后台确认保存条目后发送，不将 CTA 点击、表单展开、提交按钮点击或验证失败计为询价成功。
+`src/components/RfqForm.astro` 由新页面与 Contact 共同使用，包含原有字段、折叠选填信息、单附件（最大 8 MB）、Turnstile、异常处理及防重复提交逻辑。所有必填项和后台字段映射保持不变，没有新增依赖、环境变量或后台字段。广告归因继续遵守现有广告偏好，仅在获准后保存并提交 `gclid` / `gbraid` / `wbraid`；`generate_lead` 仅在后台确认保存条目后发送，不将 CTA 点击、表单展开、提交按钮点击或验证失败计为询价成功。
 
 Google Ads 的 Final URL 可在正式部署并验收后设置为 `https://belaroprecision.com/services/cnc-machining/`。广告文案应与综合加工服务匹配；仅投放铣削或车削时仍可使用对应详情页。网站代码不会自动创建或修改广告系列、预算、GTM 标签或 Google Ads 转化操作，也不保证广告审核或转化率。投放前需在正式域名验收 GraphQL、附件、Turnstile、广告偏好与后台收件，并通过 GTM / GA4 / Google Ads 核对成功事件及去重；不要同时把按钮点击或另一套相同成功事件设为主要转化。
 
@@ -273,7 +273,7 @@ Google Ads 的 Final URL 可在正式部署并验收后设置为 `https://belaro
 
 2026 年 11 月 24 日，`/machined-parts/`、`/industries/`、`/quality/`、`/services/`、`/services/cnc-turning/`、`/services/secondary-processes/` 和 `/services/production/` 新增页内 RFQ。这七页通过 `src/components/RfqSection.astro` 复用已有 `RfqForm.astro` 和双栏响应式布局；六个 Materials 页面保留已有表单，不重复添加。
 
-上述页面的页头、页脚和通用报价按钮定位本页 `#rfq-form`；CNC Turning 默认选择 CNC Turning，客户仍可手动修改。Machined Parts 分类链接及 Services 铣削、车削专用报价链接保留 Contact 参数预填流程。材料页的 Contact Belaro 仍可打开联系方式页面。表单字段、单附件 20 MB 限制、Turnstile、GraphQL、联系信息恢复及成功转化逻辑保持不变，无新增依赖、环境变量或后台字段。
+上述页面的页头、页脚和通用报价按钮定位本页 `#rfq-form`；CNC Turning 默认选择 CNC Turning，客户仍可手动修改。Machined Parts 分类链接及 Services 铣削、车削专用报价链接保留 Contact 参数预填流程。材料页的 Contact Belaro 仍可打开联系方式页面。表单字段、单附件 8 MB 限制、Turnstile、GraphQL、联系信息恢复及成功转化逻辑保持不变，无新增依赖、环境变量或后台字段。
 
 ## 5. 环境要求、安装与启动
 
