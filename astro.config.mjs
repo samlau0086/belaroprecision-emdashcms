@@ -92,7 +92,17 @@ export default defineConfig({
         '@tiptap/suggestion',
       ],
     },
-    resolve: { dedupe: ['@tiptap/core', '@tiptap/pm', 'prosemirror-state', 'prosemirror-view', 'prosemirror-model'] },
+    resolve: {
+      dedupe: [
+        'react',
+        'react-dom',
+        '@tiptap/core',
+        '@tiptap/pm',
+        'prosemirror-state',
+        'prosemirror-view',
+        'prosemirror-model',
+      ],
+    },
   },
   security: {
     allowedDomains: [

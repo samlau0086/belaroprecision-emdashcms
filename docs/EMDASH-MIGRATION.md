@@ -159,7 +159,7 @@ npx emdash secrets generate
 
 ## 历史内容迁移（2026-12-14）
 
-已使用 `migration/wordpress-export.xml` 完成本机数据库导入：7 篇已发布文章（英文 4 篇、中文 3 篇）、3 组原生翻译关联、15 个独立本地媒体（对应 30 条 WordPress 附件记录）。11 个旧页面保存在非路由集合 `wordpress_archive`，其中 9 个保持发布状态、2 个保持草稿；另有 15 条草稿媒体目录记录。存档发布状态不代表提供原 WordPress 页面路由。
+已使用 `migration/wordpress-export.xml` 完成本机数据库导入：7 篇已发布文章（英文 4 篇、中文 3 篇）、3 组原生翻译关联、15 个独立本地媒体（对应 30 条 WordPress 附件记录）。导入期间产生的 26 条 `wordpress_archive` 历史存档记录已在 2026-12-14 清空回收站并永久删除，非路由集合也已移除；存档不会提供原 WordPress 页面路由。
 
 原始文章元数据保存在 `wordpress_source`，原发布日期保存在 `source_published_at`，前端优先展示原日期。文章正文和封面使用 EmDash Portable Text 和媒体组件，支持原生编辑。旧文章组件的 WordPress 客户端查询、评论及投票脚本已移除，评论继续使用 EmDash 原生组件。详情见 [历史内容与清理记录](CONTENT-MIGRATION.md)。
 
