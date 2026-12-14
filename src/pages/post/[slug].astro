@@ -1,0 +1,8 @@
+---
+import BlogArticle from '../../components/BlogArticle.astro';
+import { blogPostProps } from '../../lib/blog-routes';
+export const prerender = false;
+const { post, locale, alternates } = await blogPostProps(Astro.params.slug || '', 'en-us');
+if (!post) return Astro.redirect('/404');
+---
+<BlogArticle post={post} locale={locale} alternates={alternates} />

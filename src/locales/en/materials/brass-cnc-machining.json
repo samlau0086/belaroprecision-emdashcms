@@ -1,0 +1,342 @@
+{
+  "data": {
+    "parts": {
+      "0": {
+        "title": {
+          "title_1": "Threaded connectors"
+        },
+        "alt": {
+          "alt_1": "Brass threaded adapter with machined hex flats"
+        },
+        "text": {
+          "text_1": "Threads, shoulders and mating faces reviewed against the drawing and assembly requirements."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Flanged bushings"
+        },
+        "alt": {
+          "alt_1": "Brass flanged bushing with a stepped bore"
+        },
+        "text": {
+          "text_1": "Bores, flanges and bearing interfaces reviewed for fit, wall thickness and inspection access."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Custom threaded inserts"
+        },
+        "alt": {
+          "alt_1": "Brass custom threaded insert body"
+        },
+        "text": {
+          "text_1": "Custom bodies and inserts with internal threads, bores and locating features defined by the drawing."
+        }
+      }
+    },
+    "processes": {
+      "0": {
+        "0": {
+          "text_1": "CNC Turning"
+        },
+        "1": {
+          "text_1": "Diameters, shoulders, bores and threads for rotational brass components."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "3-Axis Milling"
+        },
+        "1": {
+          "text_1": "Wrench flats, pockets, holes and accessible prismatic features."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "3+2-Axis Milling"
+        },
+        "1": {
+          "text_1": "Fixed-angle positioning for inclined and multi-side features; rotary axes remain stationary during cutting."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "Simultaneous 5-Axis"
+        },
+        "1": {
+          "text_1": "Coordinated linear and rotary motion for contoured interfaces where the drawing supports the route."
+        }
+      }
+    },
+    "finishes": {
+      "0": {
+        "title": {
+          "title_1": "Plating review"
+        },
+        "alt": {
+          "alt_1": "Brass adapter shown with a silver-tone coating concept"
+        },
+        "text": {
+          "text_1": "Illustrative finish. Specify the coating, masking, thickness and post-finish dimensions for review."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Polishing"
+        },
+        "alt": {
+          "alt_1": "Polished brass instrument collar"
+        },
+        "text": {
+          "text_1": "Define cosmetic surfaces, edge treatment and acceptance lighting. Final appearance depends on the specified process and alloy."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Final fit inspection"
+        },
+        "alt": {
+          "alt_1": "Coated brass connector during final fit inspection"
+        },
+        "text": {
+          "text_1": "After-treatment fit and appearance are checked against the agreed drawing and acceptance criteria."
+        }
+      }
+    }
+  },
+  "content": {
+    "material_hero": {
+      "image": {
+        "alt_1": "Brass machined connectors arranged for inspection"
+      },
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Materials",
+      "span_1": "Brass CNC Machining",
+      "span_2": "BRASS CNC MACHINING",
+      "a_3": "Request a Quote"
+    },
+    "page": {
+      "nav": {
+        "aria_label_1": "Page sections"
+      },
+      "a_1": "FAQ",
+      "a_2": "Request a Quote"
+    },
+    "capabilities": {
+      "span_1": "01 / CAPABILITIES",
+      "a_1": "Explore CNC capabilities",
+      "image": {
+        "alt_1": "Brass machined port body with threaded and milled features"
+      }
+    },
+    "grades": {
+      "span_1": "02 / MATERIAL SELECTION",
+      "span_2": "BRASS"
+    },
+    "components": {
+      "span_1": "03 / COMPONENT TYPES"
+    },
+    "processes": {
+      "span_1": "04 / MACHINING ROUTES"
+    },
+    "quality": {
+      "span_1": "05 / INSPECTION",
+      "image": {
+        "alt_1": "Thread gauge inspection of a brass connector"
+      }
+    },
+    "finishing": {
+      "span_1": "06 / FINISHING REQUIREMENTS",
+      "p_1": "Images illustrate finishing options. Plating, polishing, supplier availability, masking and final dimensions are reviewed for each project."
+    },
+    "production": {
+      "span_1": "07 / ORDER PLANNING",
+      "image": {
+        "alt_1": "Small batch of brass threaded adapters in protective packing"
+      }
+    },
+    "faq": {
+      "span_1": "08 / BEFORE YOU ENQUIRE",
+      "h2_1": "Frequently Asked Questions"
+    },
+    "quote": {
+      "span_1": "09 / REQUEST A QUOTE",
+      "h2_1": "Your drawing.",
+      "h2_2": "Our technical review.",
+      "p_1": "Upload your drawing for a brass machining review and quotation.",
+      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
+      "a_1": "Contact Belaro Precision"
+    }
+  },
+  "material": {
+    "name": "Brass",
+    "title": "Precision Brass CNC Machining for OEM Components",
+    "description": "Drawing-based brass CNC turning and milling for connectors, bushings and threaded components. Review C360, lead requirements, interfaces, plating and inspection.",
+    "intro": "Drawing-based brass connectors, bushings and threaded components for industrial assemblies. Start with the alloy specification and the interfaces that control fit and function.",
+    "rfq": "Include the brass alloy and temper, lead restrictions, thread and sealing details, quantity, plating requirements and required inspection records.",
+    "sections": {
+      "capabilities": {
+        "title": "Brass Machining Capabilities",
+        "intro": "Drawing-based CNC milling and turning for brass components, with the alloy, geometry and functional interfaces reviewed before production.",
+        "items": [
+          {
+            "title": "Milled & turned features",
+            "text": "Faces, pockets, slots, stepped diameters, bores and grooves for custom OEM parts."
+          },
+          {
+            "title": "Precision interfaces",
+            "text": "Hole positions, internal and external threads, sealing seats and mating surfaces reviewed against drawing datums and acceptance requirements."
+          },
+          {
+            "title": "Complex geometry & small edges",
+            "text": "Cross-holes, thin sections and multi-side features reviewed for workholding, tool access and burr removal at intersecting passages."
+          }
+        ],
+        "link_label": "Explore CNC capabilities"
+      },
+      "grades": {
+        "title": "Brass Grades",
+        "intro": "C360 is an enquiry option in our material selector. Exact standard, temper, procurement and suitability are confirmed for each project; no substitution is assumed.",
+        "items": [
+          {
+            "title": "C360 / C36000",
+            "text": "A leaded free-cutting brass. Specify the governing material standard and condition rather than using “brass” as the complete purchase specification."
+          },
+          {
+            "title": "Lead restrictions & alternatives",
+            "text": "If lead content is restricted, state the permitted composition and application requirements. Request a specific alternative for procurement and machining review; C360 must not be treated as a lead-free grade."
+          },
+          {
+            "title": "Service environment",
+            "text": "Identify fluid contact, operating conditions and any electrical, drinking-water or other compliance requirements. Suitability and supporting documentation require separate agreement."
+          }
+        ]
+      },
+      "components": {
+        "title": "Typical Brass Components",
+        "intro": "Explore illustrated component families for drawing-based enquiries.",
+        "items": [
+          {
+            "title": "Connectors & threaded adapters",
+            "text": "Internal and external threads, ports, wrench flats and seating faces. Specify thread standard, engagement, sealing geometry and any leak-test requirement."
+          },
+          {
+            "title": "Bushings & sleeves",
+            "text": "Concentric bores, shoulders, grooves and mating diameters. Mark fit, wall thickness and surface requirements."
+          },
+          {
+            "title": "Custom inserts & small bodies",
+            "text": "Turned profiles, cross-holes, milled flats and mounting features. Identify small edges and passages where burrs could affect assembly."
+          }
+        ],
+        "link_label": "Browse representative part families"
+      },
+      "processes": {
+        "title": "CNC Machining Processes",
+        "intro": "The route combines the required rotational and prismatic features, with tool access, workholding and inspection reviewed from the drawing.",
+        "items": [
+          {
+            "title": "CNC Turning",
+            "text": "Diameters, bores, grooves and threads reviewed together with thread runouts, locating datums and thin sections."
+          },
+          {
+            "title": "CNC Milling / 3-Axis",
+            "text": "Accessible faces, flats, slots, cross-holes and hole patterns for prismatic brass features."
+          },
+          {
+            "title": "3+2-Axis Milling",
+            "text": "Fixed-angle positioning for inclined and multi-side features, with the rotary axes stationary during cutting."
+          },
+          {
+            "title": "Simultaneous 5-Axis",
+            "text": "Coordinated linear and rotary motion for complex surfaces and multi-directional tool access, where suitable for the drawing."
+          }
+        ],
+        "link_label": "Explore CNC turning"
+      },
+      "quality": {
+        "title": "Tolerances & Quality Control",
+        "intro": "Identify the features that determine assembly and service performance. Tolerances and measurement scope are agreed per drawing.",
+        "items": [
+          {
+            "title": "Dimensional acceptance",
+            "text": "Define datums, concentricity or runout requirements, bore fits, thread gauges and surface requirements. Request first-part or batch reports when needed."
+          },
+          {
+            "title": "Functional checks",
+            "text": "Specify any leak, cleanliness, conductivity or assembly check separately. These tests are not automatically included in a dimensional inspection."
+          },
+          {
+            "title": "Burrs & sealing edges",
+            "text": "Define edge breaks, intersecting-hole access, clean passages and sealing surfaces. Agree visual and functional acceptance rather than leaving edge treatment unspecified."
+          }
+        ],
+        "link_label": "Review quality requirements"
+      },
+      "finishing": {
+        "title": "Surface Finishing",
+        "intro": "Plating, polishing or other finishing requests are reviewed through the supplier network. Availability, compatibility and inspection scope are confirmed before order acceptance.",
+        "items": [
+          {
+            "title": "Plating specification",
+            "text": "State the coating system, thickness, appearance and documentation requirements. Mark masking areas, threads and electrical or sealing contact surfaces."
+          },
+          {
+            "title": "Polishing & appearance",
+            "text": "Identify cosmetic faces, target roughness or reference appearance and edge requirements. Confirm the preparation and treatment route before order acceptance."
+          },
+          {
+            "title": "After-treatment fit",
+            "text": "Indicate whether dimensions and thread acceptance apply before or after treatment. Include cosmetic reference samples where appearance matters."
+          }
+        ],
+        "link_label": "Discuss secondary processes"
+      },
+      "production": {
+        "title": "Production & Orders",
+        "intro": "Initial parts, low-volume batches and repeat production are reviewed against your drawing. There is no fixed MOQ; order suitability, price and estimated lead time are confirmed after technical review.",
+        "items": [
+          {
+            "title": "First order",
+            "text": "Share the controlled drawing revision, quantity, material specification, critical features and required documents. Agree the first-part approval and inspection scope before production."
+          },
+          {
+            "title": "Repeat production",
+            "text": "Identify drawing changes, annual demand and batch quantities. Material availability and delivery timing are reviewed for each order, not assumed from a previous quotation."
+          }
+        ],
+        "link_label": "Explore OEM production"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Is C360 lead-free?",
+        "answer": "No. C360 / C36000 is a leaded brass. If your application restricts lead, provide the governing requirements and an approved material specification for review. No lead-free substitution or compliance claim is automatic."
+      },
+      {
+        "question": "Can brass parts be supplied plated?",
+        "answer": "Submit the coating specification, thickness, masking, target appearance and final dimensional requirements. Supplier availability, compatibility and cost are confirmed during quotation."
+      },
+      {
+        "question": "What files should I send?",
+        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models."
+      },
+      {
+        "question": "Can you guarantee a standard tolerance or delivery time?",
+        "answer": "Tolerance feasibility, inspection methods, price and estimated lead time are confirmed for the specific drawing, material, quantity and processing route. No blanket machining tolerance or fixed delivery time applies to every part."
+      },
+      {
+        "question": "How are surface finishing, price and lead time confirmed?",
+        "answer": "Include the required finish, appearance, masking and after-finishing dimensions in the RFQ. Any finishing route is reviewed for the specific material and supplier availability. Price and estimated lead time depend on material procurement, geometry, quantity, machining, inspection and finishing scope, and are confirmed after technical review."
+      },
+      {
+        "question": "Are small quantities and material documents available?",
+        "answer": "There is no fixed MOQ. Request material records, dimensional reports or other documents in the RFQ. Availability, traceability, inspection coverage and cost must be agreed before order acceptance; documents are not automatically included."
+      }
+    ]
+  }
+}

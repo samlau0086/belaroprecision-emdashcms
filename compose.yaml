@@ -1,0 +1,24 @@
+services:
+  web:
+    image: ${BELARO_IMAGE:?请设置 BELARO_IMAGE}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      EMDASH_SITE_URL: ${EMDASH_SITE_URL:-https://belaroprecision.com}
+      EMDASH_DATABASE_URL: file:/app/data/emdash.db
+      EMDASH_ENCRYPTION_KEY: ${EMDASH_ENCRYPTION_KEY:-}
+      BELARO_RFQ_NOTIFICATION_TO: ${BELARO_RFQ_NOTIFICATION_TO:-}
+    volumes:
+      - emdash-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  emdash-data:

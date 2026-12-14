@@ -1,0 +1,164 @@
+{
+  "data": {
+    "turning_parts": {
+      "text_1": "CNC Turning"
+    },
+    "review_items": {
+      "0": {
+        "title": {
+          "title_1": "Diameter fits & shoulders"
+        },
+        "text": {
+          "text_1": "Mark bearing seats, mating diameters, shoulders and the dimensions that control assembly or movement."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Runout & concentricity"
+        },
+        "text": {
+          "text_1": "Identify rotating features, datum references and any runout or concentricity requirements that affect function."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Threads & interfaces"
+        },
+        "text": {
+          "text_1": "Specify thread standards, internal or external threads, chamfers and the interfaces that must mate with other parts."
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Quantity & repeat orders"
+        },
+        "text": {
+          "text_1": "Provide the initial quantity, target delivery and expected repeat demand so the production route can be reviewed."
+        }
+      }
+    },
+    "review_images": {
+      "0": {
+        "alt": {
+          "alt_1": "Bearing seat and shoulder features on a stepped shaft"
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "Dial-indicator setup for checking a shaft surface"
+        }
+      },
+      "2": {
+        "alt": {
+          "alt_1": "External thread and end-face features on a machined connector"
+        }
+      },
+      "3": {
+        "alt": {
+          "alt_1": "Small batch of individually foam-wrapped threaded connectors in a divided carton"
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "CNC Turning Services for Custom OEM Parts",
+        "description_1": "Drawing-based CNC turning for OEM shafts, bushings, sleeves and connectors. Share your material, tolerances and batch requirements with Belaro Precision."
+      },
+      "secondary_process_support": {
+        "image_alt_1": "Stepped shaft with contrasting journal and shoulder textures on a V-shaped support",
+        "title_1": "Complete the route beyond turning",
+        "text_1": "Where turned components also require grinding, heat treatment or surface finishing, Belaro Precision can coordinate the specified secondary process through its Dongguan and Shenzhen supplier network."
+      },
+      "rfq_section": {
+        "description_1": "Share your turned component drawing, material, quantity, diameter fits, threads and runout requirements."
+      }
+    },
+    "page_hero": {
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Capabilities",
+      "span_1": "CNC Turning",
+      "span_2": "CNC TURNING / OEM COMPONENTS",
+      "h1_1": "Rotational parts.",
+      "em_1": "Made to your drawing.",
+      "p_1": "Drawing-based turning for shafts, bushings, sleeves and connectors used in industrial assemblies. Start with the dimensions and interfaces that control fit.",
+      "a_3": "Request a Turning Quote",
+      "a_4": "Explore turned parts",
+      "process_image": {
+        "alt_1": "CNC turning tool machining a stepped shaft"
+      }
+    },
+    "turned_parts": {
+      "span_1": "PARTS WITH A PURPOSE",
+      "h2_1": "From bearing seats",
+      "em_1": "to fitted interfaces.",
+      "p_1": "Explore typical turned part families for industrial OEM applications. These representative images describe component types; suitability is assessed against your drawing and actual process capability.",
+      "span_2": "REPRESENTATIVE PART",
+      "a_1": "Explore this part family"
+    },
+    "drawing_review": {
+      "section_heading": {
+        "eyebrow_1": "ENGINEERING REQUIREMENTS",
+        "title_1": "A useful quote starts with the right details",
+        "text_1": "A rotational profile alone does not define a production component. Include the requirements that control fit, function and inspection."
+      },
+      "process_image": {
+        "alt_1": "Turning tool approaching a stepped shaft shoulder"
+      },
+      "span_1": "/ REVIEW",
+      "strong_1": "Confirm capability against your drawing.",
+      "p_1": "Diameter, length, geometry, material, tolerances, inspection documents and lead time are reviewed per project. This page does not specify guaranteed machining limits or a universal tolerance.",
+      "a_1": "Our quality approach"
+    },
+    "section": {
+      "process_image": {
+        "alt_1": "Sleeve with contrasting outer and functional surfaces"
+      },
+      "section_heading": {
+        "eyebrow_1": "MATERIAL & FINISH",
+        "title_1": "Specify the result your component needs",
+        "text_1": "Tell us what the part is made from and how its functional surfaces must perform. Material availability and finishing scope are confirmed in the quotation.",
+        "eyebrow_2": "FROM RFQ TO PRODUCTION",
+        "title_2": "Align the requirements before cutting begins",
+        "eyebrow_3": "BEFORE YOU ENQUIRE",
+        "title_3": "CNC turning questions"
+      },
+      "dt_1": "Material specification",
+      "dd_1": "Exact grade or standard, temper or condition, and any material documentation required.",
+      "dt_2": "Functional surfaces",
+      "dd_2": "Bearing seats, mating diameters, fits, edge breaks and surface finish callouts.",
+      "dt_3": "Threads and treatment",
+      "dd_3": "Thread standard, coating or treatment specification, masking areas and dimensions to verify after finishing.",
+      "dt_4": "Inspection records",
+      "dd_4": "Critical characteristics, measurement criteria and requested inspection documentation.",
+      "h3_1": "Share the drawing",
+      "p_1": "Send a dimensioned PDF, a 3D model if available, material grade, quantity and target delivery.",
+      "h3_2": "Review the details",
+      "p_2": "Clarify critical diameters, threads, inspection needs, feasibility and commercial scope.",
+      "h3_3": "Confirm the order",
+      "p_3": "Agree the drawing revision, specifications, quantity and delivery arrangements before production.",
+      "a_1": "Low-volume production approach",
+      "summary_1": "What files should I send for a turning quote?",
+      "p_4": "A dimensioned PDF drawing and, where available, a STEP model are a useful starting point. Include the revision, material grade, quantity, critical fits and target delivery. Related files can be packaged in a ZIP.",
+      "summary_2": "Can you review shafts, sleeves and bushings?",
+      "p_5": "Yes, enquiries can be reviewed for rotational components such as stepped shafts, sleeves, bushings and adapters. Suitability depends on the drawing and agreed requirements.",
+      "summary_3": "What should I specify for a bearing seat?",
+      "p_6": "Include the diameter, tolerance or fit, surface finish, datum reference and any runout or concentricity requirement. Final feasibility is confirmed during quotation.",
+      "summary_4": "Can you produce threaded components?",
+      "p_7": "List the thread standard, size, class or fit and whether the feature is internal or external. Thread scope and inspection requirements are reviewed per project.",
+      "summary_5": "What if my component needs both turning and milling?",
+      "p_8": "Send the complete drawing and describe the critical interfaces. Select “Not sure — please review” in the RFQ form if the required process is unclear."
+    },
+    "cta_section": {
+      "span_1": "YOUR NEXT TURNED COMPONENT",
+      "h2_1": "Let’s review",
+      "em_1": "your drawing.",
+      "p_1": "Share the component, material and batch requirements. Start a focused conversation about your turning project.",
+      "a_1": "Request a Turning Quote"
+    }
+  }
+}

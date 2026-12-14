@@ -1,0 +1,96 @@
+---
+import { getDb } from 'emdash/runtime';
+import { commentTree } from '../lib/comment-tree.mjs';
+import { listComments } from '../lib/comments-server.mjs';
+import BlogComment from './BlogComment.astro';
+
+const { contentId, locale = 'en-us' } = Astro.props;
+const zh = locale === 'zh-cn';
+const labels = zh ? {
+  reply: '回复', up: '赞同', down: '反对', replying: '正在回复：', cancel: '取消回复',
+  submit: '提交评论', submitting: '正在提交…', pending: '评论已提交，审核后显示。',
+  published: '评论已发布。', error: '操作失败，请稍后重试。', limited: '操作过于频繁，请在 10 分钟后重试。',
+  load: '加载更多评论', loading: '正在加载…', empty: '暂无评论，欢迎参与讨论。',
+  loadError: '评论加载失败，请重试。', voteError: '投票失败，请重试。',
+} : {
+  reply: 'Reply', up: 'Upvote', down: 'Downvote', replying: 'Replying to: ', cancel: 'Cancel reply',
+  submit: 'Post comment', submitting: 'Submitting...', pending: 'Comment submitted for review.',
+  published: 'Comment published.', error: 'Something went wrong. Please try again.',
+  limited: 'Too many requests. Please try again in 10 minutes.',
+  load: 'Load more comments', loading: 'Loading...', empty: 'No comments yet. Start the conversation.',
+  loadError: 'Comments could not load. Please try again.', voteError: 'Vote failed. Please try again.',
+};
+const db = await getDb();
+const settings = await db.selectFrom('_emdash_collections')
+  .select(['comments_enabled', 'comments_closed_after_days']).where('slug', '=', 'posts').executeTakeFirst();
+const post = await db.selectFrom('ec_posts').select(['published_at', 'status', 'deleted_at']).where('id', '=', contentId).executeTakeFirst();
+const enabled = !!settings?.comments_enabled && post?.status === 'published' && !post?.deleted_at;
+const closes = post?.published_at && settings?.comments_closed_after_days > 0
+  ? new Date(post.published_at).getTime() + settings.comments_closed_after_days * 86400000 : Infinity;
+const closed = Date.now() > closes;
+const { items, total } = enabled ? await listComments(db, contentId, null) : { items: [], total: 0 };
+const user = Astro.locals.user;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+{enabled && <div class="blog-comments" data-blog-comments data-content-id={contentId} data-locale={locale}
+  data-labels={JSON.stringify(labels)} data-closed={String(closed)}>
+  <p data-total>{total} {zh ? '条评论' : 'comments'}</p>
+  <p data-empty hidden={total > 0}>{labels.empty}</p>
+  <ol class="bc-list" data-list>
+    {commentTree(items).map(comment => <BlogComment comment={comment} labels={labels} locale={locale} closed={closed} />)}
+  </ol>
+  <p role="status" aria-live="polite" data-list-status></p>
+  <button type="button" data-more hidden>{labels.load}</button>
+  {closed ? <p>{zh ? '本文评论已关闭。' : 'Comments are closed for this article.'}</p> :
+    <form data-form class="bc-form" data-user-name={user?.name || ''} data-user-email={user?.email || ''}>
+      <h3>{zh ? '发表评论' : 'Leave a comment'}</h3>
+      <div class="bc-reply-context" data-reply-context hidden>
+        <a data-parent-link></a>
+        <button type="button" data-cancel>{labels.cancel}</button>
+      </div>
+      <input type="hidden" name="parentId" value="" />
+      {user ? <p>{user.name}</p> : <div class="bc-fields">
+        <label>{zh ? '姓名' : 'Name'}<input name="authorName" required maxlength="100" autocomplete="name" /></label>
+        <label>{zh ? '电子邮箱' : 'Email'}<input name="authorEmail" type="email" required maxlength="254" autocomplete="email" /></label>
+      </div>}
+      <label>{zh ? '评论内容' : 'Comment'}<textarea name="body" required maxlength="5000" rows="5"></textarea></label>
+      <div class="bc-trap" aria-hidden="true"><label>Website<input name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+      {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="auto"></div>}
+      <p>{zh ? '您的电子邮箱不会公开。评论可能需要审核后展示。' : 'Your email address will not be published. Comments may be held for moderation.'}</p>
+      <button type="submit">{labels.submit}</button>
+      <p data-form-status role="status" aria-live="polite"></p>
+    </form>}
+</div>}
+{enabled && !closed && turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  import '../lib/comments-client';
+</script>
+<style is:global>
+  .blog-comments { margin-top: 1.5rem; color: #26384a; overflow-wrap: anywhere; }
+  .blog-comments [hidden] { display: none !important; }
+  .blog-comments .bc-list { list-style: none; margin: 0; padding: 0; }
+  .blog-comments .bc-comment { margin: 0; padding: 1.2rem 0 1.2rem min(calc(var(--depth) * 22px), 110px); border-top: 1px solid #d8dfe6; }
+  .bc-comment header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; }
+  .bc-comment time, .bc-parent { color: #5c6c7d; font-size: .9rem; }
+  .bc-comment .bc-body { white-space: pre-wrap; line-height: 1.7; }
+  .bc-actions { display: flex; gap: .5rem; align-items: center; }
+  .blog-comments button { min-height: 40px; border: 1px solid #ccd5de; border-radius: 4px; padding: .4rem .8rem; background: #fff; color: #26384a; font: inherit; cursor: pointer; }
+  .blog-comments button[aria-pressed="true"] { background: #e1eee5; border-color: #26754a; color: #155b36; }
+  .blog-comments button:disabled { opacity: .55; cursor: wait; }
+  .blog-comments :is(button, input, textarea, a):focus-visible { outline: 3px solid #cf7621; outline-offset: 3px; }
+  .bc-form { margin-top: 2rem; border-top: 1px solid #ccd5de; padding-top: 1.5rem; }
+  .bc-form h3 { margin: 0 0 1rem; font-size: 1.2rem; }
+  .bc-form label { display: grid; gap: .4rem; margin-bottom: 1rem; }
+  .bc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .bc-form input, .bc-form textarea { box-sizing: border-box; min-width: 0; width: 100%; padding: .75rem; border: 1px solid #aeb9c5; border-radius: 4px; font: inherit; background: #fff; color: #26384a; }
+  .bc-form textarea { resize: vertical; }
+  .bc-form p, [data-list-status] { font-size: .95rem; }
+  .bc-form button[type="submit"] { background: #26754a; border-color: #26754a; color: #fff; }
+  .bc-reply-context { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+  .bc-parent, .bc-reply-context a { color: #26754a; }
+  .bc-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 620px) {
+    .bc-fields { grid-template-columns: 1fr; gap: 0; }
+    .blog-comments .bc-comment { padding-left: min(calc(var(--depth) * 12px), 36px); }
+  }
+</style>

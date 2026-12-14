@@ -1,0 +1,247 @@
+{
+  "data": {
+    "sectors": {
+      "0": {
+        "title": {
+          "title_1": "Industrial Automation"
+        },
+        "context": {
+          "context_1": "MOTION / POSITIONING / ASSEMBLY"
+        },
+        "detail_alt": {
+          "detail_alt_1": "Fixture plate with two locating pins beside a metal workpiece and a strap clamp on a support bracket"
+        },
+        "description": {
+          "description_1": "Drawing-based components for automated equipment, positioning systems and assembly stations. Start with the interfaces that locate your tooling, sensors and moving assemblies."
+        },
+        "image_alt": {
+          "image_alt_1": "automation fixture with machined locating blocks and a toggle clamp securing an aluminum workpiece"
+        },
+        "review": {
+          "0": {
+            "text_1": "Datum faces, locating holes and mounting patterns"
+          },
+          "1": {
+            "text_1": "Bearing fits, shaft shoulders and alignment requirements"
+          },
+          "2": {
+            "text_1": "Clearance for assembly, adjustment and tool access"
+          }
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Industrial Machinery"
+        },
+        "context": {
+          "context_1": "SUPPORT / ROTATION / MECHANICAL INTERFACES"
+        },
+        "detail_alt": {
+          "detail_alt_1": "Stepped shaft passing through a bearing support and connected to a coupling"
+        },
+        "description": {
+          "description_1": "Custom parts for machine assemblies and mechanical equipment, from supporting plates to turned components. Define how each part fits, moves and connects within the assembly."
+        },
+        "image_alt": {
+          "image_alt_1": "stepped shaft mounted between bearing supports and connected to a drive coupling"
+        },
+        "review": {
+          "0": {
+            "text_1": "Mating diameters, runout and shoulder positions"
+          },
+          "1": {
+            "text_1": "Flatness, perpendicularity and assembly datums"
+          },
+          "2": {
+            "text_1": "Wear surfaces, material condition and treatment needs"
+          }
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Hydraulic & Pneumatic Equipment"
+        },
+        "context": {
+          "context_1": "BLOCKS / ADAPTERS / SEALING INTERFACES"
+        },
+        "detail_alt": {
+          "detail_alt_1": "Machined block with threaded ports and a recessed side face beside a threaded connector"
+        },
+        "description": {
+          "description_1": "Machined blocks, adapters and connecting components for fluid-power equipment, subject to drawing and process review. Identify the interfaces and acceptance criteria that matter to your system."
+        },
+        "image_alt": {
+          "image_alt_1": "machined pneumatic manifold with threaded connectors and blue air tubing"
+        },
+        "review": {
+          "0": {
+            "text_1": "Port locations, thread standards and intersecting passages"
+          },
+          "1": {
+            "text_1": "Sealing faces, bore finish and edge requirements"
+          },
+          "2": {
+            "text_1": "Specified deburring, cleanliness and any pressure or leak testing"
+          }
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Laboratory & Testing Equipment"
+        },
+        "context": {
+          "context_1": "FIXTURES / INSTRUMENT MOUNTS / ENCLOSURES"
+        },
+        "detail_alt": {
+          "detail_alt_1": "Cylindrical sensor held in a clamp on a slotted metal bracket attached to a base plate"
+        },
+        "description": {
+          "description_1": "Custom mechanical components for test rigs, laboratory fixtures and instrument assemblies. Share the locating features, mounting geometry and surface requirements that support your equipment design."
+        },
+        "image_alt": {
+          "image_alt_1": "sensor inspection assembly with machined mounting brackets and a fixture plate"
+        },
+        "review": {
+          "0": {
+            "text_1": "Fixture datums, hole positions and repeatable assembly"
+          },
+          "1": {
+            "text_1": "Pocket geometry, wall thickness and component clearances"
+          },
+          "2": {
+            "text_1": "Functional versus cosmetic surfaces and finish callouts"
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "0": {
+        "image_alt": {
+          "image_alt_1": "Three-axis milling setup for a mounting plate"
+        },
+        "title": {
+          "title_1": "CNC Milling"
+        },
+        "text": {
+          "text_1": "3-axis machining for accessible faces, pockets and hole patterns; 3+2 positional milling for inclined faces and features on multiple sides; simultaneous 5-axis machining for complex geometry, reviewed against your drawing."
+        },
+        "label": {
+          "label_1": "Explore CNC Milling"
+        }
+      },
+      "1": {
+        "image_alt": {
+          "image_alt_1": "Turning tool approaching a stepped shaft shoulder"
+        },
+        "title": {
+          "title_1": "CNC Turning"
+        },
+        "text": {
+          "text_1": "Shafts, sleeves, bushings and connectors reviewed around rotational features, mating diameters, threads and surface requirements."
+        },
+        "label": {
+          "label_1": "Explore CNC Turning"
+        }
+      },
+      "2": {
+        "image_alt": {
+          "image_alt_1": "Slotted metal mounting brackets arranged in separate compartments of a blue tray"
+        },
+        "title": {
+          "title_1": "OEM & Low-Volume Production"
+        },
+        "text": {
+          "text_1": "Initial batches and repeat requirements planned around the agreed drawing revision, inspection scope, quantity and delivery needs."
+        },
+        "label": {
+          "label_1": "Explore OEM production"
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "CNC Machined Components for Industrial OEM Applications",
+        "description_1": "Explore CNC machined components for automation, industrial machinery, hydraulic and pneumatic equipment, and laboratory systems. Discuss your drawing with Belaro Precision."
+      },
+      "secondary_process_support": {
+        "image_alt_1": "Dark housing with exposed metallic bores and mating faces and yellow masking",
+        "title_1": "Consider the finished part, not just its geometry",
+        "text_1": "Your application may call for grinding, heat treatment or surface finishing after machining. Based in Shenzhen, Belaro Precision can coordinate these requirements through its supplier network in Dongguan and Shenzhen, with process specifications, final dimensions and requested records confirmed per project."
+      },
+      "rfq_section": {
+        "description_1": "Share your drawing, application, material, quantity and equipment requirements for review."
+      }
+    },
+    "page_hero": {
+      "image": {
+        "alt_1": "Shaft held by a dark locating support and a metal bearing bracket on a fixture base plate"
+      },
+      "span_1": "INDUSTRIAL APPLICATIONS / OEM COMPONENTS",
+      "h1_1": "Your application.",
+      "em_1": "Our starting point.",
+      "p_1": "Drawing-based CNC machined components for equipment builders and OEM teams. Connect your application to the part geometry, process route and inspection requirements that define it.",
+      "a_1": "Discuss Your Component",
+      "a_2": "Explore applications"
+    },
+    "applications": {
+      "span_1": "WHERE YOUR PART FITS",
+      "h2_1": "Different equipment.",
+      "em_1": "A drawing-led approach.",
+      "p_1": "Explore illustrated applications and component requirements. Each enquiry is reviewed against your drawing and manufacturing needs.",
+      "nav": {
+        "aria_label_1": "Industrial applications"
+      },
+      "span_2": "/ APPLICATION STUDY",
+      "h4_1": "Typical component requirements",
+      "h4_2": "What we review with your drawing",
+      "p_2": "Pressure rating, leak testing, cleanliness verification and system compliance are not assumed services. State the required standards and evidence so feasibility and scope can be confirmed before ordering.",
+      "a_1": "Discuss your component"
+    },
+    "section": {
+      "section_heading": {
+        "eyebrow_1": "MATCH THE PROCESS TO THE PART",
+        "title_1": "Capabilities behind your application",
+        "text_1": "The process route follows the geometry, material and functional requirements. Explore the relevant capability, then share your drawing for review.",
+        "eyebrow_2": "FROM APPLICATION TO RFQ",
+        "title_2": "Tell us what your component needs to do",
+        "text_2": "A drawing defines the part. Application context helps identify the interfaces, checks and final condition that need particular attention.",
+        "eyebrow_3": "BEFORE YOU ENQUIRE",
+        "title_3": "Questions about your application"
+      },
+      "span_1": "/ CAPABILITY",
+      "dt_1": "Drawing & revision",
+      "dd_1": "A dimensioned drawing and available 3D model, with the current revision clearly identified.",
+      "dt_2": "Function & mating parts",
+      "dd_2": "Where the part is used, how it assembles and which surfaces, holes or diameters are critical.",
+      "dt_3": "Material & final condition",
+      "dd_3": "Material grade, starting condition, treatment or finish specification, and any protected areas.",
+      "dt_4": "Inspection & acceptance",
+      "dd_4": "Critical tolerances, required records and any application-specific tests or standards for review.",
+      "dt_5": "Quantity & repeat demand",
+      "dd_5": "Initial batch quantity and expected repeat requirements, including any revision-control needs.",
+      "dt_6": "Delivery & project stage",
+      "dd_6": "Target delivery and whether the requirement is for equipment development, an initial build or repeat production.",
+      "a_1": "Our quality approach",
+      "a_2": "Explore all part families",
+      "summary_1": "What if my industry is not listed?",
+      "p_1": "The sectors above are starting points rather than a complete list. Send your drawing, application context, material and quantity. We will assess whether the component and required process route are a fit.",
+      "summary_2": "Are the illustrated components available to order?",
+      "p_2": "The illustrations show component types. Parts are quoted to your drawings and agreed requirements.",
+      "summary_3": "Can you support initial batches and repeat OEM orders?",
+      "p_3": "Belaro Precision focuses on drawing-based OEM and low-volume component requirements. Batch suitability, repeat-order arrangements and delivery are confirmed after reviewing the part, quantity and inspection scope.",
+      "summary_4": "Do you provide industry-specific certification or testing?",
+      "p_4": "Include any certification, regulatory approval, traceability, cleanliness or testing requirements in your RFQ. Availability and responsibility are confirmed in the quotation.",
+      "summary_5": "Can machining and secondary processes be reviewed together?",
+      "p_5": "Yes. Include the complete requirements for grinding, heat treatment, surface finishing or other secondary processes. These can be reviewed through the Dongguan and Shenzhen supplier network, with the included operations and documentation agreed per project."
+    },
+    "cta_section": {
+      "span_1": "LET’S REVIEW YOUR APPLICATION",
+      "h2_1": "Start with the part",
+      "em_1": "your equipment needs.",
+      "p_1": "Send your drawing, material, quantity and application requirements. We’ll review the manufacturing route and clarify the next steps.",
+      "a_1": "Request a Quote"
+    }
+  }
+}

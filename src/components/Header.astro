@@ -1,0 +1,140 @@
+---
+import { localizeMaterialLinks } from '../data/material-pages';
+import { siteAlternates } from '../lib/site-i18n';
+import { createPageI18n } from '../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
+const materialLinks = localizeMaterialLinks(t);
+const { quoteHref = '/contact/', alternates = [] } = Astro.props;
+const locale = /^\/zh-cn(?:\/|$)/.test(Astro.url.pathname) ? 'zh-cn' : 'en-us';
+const resolvedAlternates = alternates.length ? alternates : siteAlternates(Astro.url.pathname);
+const languages = [{ code: 'en-us', label: 'English', flag: 'gb' }, { code: 'zh-cn', label: '中文', flag: 'cn' }];
+---
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href={pageHref('/')} aria-label={t('header.content.page.a.aria_label_1')}><img class="brand-logo" src="/belaroprecision-logo.webp" width="80" height="56" alt="" /><span class="brand-copy"><strong>{t('header.content.page.strong_1')}</strong><small>{t('header.content.page.small_1')}</small></span></a>
+    <nav class="desktop-nav" aria-label={t('header.content.page.nav.aria_label_1')}>
+      <div class="nav-dropdown">
+        <a class="nav-dropdown-trigger" href={pageHref('/services/')} aria-haspopup="true">{t('header.content.page.a_1')} <svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1h8L5 5Z" fill="currentColor" stroke="none" /></svg></a>
+        <div class="nav-dropdown-menu" aria-label={t('header.content.page.div.aria_label_1')}>
+          <a href={pageHref('/services/')}>{t('header.content.page.a_2')}</a>
+          <a href={pageHref('/services/cnc-machining/')}>{t('header.content.page.a_3')}</a>
+          <a href={pageHref('/services/cnc-milling/')}>{t('header.content.page.a_4')}</a>
+          <a href={pageHref('/services/cnc-milling/#three-axis')}>{t('header.content.page.a_5')}</a>
+          <a href={pageHref('/services/cnc-milling/#three-plus-two')}>{t('header.content.page.a_6')}</a>
+          <a href={pageHref('/services/cnc-milling/#five-axis')}>{t('header.content.page.a_7')}</a>
+          <a href={pageHref('/services/cnc-turning/')}>{t('header.content.page.a_8')}</a>
+          <a href={pageHref('/services/secondary-processes/')}>{t('header.content.page.a_9')}</a>
+          <a href={pageHref('/services/production/')}>{t('header.content.page.a_10')}</a>
+        </div>
+      </div>
+      <div class="nav-dropdown materials-dropdown">
+        <a class="nav-material-trigger" href={pageHref('/materials/aluminum-cnc-machining/')} aria-haspopup="true">{t('header.content.page.a_11')} <svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1h8L5 5Z" fill="currentColor" stroke="none" /></svg></a>
+        <div class="nav-dropdown-menu" aria-label={t('header.content.page.div.aria_label_2')}>{materialLinks.map(item => <a href={pageHref(item.href)}>{item.label}</a>)}</div>
+      </div>
+      <a href={pageHref('/machined-parts/')}>{t('header.content.page.a_12')}</a><a href={pageHref('/industries/')}>{t('header.content.page.a_13')}</a><a href={pageHref('/quality/')}>{t('header.content.page.a_14')}</a><a href={pageHref('/about/')}>{t('header.content.page.a_15')}</a>
+    </nav>
+    <details class="language-switcher">
+      <summary aria-label={locale === 'zh-cn' ? '选择语言' : 'Select language'}><span class:list={['fi', `fi-${locale === 'zh-cn' ? 'cn' : 'gb'}`]} aria-hidden="true"></span> {locale === 'zh-cn' ? '中文' : 'English'} <svg class="language-chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+      <div class="language-dropdown">
+        {languages.map(language => {
+          const target = resolvedAlternates.find(item => item.locale === language.code);
+          return target ? <a href={target.href} lang={language.code === 'zh-cn' ? 'zh-CN' : 'en-US'} aria-current={locale === language.code ? 'page' : undefined}><span class:list={['fi', `fi-${language.flag}`]} aria-hidden="true"></span> {language.label} {locale === language.code && <span aria-hidden="true">✓</span>}</a> : <span class="language-unavailable" aria-disabled="true"><span class:list={['fi', `fi-${language.flag}`]} aria-hidden="true"></span> {language.label}{locale === language.code && <span aria-hidden="true">✓</span>}</span>;
+        })}
+      </div>
+    </details>
+    <a class="button button-small button-orange nav-cta" href={pageHref(quoteHref)}>{t('header.content.page.a_16')} <span>↗</span></a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="mobile-navigation" aria-expanded="false" aria-label={t('header.content.page.button.aria_label_1')}><i></i><i></i><i></i></button>
+  </div>
+  <button class="mobile-menu-overlay" type="button" data-menu-overlay aria-label={t('header.content.page.button.aria_label_2')} tabindex="-1" hidden></button>
+  <nav class="mobile-nav" id="mobile-navigation" data-mobile-menu aria-label={t('header.content.page.nav.aria_label_2')}>
+    <details class="mobile-capability-group">
+      <summary class="mobile-capability-toggle">{t('header.content.page.summary_1')} <span aria-hidden="true"></span></summary>
+      <div class="mobile-capability-links" id="mobile-capability-links" aria-label={t('header.content.page.div.aria_label_3')}>
+      <a href={pageHref('/services/')}>{t('header.content.page.a_17')}</a>
+      <a href={pageHref('/services/cnc-machining/')}>{t('header.content.page.a_18')}</a>
+      <a href={pageHref('/services/cnc-milling/')}>{t('header.content.page.a_19')}</a>
+      <a href={pageHref('/services/cnc-milling/#three-axis')}>{t('header.content.page.a_20')}</a>
+      <a href={pageHref('/services/cnc-milling/#three-plus-two')}>{t('header.content.page.a_21')}</a>
+      <a href={pageHref('/services/cnc-milling/#five-axis')}>{t('header.content.page.a_22')}</a>
+      <a href={pageHref('/services/cnc-turning/')}>{t('header.content.page.a_23')}</a>
+      <a href={pageHref('/services/secondary-processes/')}>{t('header.content.page.a_24')}</a>
+      <a href={pageHref('/services/production/')}>{t('header.content.page.a_25')}</a>
+      </div>
+    </details>
+    <details class="mobile-material-group">
+      <summary class="mobile-material-toggle">{t('header.content.page.summary_2')} <span aria-hidden="true"></span></summary>
+      <div class="mobile-capability-links" aria-label={t('header.content.page.div.aria_label_4')}>{materialLinks.map(item => <a href={pageHref(item.href)}>{item.label}</a>)}</div>
+    </details>
+    <a href={pageHref('/machined-parts/')}>{t('header.content.page.a_26')}</a><a href={pageHref('/industries/')}>{t('header.content.page.a_27')}</a><a href={pageHref('/quality/')}>{t('header.content.page.a_28')}</a><a href={pageHref('/about/')}>{t('header.content.page.a_29')}</a><a class="button button-small button-orange mobile-nav-cta" href={pageHref(quoteHref)}>{t('header.content.page.a_30')} <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.language-switcher').forEach(switcher => {
+    const trigger = switcher.querySelector('summary');
+    if (!trigger) return;
+    let hovering = false;
+    switcher.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') { hovering = true; switcher.open = true; }
+    });
+    switcher.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') { hovering = false; switcher.open = false; }
+    });
+    trigger.addEventListener('click', event => {
+      if (hovering && event.detail > 0) event.preventDefault();
+    });
+    switcher.addEventListener('focusout', event => {
+      if (!hovering && !switcher.contains(event.relatedTarget as Node | null)) switcher.open = false;
+    });
+    switcher.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && switcher.open) {
+        event.preventDefault();
+        switcher.open = false;
+        trigger.focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!switcher.contains(event.target as Node)) switcher.open = false;
+    });
+  });
+</script>
+
+<style>
+  .language-switcher{position:relative;flex:none;margin-right:16px;font-size:16px}
+  .language-switcher summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap}
+  .language-switcher summary::-webkit-details-marker{display:none}
+  .language-chevron{display:block;flex:none;width:10px;height:6px}
+  .language-dropdown{position:absolute;right:0;top:calc(100% + 12px);z-index:40;min-width:160px;padding:8px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px rgba(16,31,53,.12)}
+  .language-dropdown::before{content:'';position:absolute;left:0;right:0;top:-12px;height:12px}
+  .language-dropdown a,.language-unavailable{display:flex;align-items:center;gap:10px;padding:10px;white-space:nowrap}
+  .language-dropdown a:hover,.language-dropdown a:focus-visible{background:var(--soft);color:var(--orange)}
+  .language-dropdown [aria-current=page]{color:var(--orange)}
+  .language-unavailable{opacity:.55;cursor:not-allowed}
+  @media(max-width:700px){.language-switcher{margin-left:auto;margin-right:8px}.brand-copy{display:none}}
+  .site-header{position:sticky;top:0;height:var(--header-height)}
+  .nav-wrap{position:relative;z-index:2}
+  /* 裁去原图上下留白，保留完整图案并放大设计细节。 */
+  .brand-logo{width:80px;height:56px;object-fit:cover;flex-shrink:0}
+  @media(max-width:700px){.brand-logo{width:64px;height:48px}}
+  .mobile-menu-overlay{position:fixed;inset:var(--header-height) 0 0;z-index:0;width:100%;padding:0;border:0;background:rgba(11,23,40,.55);cursor:pointer}
+  .mobile-menu-overlay[hidden]{display:none}
+  .mobile-nav{z-index:1;max-height:calc(100vh - var(--header-height));max-height:calc(100dvh - var(--header-height));overflow-y:auto;overscroll-behavior:contain}
+  /* 只锁定根滚动容器，避免 body 产生新滚动容器使吸顶页头移出视窗。 */
+  :global(html.mobile-menu-open){overflow:hidden}
+  @media(min-width:1101px){.mobile-menu-overlay{display:none}}
+  /* 增加导航项后提前切换移动菜单，避免平板宽度下挤压。 */
+  .desktop-nav{gap:18px;margin-right:18px}
+  .nav-dropdown{position:relative;display:block;flex:0 0 auto}
+  .nav-dropdown-trigger,.nav-material-trigger{display:inline-flex;align-items:center;gap:6px}
+  @media(max-width:1100px){.mobile-material-group{border-bottom:1px solid var(--line)}.mobile-material-toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;list-style:none;cursor:pointer;font-weight:600}.mobile-material-toggle::-webkit-details-marker{display:none}.mobile-material-toggle span{width:7px;height:7px;margin-right:3px;border-right:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange);transform:rotate(45deg) translateY(-2px)}.mobile-material-group[open] .mobile-material-toggle span{transform:rotate(225deg) translate(-1px,-1px)}}
+  .nav-chevron{display:block;width:10px;height:6px;flex:0 0 auto;color:var(--orange);overflow:visible;transform:none;transition:transform .2s}
+  .nav-dropdown-menu{position:absolute;top:calc(100% + 16px);left:-18px;z-index:30;display:none;min-width:245px;flex-direction:column;padding:8px 0;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px rgba(16,31,53,.12);opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .2s,transform .2s,visibility .2s}
+  /* 填充触发项与菜单之间的视觉间距，避免鼠标移动到选项时 hover 中断。 */
+  .nav-dropdown-menu::before{content:"";position:absolute;top:-16px;left:0;right:0;height:16px}
+  .nav-dropdown-menu a{padding:10px 18px;white-space:nowrap}
+  .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:var(--soft);color:var(--orange)}
+  .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:flex;opacity:1;visibility:visible;transform:translateY(0)}
+  .nav-dropdown:hover .nav-chevron,.nav-dropdown:focus-within .nav-chevron{transform:rotate(180deg)}
+  @media(min-width:701px) and (max-width:1100px){.desktop-nav,.nav-cta{display:none}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:0;background:transparent;padding:10px}.menu-toggle i{display:block;width:23px;height:2px;background:var(--navy)}.mobile-nav{position:absolute;top:86px;left:0;right:0;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #00000014}.mobile-nav.is-open{display:flex;flex-direction:column}.mobile-nav>a:not(.mobile-nav-cta){padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}.mobile-capability-group{border-bottom:1px solid var(--line)}.mobile-capability-toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;list-style:none;cursor:pointer;font-weight:600}.mobile-capability-toggle::-webkit-details-marker{display:none}.mobile-capability-toggle span{width:7px;height:7px;margin-right:3px;border-right:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange);transform:rotate(45deg) translateY(-2px);transition:transform .2s}.mobile-capability-group[open] .mobile-capability-toggle span{transform:rotate(225deg) translate(-1px,-1px)}.mobile-capability-links{display:flex;flex-direction:column;padding-left:18px}.mobile-capability-group:not([open]) .mobile-capability-links{display:none}.mobile-capability-links a{font-size:16px;font-weight:500;color:var(--muted)}nav.mobile-nav a.mobile-nav-cta{align-self:flex-start;margin-top:14px;padding:13px 20px;min-height:50px;gap:12px;border:0}}
+  @media(max-width:700px){.mobile-capability-group{border-bottom:1px solid var(--line)}.mobile-capability-toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;list-style:none;cursor:pointer;font-weight:600}.mobile-capability-toggle::-webkit-details-marker{display:none}.mobile-capability-toggle span{width:7px;height:7px;margin-right:3px;border-right:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange);transform:rotate(45deg) translateY(-2px);transition:transform .2s}.mobile-capability-group[open] .mobile-capability-toggle span{transform:rotate(225deg) translate(-1px,-1px)}.mobile-capability-links{display:flex;flex-direction:column;padding-left:18px}.mobile-capability-group:not([open]) .mobile-capability-links{display:none}.mobile-capability-links a{font-size:16px;font-weight:500;color:var(--muted)}nav.mobile-nav a.mobile-nav-cta{align-self:flex-start;margin-top:14px;padding:13px 20px;min-height:50px;gap:12px;border:0}}
+</style>

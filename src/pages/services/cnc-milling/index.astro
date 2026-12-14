@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SecondaryProcessSupport from '../../../components/SecondaryProcessSupport.astro';
+import ProcessImage from '../../../components/ProcessImage.astro';
+import RfqForm from '../../../components/RfqForm.astro';
+import { site } from '../../../config';
+import { localizeMachinedParts } from '../../../data/machined-parts';
+import { createPageI18n } from '../../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'services/cnc-milling');
+
+const millingParts = localizeMachinedParts(t).filter(part => part.process === 'CNC Milling');
+const quoteUrl = '#rfq-form';
+const reviewItems = [
+  { title: t('data.review_items.0.title.title_1'), text: t('data.review_items.0.text.text_1') },
+  { title: t('data.review_items.1.title.title_1'), text: t('data.review_items.1.text.text_1') },
+  { title: t('data.review_items.2.title.title_1'), text: t('data.review_items.2.text.text_1') },
+  { title: t('data.review_items.3.title.title_1'), text: t('data.review_items.3.text.text_1') },
+];
+---
+<BaseLayout title={t('content.page.base_layout.title_1')} description={t('content.page.base_layout.description_1')}>
+  <Header quoteHref="#rfq-form" />
+  <main>
+    <section class="page-hero milling-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label={t('content.page_hero.nav.aria_label_1')}><a href={pageHref('/')}>{t('content.page_hero.a_1')}</a><span aria-hidden="true">/</span><a href={pageHref('/services/')}>{t('content.page_hero.a_2')}</a><span aria-hidden="true">/</span><span aria-current="page">{t('content.page_hero.span_1')}</span></nav>
+        <div class="milling-hero-grid">
+          <div><span class="eyebrow eyebrow-light">{t('content.page_hero.span_2')}</span><h1>{t('content.page_hero.h1_1')}<br/><em>{t('content.page_hero.em_1')}</em></h1><p>{t('content.page_hero.p_1')}</p><div class="milling-actions"><a class="button button-orange" href={quoteUrl}>{t('content.page_hero.a_3')} <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="#milled-parts">{t('content.page_hero.a_4')} <span aria-hidden="true">↓</span></a></div></div>
+          <div class="milling-hero-media"><ProcessImage loading="eager" name="cnc-milling-housing-setup-hero" alt={t('content.page_hero.process_image.alt_1')} /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="milling-configurations" aria-labelledby="milling-configurations-heading">
+      <div class="container">
+        <div class="milling-intro"><div><span class="eyebrow">{t('content.milling_configurations.span_1')}</span><h2 id="milling-configurations-heading">{t('content.milling_configurations.h2_1')}<br/><em>{t('content.milling_configurations.em_1')}</em></h2></div><p>{t('content.milling_configurations.p_1')}</p></div>
+        <div class="milling-config-grid">
+          <article id="three-axis"><ProcessImage name="milling-three-axis-plate-setup" alt={t('content.milling_configurations.process_image.alt_1')} /><span class="config-index">{t('content.milling_configurations.span_2')}</span><h3>{t('content.milling_configurations.h3_1')}</h3><p>{t('content.milling_configurations.p_2')}</p><a class="text-link" href={quoteUrl}>{t('content.milling_configurations.a_1')} <span aria-hidden="true">→</span></a></article>
+          <article id="three-plus-two"><ProcessImage name="milling-indexed-angled-bracket" alt={t('content.milling_configurations.process_image.alt_2')} /><span class="config-index">{t('content.milling_configurations.span_3')}</span><h3>{t('content.milling_configurations.h3_2')}</h3><p>{t('content.milling_configurations.p_3')}</p><a class="text-link" href={quoteUrl}>{t('content.milling_configurations.a_2')} <span aria-hidden="true">→</span></a></article>
+          <article id="five-axis"><ProcessImage name="milling-five-axis-contoured-mount" alt={t('content.milling_configurations.process_image.alt_3')} /><span class="config-index">{t('content.milling_configurations.span_4')}</span><h3>{t('content.milling_configurations.h3_3')}</h3><p>{t('content.milling_configurations.p_4')}</p><a class="text-link" href={quoteUrl}>{t('content.milling_configurations.a_3')} <span aria-hidden="true">→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="milled-parts" aria-labelledby="milled-parts-heading">
+      <div class="container">
+        <div class="milling-intro"><div><span class="eyebrow">{t('content.milled_parts.span_1')}</span><h2 id="milled-parts-heading">{t('content.milled_parts.h2_1')}<br/><em>{t('content.milled_parts.em_1')}</em></h2></div><p>{t('content.milled_parts.p_1')}</p></div>
+        <div class="milled-parts-grid">{millingParts.map(part => <article class="milled-part"><div class="milled-part-visual"><img src={`/images/machined-parts/${part.image}`} alt={`Representative ${part.title.toLowerCase()} CNC milled part`} loading="lazy" decoding="async"/><span>{t('content.milled_parts.span_2')}</span></div><div class="milled-part-copy"><h3>{part.title}</h3><p>{part.description}</p><a class="text-link" href={pageHref(`/machined-parts/#${part.id}`)}>{t('content.milled_parts.a_1')} <span aria-hidden="true">→</span></a></div></article>)}</div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="drawing-review"><div class="container"><SectionHeading eyebrow={t('content.drawing_review.section_heading.eyebrow_1')} title={t('content.drawing_review.section_heading.title_1')} text={t('content.drawing_review.section_heading.text_1')}/><div class="milling-review-grid">{reviewItems.map((item, index) => <article>{index === 0 && <ProcessImage name="milling-pocket-corner-and-wall-detail" alt={t('content.drawing_review.process_image.alt_1')} />}{index === 1 && <ProcessImage name="milling-bracket-datum-and-hole-check" alt={t('content.drawing_review.process_image.alt_2')} />}<span>0{index + 1} {t('content.drawing_review.span_1')}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><div class="milling-note"><strong>{t('content.drawing_review.strong_1')}</strong><p>{t('content.drawing_review.p_1')}</p><a class="text-link" href={pageHref('/quality/')}>{t('content.drawing_review.a_1')} <span aria-hidden="true">→</span></a></div></div></section>
+
+    <section class="section"><div class="container milling-specs"><div class="milling-specs-media"><ProcessImage name="milling-housing-masked-mating-face" alt={t('content.section.process_image.alt_1')} /></div><div class="milling-specs-copy"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_1')} title={t('content.section.section_heading.title_1')} text={t('content.section.section_heading.text_1')}/><dl class="spec-list"><div><dt>{t('content.section.dt_1')}</dt><dd>{t('content.section.dd_1')}</dd></div><div><dt>{t('content.section.dt_2')}</dt><dd>{t('content.section.dd_2')}</dd></div><div><dt>{t('content.section.dt_3')}</dt><dd>{t('content.section.dd_3')}</dd></div><div><dt>{t('content.section.dt_4')}</dt><dd>{t('content.section.dd_4')}</dd></div></dl></div></div></section>
+    <SecondaryProcessSupport soft title={t('content.page.secondary_process_support.title_1')} text={t('content.page.secondary_process_support.text_1')} imageName="secondary-ground-shaft-detail" imageAlt={t('content.page.secondary_process_support.image_alt_1')} />
+
+    <section class="section"><div class="container"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_2')} title={t('content.section.section_heading.title_2')}/><ol class="milling-steps"><li><span>01</span><h3>{t('content.section.h3_1')}</h3><p>{t('content.section.p_1')}</p></li><li><span>02</span><h3>{t('content.section.h3_2')}</h3><p>{t('content.section.p_2')}</p></li><li><span>03</span><h3>{t('content.section.h3_3')}</h3><p>{t('content.section.p_3')}</p></li></ol><a class="text-link" href={pageHref('/services/#production')}>{t('content.section.a_1')} <span aria-hidden="true">→</span></a></div></section>
+
+    <section class="section"><div class="container milling-faq"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_3')} title={t('content.section.section_heading.title_3')}/><div class="milling-faq-list">
+      <details><summary>{t('content.section.summary_1')}</summary><p>{t('content.section.p_4')}</p></details>
+      <details><summary>{t('content.section.summary_2')}</summary><p>{t('content.section.p_5')}</p></details>
+      <details><summary>{t('content.section.summary_3')}</summary><p>{t('content.section.p_6')}</p></details>
+      <details><summary>{t('content.section.summary_4')}</summary><p>{t('content.section.p_7')}</p></details>
+      <details><summary>{t('content.section.summary_5')}</summary><p>{t('content.section.p_8')}</p></details>
+      <details><summary>{t('content.section.summary_6')}</summary><p>{t('content.section.p_9')}</p></details>
+    </div></div></section>
+
+    <section class="section section-soft" id="request-quote" aria-labelledby="quote-title"><div class="container rfq-layout">
+      <div class="rfq-intro">
+        <span class="eyebrow">{t('content.request_quote.span_1')}</span><h2 id="quote-title">{t('content.request_quote.h2_1')}<br/><em>{t('content.request_quote.em_1')}</em></h2>
+        <p>{t('content.request_quote.p_1')}</p>
+        <p><strong>{t('content.request_quote.strong_1')}</strong><br/>{t('content.request_quote.p_2')}</p>
+        <div class="contact-detail"><span class="contact-label">{t('content.request_quote.span_2')}</span><p>{site.email}</p></div>
+        <div class="contact-detail"><span class="contact-label">{t('content.request_quote.span_3')}</span><p>{site.whatsapp}</p></div>
+        <p class="privacy-note">{t('content.request_quote.p_3')}</p>
+      </div>
+      <RfqForm defaultProcess="CNC Milling" />
+    </div></section>
+
+    <section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow eyebrow-light">{t('content.cta_section.span_1')}</span><h2>{t('content.cta_section.h2_1')}<br/><em>{t('content.cta_section.em_1')}</em></h2><p>{t('content.cta_section.p_1')}</p></div><a class="button button-orange button-large" href={quoteUrl}>{t('content.cta_section.a_1')} <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <Footer quoteHref={quoteUrl} />
+</BaseLayout>
+
+<style>
+  .breadcrumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;font-size:16px;color:#c7d1dd}.breadcrumbs a:hover{color:var(--orange)}
+  .milling-hero{isolation:isolate;background:#101f35}.milling-hero>.container{position:static}.milling-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,23,42,.97) 0%,rgba(9,23,42,.82) 43%,rgba(9,23,42,.3) 100%),linear-gradient(0deg,rgba(9,23,42,.78),transparent 55%);z-index:1}.milling-hero .breadcrumbs{position:relative;z-index:2}.milling-hero-media{position:absolute;inset:0;z-index:0}.milling-hero-media :global(.process-image),.milling-hero-media :global(.process-image img){width:100%;height:100%;border:0}.milling-hero-media :global(.process-image img){object-fit:cover;object-position:center}.milling-hero-grid{display:block;max-width:none;position:static}.milling-hero-grid>div:first-child{position:relative;z-index:2;max-width:680px}.milling-hero h1{font-size:clamp(38px,4.6vw,62px)}.milling-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:28px}.milling-actions .button{gap:14px}
+  .milling-intro{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px;margin-bottom:38px}.milling-intro h2{font-size:clamp(32px,4vw,44px);line-height:1.2;margin:15px 0 0}.milling-intro>p{color:var(--muted);margin:0}.milled-parts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.milled-part{border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}.milled-part-visual{background:var(--soft);padding:20px;color:#415d7b}.milled-part-visual img{display:block;width:100%;height:185px;object-fit:cover;margin-bottom:12px}.milled-part-visual span{font-size:16px;color:var(--muted);letter-spacing:1px}.milled-part-copy{padding:24px;display:flex;flex-direction:column;flex:1}.milled-part h3{font-size:23px;letter-spacing:-.6px;margin-bottom:12px}.milled-part p{color:var(--muted)}.milled-part .text-link{margin-top:auto;font-size:16px}
+  .milling-config-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.milling-config-grid article{display:flex;flex-direction:column;padding:28px;background:#fff;border:1px solid var(--line);min-height:230px}.milling-config-grid article :global(.process-image){margin:-28px -28px 24px}.milling-config-grid article :global(.process-image img){width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--soft)}.config-index{color:#a74b19;font-size:16px;letter-spacing:1px}.milling-config-grid h3{font-size:25px;letter-spacing:-.6px;margin:18px 0 12px}.milling-config-grid p{color:var(--muted);margin:0 0 22px}.milling-config-grid .text-link{margin-top:auto}
+  .milling-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.milling-review-grid article{padding:28px;background:#fff;border-top:2px solid var(--orange)}.milling-review-grid article :global(.process-image){margin:-28px -28px 24px}.milling-review-grid article :global(.process-image img){width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--soft)}.milling-review-grid article>span{color:#a74b19;font-size:16px;letter-spacing:1px}.milling-review-grid h3{font-size:24px;letter-spacing:-.6px;margin:16px 0 12px}.milling-review-grid p{color:var(--muted);margin-bottom:0}.milling-note{border-left:3px solid var(--orange);padding:22px 26px;background:#fff;margin-top:30px}.milling-note p{color:var(--muted);margin:8px 0 14px}
+  .milling-specs,.milling-faq{display:grid;grid-template-columns:1.1fr 1fr;gap:65px;align-items:start}.milling-specs-media{min-width:0}.milling-specs-media :global(.process-image img){width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--soft)}.milling-specs-copy{min-width:0}.milling-specs-copy .section-heading{margin-bottom:28px}.spec-list{margin:0}.spec-list>div{padding:20px 0;border-top:1px solid var(--line)}.spec-list dt{font-weight:700;margin-bottom:8px}.spec-list dd{margin:0;color:var(--muted)}.milling-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:0;margin:0 0 24px}.milling-steps li{border-top:2px solid var(--orange);padding-top:22px}.milling-steps span{color:#a74b19;font-weight:700}.milling-steps h3{font-size:23px;letter-spacing:-.6px;margin:16px 0 12px}.milling-steps p{color:var(--muted)}
+  .milling-faq-list details{border-bottom:1px solid var(--line);padding:20px 0}.milling-faq-list details:first-child{border-top:1px solid var(--line)}.milling-faq-list summary{cursor:pointer;font-weight:600;padding-right:12px}.milling-faq-list p{color:var(--muted);margin:15px 0 0}.milling-hero a:focus-visible,.milled-part a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}.contact-label{display:block;font-size:16px;letter-spacing:1.7px;color:var(--orange);font-weight:700}#milled-parts,#drawing-review,#request-quote{scroll-margin-top:24px}
+  @media(min-width:701px) and (max-width:1000px){.milling-config-grid{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:1000px){.milling-hero-grid,.milling-intro,.milling-specs,.milling-faq{gap:30px}.milled-part-copy{padding:20px}.milled-parts-grid{gap:16px}}
+  @media(max-width:700px){.milling-hero{min-height:650px;padding:70px 0 80px}.milling-hero::before{background:linear-gradient(90deg,rgba(9,23,42,.97),rgba(9,23,42,.76)),linear-gradient(0deg,rgba(9,23,42,.82),transparent 60%)}.milling-hero-grid,.milling-intro,.milled-parts-grid,.milling-config-grid,.milling-review-grid,.milling-specs,.milling-steps,.milling-faq{grid-template-columns:minmax(0,1fr)}.milling-hero h1{font-size:clamp(36px,8.7vw,48px)}.breadcrumbs{margin-bottom:28px}.milling-review-grid article{padding:24px}.milling-review-grid article :global(.process-image){margin:-24px -24px 24px}.milling-config-grid article{min-height:0;padding:24px}.milling-config-grid article :global(.process-image){margin:-24px -24px 24px}.milling-note{padding:20px}.milling-faq,.milling-specs{gap:0}.milled-part-visual img{height:auto;aspect-ratio:4/3;object-fit:contain}.milling-actions{gap:18px}}
+</style>

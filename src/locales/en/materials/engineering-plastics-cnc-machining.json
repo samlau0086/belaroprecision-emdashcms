@@ -1,0 +1,179 @@
+{
+  "material": {
+    "name": "Engineering Plastics",
+    "title": "Precision Engineering Plastics CNC Machining for OEM Components",
+    "description": "Custom CNC-machined engineering plastic parts. Review POM, PA, PEEK, PTFE, ABS, PC and PMMA with grade, environment, dimensional stability and functional fits.",
+    "intro": "Drawing-based polymer components for equipment and machinery. Select the exact material around the operating environment, functional fit and inspection conditions.",
+    "rfq": "Include polymer and manufacturer grade, filler and color, operating conditions, conditioning and measurement requirements, functional fits, quantities and required documentation.",
+    "sections": {
+      "capabilities": {
+        "title": "Engineering Plastics Machining Capabilities",
+        "intro": "CNC milling and turning for drawing-based polymer components. Review geometry and operating conditions together before confirming material and machining suitability.",
+        "items": [
+          {
+            "title": "Milled & turned features",
+            "text": "Pockets, profiles, bores, shoulders, grooves, threads and precision hole patterns reviewed for clamping, thin sections and burr control."
+          },
+          {
+            "title": "Temperature, moisture & chemicals",
+            "text": "State normal and peak temperatures, humidity, fluid contact and cleaning agents. Identify whether dimensions must be accepted dry, conditioned or in the service environment."
+          },
+          {
+            "title": "Load, movement & fit",
+            "text": "Define sustained loads, sliding contact, press fits and expected duty. Request a review of creep, wear and assembly behavior where relevant."
+          },
+          {
+            "title": "Special requirements",
+            "text": "Specify electrical, optical, food-contact, medical, flame or other requirements with their governing standards. A polymer family name is not evidence of compliance."
+          }
+        ]
+      },
+      "grades": {
+        "title": "Engineering Plastics Grades",
+        "intro": "The following families are listed in our enquiry form. Exact manufacturer grade, stock form, filler, color, procurement and suitability are confirmed per project; no family-level substitution is assumed.",
+        "items": [
+          {
+            "title": "POM / Acetal & Nylon / PA",
+            "text": "Specify the exact grade, filled or unfilled condition and moisture acceptance. For PA, agree conditioning and inspection requirements where moisture-related dimensional change matters."
+          },
+          {
+            "title": "PEEK & PTFE",
+            "text": "Identify the exact formulation and any reinforcement or filler. Provide temperature, chemical exposure, load and dimensional requirements for review."
+          },
+          {
+            "title": "ABS, Polycarbonate / PC & PMMA / Acrylic",
+            "text": "Define grade and color, cosmetic surfaces and any optical or transparency requirements. Clear appearance, polished edges and optical performance require separate acceptance criteria."
+          }
+        ]
+      },
+      "components": {
+        "title": "Typical Engineering Plastics Components",
+        "intro": "Explore illustrated component geometries for one-off and batch enquiries. Include any application-specific qualifications with your requirements.",
+        "items": [
+          {
+            "title": "Bushings, sleeves & spacers",
+            "text": "Turned bores, shoulders and mating diameters with fit, wall thickness and assembly conditions defined."
+          },
+          {
+            "title": "Guides, wear pads & fixtures",
+            "text": "Milled profiles, slots and mounting patterns reviewed against contact conditions and locating requirements."
+          },
+          {
+            "title": "Housings, covers & machined blocks",
+            "text": "Pockets, thin sections and multi-side holes reviewed for wall stability, appearance and assembly access."
+          }
+        ],
+        "link_label": "Explore milling and turning"
+      },
+      "processes": {
+        "title": "CNC Machining Processes",
+        "intro": "Select the machining route for the polymer grade, stock form, geometry and workholding requirements, with heat and stock removal considered during review.",
+        "items": [
+          {
+            "title": "CNC Milling / 3-Axis",
+            "text": "Accessible faces, profiles, slots, pockets and mounting holes on guides, fixtures and blocks."
+          },
+          {
+            "title": "CNC Turning",
+            "text": "Bores, shoulders, grooves and mating diameters for bushings, sleeves and spacers."
+          },
+          {
+            "title": "3+2-Axis Milling",
+            "text": "Fixed-angle positioning for inclined and multi-side features; rotary axes remain stationary during cutting."
+          },
+          {
+            "title": "Simultaneous 5-Axis",
+            "text": "Coordinated linear and rotary motion where complex surfaces and tool access justify the route for the specific polymer part."
+          },
+          {
+            "title": "Stock removal & conditioning",
+            "text": "Review thin walls, clamping and any intermediate conditioning or stress-relief request. These steps are confirmed for the specific grade, not universally applied."
+          }
+        ],
+        "link_label": "Explore machining capabilities"
+      },
+      "quality": {
+        "title": "Tolerances & Quality Control",
+        "intro": "Agree the inspection environment and delivered material state. Moisture uptake and internal stress can affect dimensional stability; the review must consider the particular polymer and stock.",
+        "items": [
+          {
+            "title": "Measurement conditions",
+            "text": "Specify temperature, humidity or conditioning state where required. Define when measurements are taken and which dimensions control assembly."
+          },
+          {
+            "title": "Functional acceptance",
+            "text": "Identify free-state dimensions, installed fits, seal contact and load conditions. Avoid applying metal-part tolerances without a material-specific feasibility review."
+          },
+          {
+            "title": "Inspection reports",
+            "text": "Identify critical dimensions and request first-part or batch dimensional reports. Measurement methods, conditioning state, coverage and document availability are agreed before production."
+          }
+        ],
+        "link_label": "Discuss dimensional acceptance"
+      },
+      "finishing": {
+        "title": "Surface Finishing",
+        "intro": "Specify plastic-part acceptance directly rather than copying a metal plating or anodizing specification. Additional finishing and cleaning processes are agreed per grade and application.",
+        "items": [
+          {
+            "title": "Burrs & surface condition",
+            "text": "Mark edge breaks, allowable tool marks, scratch-sensitive surfaces and any restrictions on residues or cleaning agents."
+          },
+          {
+            "title": "Optical & cosmetic requests",
+            "text": "Define the required viewing surfaces and reference appearance. A machined PC or PMMA part is not automatically optically clear or optical-grade."
+          },
+          {
+            "title": "Handling & packaging",
+            "text": "Request protection of cosmetic faces, separation of delicate sections and appropriate material identification. Special cleanliness or validated packaging requires separate agreement."
+          }
+        ]
+      },
+      "production": {
+        "title": "Production & Orders",
+        "intro": "Initial parts, low-volume batches and repeat production are reviewed against your drawing. There is no fixed MOQ; order suitability, price and estimated lead time are confirmed after technical review.",
+        "items": [
+          {
+            "title": "First order",
+            "text": "Share the controlled drawing revision, quantity, material specification, critical features and required documents. Agree the first-part approval and inspection scope before production."
+          },
+          {
+            "title": "Repeat production",
+            "text": "Identify drawing changes, annual demand and batch quantities. Material availability and delivery timing are reviewed for each order, not assumed from a previous quotation."
+          }
+        ],
+        "link_label": "Explore OEM production"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Which engineering plastic should I select?",
+        "answer": "Share operating temperature, moisture, chemicals, loading, friction, electrical and compliance requirements. Specify the approved manufacturer grade, filler and color where available; POM, PA, PEEK and PTFE are not interchangeable."
+      },
+      {
+        "question": "Can plastic parts use the same tolerances as metal parts?",
+        "answer": "Not by default. Grade, stock form, wall thickness, clamping, temperature, moisture and measurement state must be reviewed. Define the functional fit and agreed inspection conditions."
+      },
+      {
+        "question": "Are food-contact, medical or flame ratings included?",
+        "answer": "No. State the exact grade, governing requirements and documents needed. Procurement, traceability and supporting documentation must be confirmed for the particular material and order."
+      },
+      {
+        "question": "What files should I send?",
+        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models."
+      },
+      {
+        "question": "Can you guarantee a standard tolerance or delivery time?",
+        "answer": "Tolerance feasibility, inspection methods, price and estimated lead time are confirmed for the specific drawing, material, quantity and processing route. No blanket machining tolerance or fixed delivery time applies to every part."
+      },
+      {
+        "question": "How are surface finishing, price and lead time confirmed?",
+        "answer": "Include the required finish, appearance, masking and after-finishing dimensions in the RFQ. Any finishing route is reviewed for the specific material and supplier availability. Price and estimated lead time depend on material procurement, geometry, quantity, machining, inspection and finishing scope, and are confirmed after technical review."
+      },
+      {
+        "question": "Are small quantities and material documents available?",
+        "answer": "There is no fixed MOQ. Request material records, dimensional reports or other documents in the RFQ. Availability, traceability, inspection coverage and cost must be agreed before order acceptance; documents are not automatically included."
+      }
+    ]
+  }
+}

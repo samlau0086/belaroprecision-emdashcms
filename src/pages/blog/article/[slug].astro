@@ -1,0 +1,7 @@
+---
+import BlogArticle from '../../../components/BlogArticle.astro';
+export const prerender = false;
+const slug = Astro.params.slug || '';
+return Astro.redirect(`/post/${encodeURIComponent(slug)}${Astro.url.search}${Astro.url.hash}`, 301);
+---
+<BlogArticle {...Astro.props} />

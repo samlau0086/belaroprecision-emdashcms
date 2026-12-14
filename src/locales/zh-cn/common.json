@@ -1,0 +1,663 @@
+{
+  "site": {
+    "location": "中国广东省深圳市宝安区沙井",
+    "factory_location": "中国广东省东莞市万江街道新和社区新华南路 115 号永利达智能工业园 A 栋明盛机械厂"
+  },
+  "search_dropdown": {
+    "show_options": "显示{label}选项",
+    "no_materials": "未找到匹配的材料，您可以自行输入材料。",
+    "no_countries": "未找到国家或地区。",
+    "invalid_selection": "请从列表中选择国家或地区。",
+    "options_label": "{label}选项",
+    "options_available": "共有{count}个{label}选项。"
+  },
+  "header": {
+    "data": {
+      "languages": {
+        "0": {
+          "label": {
+            "label_1": "英语"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "贝拉隆精密首页"
+        },
+        "strong_1": "BELARO",
+        "small_1": "PRECISION",
+        "nav": {
+          "aria_label_1": "主导航",
+          "aria_label_2": "手机导航"
+        },
+        "a_1": "能力",
+        "div": {
+          "aria_label_1": "能力子菜单",
+          "aria_label_2": "材料子菜单",
+          "aria_label_3": "能力子菜单",
+          "aria_label_4": "材料子菜单"
+        },
+        "a_2": "所有能力",
+        "a_3": "CNC加工",
+        "a_4": "CNC 铣削",
+        "a_5": "三轴CNC加工",
+        "a_6": "3+2 数控铣削",
+        "a_7": "5 轴数控加工",
+        "a_8": "数控车削",
+        "a_9": "二次加工",
+        "a_10": "OEM及小批量生产",
+        "a_11": "材料",
+        "a_12": "机械加工零件",
+        "a_13": "行业",
+        "a_14": "质量",
+        "a_15": "关于",
+        "a_16": "请求报价",
+        "button": {
+          "aria_label_1": "切换导航",
+          "aria_label_2": "关闭导航"
+        },
+        "summary_1": "能力",
+        "a_17": "所有能力",
+        "a_18": "CNC加工",
+        "a_19": "CNC 铣削",
+        "a_20": "三轴CNC加工",
+        "a_21": "3+2 数控铣削",
+        "a_22": "5 轴数控加工",
+        "a_23": "数控车削",
+        "a_24": "二次加工",
+        "a_25": "OEM及小批量生产",
+        "summary_2": "材料",
+        "a_26": "机械加工零件",
+        "a_27": "行业",
+        "a_28": "质量",
+        "a_29": "关于",
+        "a_30": "请求报价"
+      }
+    }
+  },
+  "footer": {
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "贝拉隆精密首页"
+        },
+        "strong_1": "BELARO",
+        "small_1": "PRECISION",
+        "p_1": "精密零件。可靠生产。",
+        "p_2": "为工业OEM制造商加工的CNC零件",
+        "h4_1": "探索",
+        "a_1": "CNC 能力",
+        "a_2": "CNC加工",
+        "a_3": "CNC 铣削",
+        "a_4": "数控车削",
+        "a_5": "二次加工",
+        "a_6": "OEM生产",
+        "a_7": "机械加工零件",
+        "a_8": "行业",
+        "a_9": "质量",
+        "a_10": "关于Belaro Precision",
+        "h4_2": "开始一个项目",
+        "a_11": "请求报价",
+        "a_12": "WhatsApp:",
+        "strong_2": "深圳办公室",
+        "strong_3": "东莞数控工厂",
+        "span_1": "欢迎基于图纸的询价",
+        "span_2": "Belaro Precision。版权所有。",
+        "nav": {
+          "aria_label_1": "网站政策"
+        },
+        "a_13": "隐私政策",
+        "a_14": "Cookie政策",
+        "a_15": "使用条款",
+        "button_1": "广告偏好"
+      }
+    }
+  },
+  "hero_slider": {
+    "data": {
+      "slides": {
+        "0": {
+          "label": {
+            "label_1": "为工业OEM提供CNC加工"
+          },
+          "title": {
+            "title_1": "精密CNC加工"
+          },
+          "accent": {
+            "accent_1": "面向 OEM 制造商。"
+          },
+          "text": {
+            "text_1": "基于图纸的工业机械、自动化系统及高要求生产应用的机械加工部件。"
+          },
+          "action": {
+            "action_1": "探索能力"
+          }
+        },
+        "1": {
+          "label": {
+            "label_1": "数控铣削与车削"
+          },
+          "title": {
+            "title_1": "你的图纸。"
+          },
+          "accent": {
+            "accent_1": "我们的加工重点。"
+          },
+          "text": {
+            "text_1": "从铣削的外壳和支架到车削的轴和套筒，每个组件都从审查您的需求开始。"
+          },
+          "action": {
+            "action_1": "探索加工工艺"
+          }
+        },
+        "2": {
+          "label": {
+            "label_1": "质量与检验"
+          },
+          "title": {
+            "title_1": "关键尺寸。"
+          },
+          "accent": {
+            "accent_1": "清晰的检验标准。"
+          },
+          "text": {
+            "text_1": "在生产开始之前对齐公差、材料要求和检验文件，并对每个零件的能力进行审核。"
+          },
+          "action": {
+            "action_1": "我们的质量方法"
+          }
+        },
+        "3": {
+          "label": {
+            "label_1": "低产量OEM生产"
+          },
+          "title": {
+            "title_1": "为您的下一批次而建。"
+          },
+          "accent": {
+            "accent_1": "准备好重复订单。"
+          },
+          "text": {
+            "text_1": "基于图纸的OEM零件生产支持，确认批量数量和制造要求以适应您的项目。"
+          },
+          "action": {
+            "action_1": "探索生产"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "section": {
+          "aria_label_1": "Belaro Precision加工亮点"
+        }
+      },
+      "home_hero": {
+        "a_1": "请求报价",
+        "strong_1": "快速响应与交货时间",
+        "small_1": "及时报价、工程沟通和交付，以缩短您的产品开发周期。",
+        "strong_2": "广泛的材料能力",
+        "small_2": "加工各种金属和工程塑料，以满足不同应用和性能需求。",
+        "strong_3": "复杂CNC加工",
+        "small_3": "复杂几何形状、多面加工、精密零件和多轴能力。",
+        "strong_4": "灵活的低量生产",
+        "small_4": "从单件原型到小批量，提供灵活的数量和制造解决方案。",
+        "strong_5": "精密检验与质量保证",
+        "small_5": "尺寸检验和质量控制以确保零件符合图纸要求和质量标准。",
+        "div": {
+          "aria_label_1": "选择一个滑块"
+        },
+        "button": {
+          "aria_label_1": "上一页",
+          "aria_label_2": "下一幻灯片",
+          "aria_label_3": "暂停幻灯片"
+        }
+      }
+    }
+  },
+  "rfq_section": {
+    "content": {
+      "rfq_section": {
+        "span_1": "请求报价",
+        "h2_1": "你的图纸。",
+        "h2_2": "我们的技术评审。",
+        "p_1": "完整 RFQ 请求（包括附件和表单字段）上限为 8 MiB；多份图纸和模型请使用 ZIP 文件。",
+        "p_2": "你的图纸可能包含机密技术信息。在达成适当的保密安排之前，请避免上传敏感文件。"
+      }
+    }
+  },
+  "rfq_form": {
+    "content": {
+      "page": {
+        "h3_1": "报价请求详情",
+        "span_1": "* 必填字段",
+        "label_1": "全名 *",
+        "input": {
+          "placeholder_1": "你的名字",
+          "placeholder_2": "name@company.com",
+          "placeholder_3": "有限公司"
+        },
+        "label_2": "商务邮箱 *",
+        "label_3": "公司名称 *",
+        "label_4": "上传图纸或CAD文件",
+        "span_2": "将您的文件拖放到这里",
+        "span_3": "或",
+        "span_4": "浏览文件",
+        "span_5": "文件保密，仅用于报价和加工您的零件。",
+        "a_1": "隐私政策",
+        "small_1": "支持 PDF、STEP、STP、IGES、IGS、X_T、DWG、DXF 或 ZIP。完整 RFQ 请求上限为 8 MiB。",
+        "button": {
+          "aria_label_1": "移除所选文件"
+        },
+        "button_1": "移除",
+        "span_6": "添加详情（可选）",
+        "small_2": "工艺、材料、数量、公差、文件及项目备注",
+        "label_5": "加工工艺",
+        "option_1": "选择工艺",
+        "option_2": "CNC 铣削",
+        "option_3": "数控车削",
+        "option_4": "不确定 — 请审核",
+        "label_6": "预估数量",
+        "option_5": "选择数量",
+        "option_6": "1–19 件",
+        "option_7": "20–50 件",
+        "option_8": "51–100 件",
+        "option_9": "101–500 件",
+        "option_10": "超过500件",
+        "option_11": "经常性/年度需求",
+        "label_7": "公差 / 关键要求",
+        "textarea": {
+          "placeholder_1": "列出关键尺寸、公差、表面光洁度或检验要求。",
+          "placeholder_2": "描述组件、应用、数量预测或任何其他有用的细节。"
+        },
+        "legend_1": "您需要的文件",
+        "label_8": "首次件检验报告",
+        "label_9": "CMM / 尺寸报告",
+        "label_10": "EN 10204 3.1 材料证书",
+        "p_1": "文件的可用性和范围将在报价时确认。",
+        "label_11": "项目详情",
+        "label_12": "我同意 Belaro Precision 可以就此询问与我联系。*",
+        "p_2": "阅读我们的",
+        "a_2": "隐私政策",
+        "p_3": "关于我们如何处理您的联系方式和技术文件。本次询问不会订阅营销电子邮件。另请参阅我们的",
+        "a_3": "使用条款",
+        "button_2": "提交询价单",
+        "p_4": "请启用JavaScript以提交此表单，或通过电子邮件联系我们。",
+        "p_5": "请不要在未先达成适当处理安排的情况下提交受出口管制或高度敏感的技术数据。"
+      }
+    },
+    "script": {
+      "part_details": "零件系列：{part}\n请描述您的零件和项目要求。",
+      "one_file": "请选择一个文件。多份图纸请合并为 ZIP 文件。",
+      "unsupported_file": "请选择支持的图纸、CAD 或 ZIP 文件。",
+      "request_too_large": "完整 RFQ 请求过大，请减小附件或使用 ZIP。",
+      "unavailable": "在线询价暂时不可用，请通过电子邮件联系我们。",
+      "submit": "提交询价单",
+      "changed": "询价内容已更改，请重新提交。",
+      "submitting": "正在提交询价…",
+      "check_field": "请检查此字段。",
+      "check_fields": "请检查标出的字段后重试。",
+      "success": "感谢您的询价。我们已收到信息，并将就您的项目与您联系。",
+      "submitted": "询价已提交 ✓",
+      "failure": "我们无法确认是否已收到您的询价。已保留您填写的内容，请通过电子邮件联系我们，或确认后再次提交。"
+    }
+  },
+  "country_select": {
+    "content": {
+      "page": {
+        "search_dropdown": {
+          "label_1": "国家 / 地区",
+          "placeholder_1": "搜索国家/地区"
+        }
+      }
+    }
+  },
+  "phone_field": {
+    "content": {
+      "page": {
+        "label_1": "电话 / WhatsApp",
+        "button": {
+          "aria_label_1": "选择电话区号"
+        },
+        "input": {
+          "aria_label_1": "搜索电话号码国家或代码",
+          "placeholder_1": "搜索国家或代码",
+          "placeholder_2": "电话号码"
+        },
+        "ul": {
+          "aria_label_1": "电话区号"
+        },
+        "p_1": "未找到国家或代码。"
+      }
+    }
+  },
+  "material_select": {
+    "data": {
+      "materials": {
+        "0": {
+          "0": {
+            "text_1": "铝合金 6061"
+          }
+        },
+        "1": {
+          "0": {
+            "text_1": "铝合金 6082"
+          }
+        },
+        "2": {
+          "0": {
+            "text_1": "铝合金 7075"
+          }
+        },
+        "3": {
+          "0": {
+            "text_1": "铝合金 5052"
+          }
+        },
+        "4": {
+          "0": {
+            "text_1": "铝合金 2024"
+          }
+        },
+        "5": {
+          "0": {
+            "text_1": "不锈钢 303"
+          }
+        },
+        "6": {
+          "0": {
+            "text_1": "不锈钢 304"
+          }
+        },
+        "7": {
+          "0": {
+            "text_1": "不锈钢 316"
+          }
+        },
+        "8": {
+          "0": {
+            "text_1": "不锈钢 316L"
+          }
+        },
+        "9": {
+          "0": {
+            "text_1": "不锈钢 17-4 PH"
+          }
+        },
+        "10": {
+          "0": {
+            "text_1": "碳钢 1018"
+          }
+        },
+        "11": {
+          "0": {
+            "text_1": "碳钢 1045"
+          }
+        },
+        "12": {
+          "0": {
+            "text_1": "合金钢4140"
+          }
+        },
+        "13": {
+          "0": {
+            "text_1": "黄铜 C360"
+          }
+        },
+        "14": {
+          "0": {
+            "text_1": "铜 C110"
+          }
+        },
+        "15": {
+          "0": {
+            "text_1": "青铜 C932"
+          }
+        },
+        "16": {
+          "0": {
+            "text_1": "钛2级"
+          }
+        },
+        "17": {
+          "0": {
+            "text_1": "钛合金5级"
+          }
+        },
+        "18": {
+          "0": {
+            "text_1": "聚甲醛 / POM"
+          }
+        },
+        "19": {
+          "0": {
+            "text_1": "尼龙 / PA"
+          }
+        },
+        "20": {
+          "0": {
+            "text_1": "聚醚醚酮（PEEK）"
+          }
+        },
+        "21": {
+          "0": {
+            "text_1": "PTFE"
+          }
+        },
+        "22": {
+          "0": {
+            "text_1": "ABS"
+          }
+        },
+        "23": {
+          "0": {
+            "text_1": "聚碳酸酯 / PC"
+          }
+        },
+        "24": {
+          "0": {
+            "text_1": "PMMA / 丙烯酸"
+          }
+        },
+        "25": {
+          "0": {
+            "text_1": "不确定 — 请提供建议"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "search_dropdown": {
+          "label_1": "材料",
+          "placeholder_1": "搜索或输入材料"
+        }
+      }
+    }
+  },
+  "secondary_process_support": {
+    "data": {
+      "copy": {
+        "text_1": "超越机械加工"
+      }
+    },
+    "content": {
+      "section": {
+        "a_1": "探索二次加工工艺",
+        "h3_1": "研磨",
+        "p_1": "对于需要在加工后进行磨削步骤的图纸，应根据几何形状、公差和工艺进行审查。",
+        "h3_2": "热处理",
+        "p_2": "根据您要求中规定的材料状态、硬度或处理规格进行协调。",
+        "h3_3": "表面处理",
+        "p_3": "根据表面处理规范、遮盖需求、功能表面和加工后尺寸进行审查。"
+      }
+    }
+  },
+  "back_to_top": {
+    "content": {
+      "page": {
+        "button": {
+          "aria_label_1": "返回顶部",
+          "title_1": "返回顶部"
+        }
+      }
+    }
+  },
+  "whats_app_float": {
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "在WhatsApp上聊天",
+          "title_1": "在WhatsApp上聊天"
+        }
+      }
+    }
+  },
+  "ad_attribution": {
+    "content": {
+      "ad_attribution": {
+        "h2_1": "广告偏好",
+        "p_1": "我们是否可以将 Google Ads 点击标识符保存最多 30 天，并将其包含在您的报价请求中以衡量广告效果？无论哪种方式，您的询问都是有效的。",
+        "a_1": "Cookie政策",
+        "button_1": "拒绝",
+        "button_2": "允许"
+      }
+    }
+  },
+  "legal_layout": {
+    "data": {
+      "copy": {
+        "text_1": "2026年11月5日"
+      },
+      "policies": {
+        "0": {
+          "title": {
+            "title_1": "隐私政策"
+          }
+        },
+        "1": {
+          "title": {
+            "title_1": "Cookie政策"
+          }
+        },
+        "2": {
+          "title": {
+            "title_1": "使用条款"
+          }
+        }
+      }
+    },
+    "content": {
+      "page_hero": {
+        "span_1": "BELARO PRECISION / 网站信息",
+        "p_1": "最后更新："
+      },
+      "section": {
+        "nav": {
+          "aria_label_1": "网站政策"
+        },
+        "h2_1": "有问题吗？",
+        "p_1": "就本通知或您的咨询联系 Belaro Precision。",
+        "a_1": "联系我们"
+      }
+    }
+  },
+  "material_links": {
+    "aluminum": "铝合金 CNC 加工",
+    "stainless_steel": "不锈钢 CNC 加工",
+    "brass": "黄铜 CNC 加工",
+    "carbon_alloy_steel": "碳钢与合金钢 CNC 加工",
+    "titanium": "钛材 CNC 加工",
+    "engineering_plastics": "工程塑料 CNC 加工"
+  },
+  "machined_parts": {
+    "mounting_brackets": {
+      "title": "安装支架",
+      "process": "CNC 铣削",
+      "application": "设备安装与定位",
+      "description": "用于将传感器、工具和机械组件安装到您的设备上的定制支架和支撑件。",
+      "features": [
+        "安装面和孔位",
+        "槽口、口袋及工具通道",
+        "装配间隙和边缘要求"
+      ]
+    },
+    "machined_blocks": {
+      "title": "机加工块",
+      "process": "CNC 铣削",
+      "application": "定位与装配界面",
+      "description": "用于工业组件的基于图纸的块体和安装底座，带有加工面、凹槽和孔图案。",
+      "features": [
+        "基准面和定位特征",
+        "孔的位置和深度",
+        "平面度和垂直度要求"
+      ]
+    },
+    "precision_shafts": {
+      "title": "精密轴",
+      "process": "数控车削",
+      "application": "旋转及导向组件",
+      "description": "在轴承座、配合零件和功能表面处检查阶梯轴和旋转部件",
+      "features": [
+        "直径配合和肩部位置",
+        "跳动与同心度要求",
+        "配合特征的表面粗糙度"
+      ]
+    },
+    "bushings_sleeves": {
+      "title": "衬套和套筒",
+      "process": "数控车削",
+      "application": "间距、导向及配合接口",
+      "description": "用于需要定义内外尺寸的组件的定制衬套、套筒和间隔件。",
+      "features": [
+        "孔径和外径匹配",
+        "壁厚和总体长度",
+        "端面、倒角和表面处理"
+      ]
+    },
+    "custom_connectors": {
+      "title": "定制连接器",
+      "process": "数控车削",
+      "application": "机械连接件与适配器",
+      "description": "基于图纸的金属适配器和连接部件，具备项目特定接口和车削特征。",
+      "features": [
+        "螺纹标准及配合接口",
+        "肩部位置及孔径几何形状",
+        "二次加工要求"
+      ]
+    },
+    "plates_housings": {
+      "title": "板材与外壳",
+      "process": "CNC 铣削",
+      "application": "设备结构与外壳",
+      "description": "用于支撑、定位或封闭工业设备中组件的加工板和壳体设计。",
+      "features": [
+        "口袋几何形状和壁厚",
+        "安装模式和基准参考",
+        "功能和外观表面"
+      ]
+    }
+  },
+  "material_page": {
+    "hero_alt": "CNC 设备加工零部件；图片仅作工艺场景参考，不用于证明指定材料",
+    "breadcrumb": "面包屑导航",
+    "home": "首页",
+    "materials": "材料",
+    "machining_eyebrow": "{material} CNC 加工",
+    "request_quote": "获取报价",
+    "page_sections": "页面章节",
+    "faq": "常见问题",
+    "inspection_alt": "尺寸检验工艺场景；测量范围按项目确认",
+    "inspection_note": "检验场景示意。测量方法、材料记录和报告覆盖范围在报价阶段确认。",
+    "faq_eyebrow": "08 / 询价前须知",
+    "faq_title": "常见问题",
+    "quote_eyebrow": "09 / 获取报价",
+    "quote_title_1": "您的图纸。",
+    "quote_title_2": "我们的技术评审。",
+    "quote_intro": "上传图纸，获取{material}加工技术评审和报价。",
+    "quote_note": "单个文件最大 20 MB；多份图纸和模型请使用 ZIP。材料可用性、工艺范围、文件、价格和预计交期将在报价阶段确认。",
+    "contact": "联系 Belaro Precision"
+  }
+}

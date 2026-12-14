@@ -1,0 +1,346 @@
+{
+  "data": {
+    "grades": {
+      "0": {
+        "1": {
+          "text_1": "Often considered for machined parts where the specified standard, corrosion requirements and application permit its use."
+        }
+      },
+      "1": {
+        "1": {
+          "text_1": "A common enquiry option for general industrial components; exact condition and specification must be stated."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "316 / 316L"
+        },
+        "1": {
+          "text_1": "Requested where the design calls for the relevant corrosion performance, grade standard and material condition."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "17-4 PH"
+        },
+        "1": {
+          "text_1": "A precipitation-hardening stainless steel option that requires the specified condition, heat treatment and hardness requirements."
+        }
+      }
+    },
+    "parts": {
+      "0": {
+        "title": {
+          "title_1": "Precision shafts"
+        },
+        "text": {
+          "text_1": "Stepped diameters, shoulders, threads and bearing interfaces reviewed for fits, runout and surface requirements."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Bushings & sleeves"
+        },
+        "text": {
+          "text_1": "Internal and external diameters, grooves and mating surfaces for industrial assemblies."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Custom connectors"
+        },
+        "text": {
+          "text_1": "Turned and milled connection features with threads, wrench flats, ports and controlled interfaces."
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Machined blocks"
+        },
+        "text": {
+          "text_1": "Faces, pockets, bores and hole patterns for mounting, fluid-control and equipment interfaces."
+        }
+      }
+    },
+    "processes": {
+      "0": {
+        "0": {
+          "text_1": "CNC Milling"
+        },
+        "1": {
+          "text_1": "Faces, pockets, slots, bores and hole patterns with the cutting route reviewed for stainless steel geometry and access."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "CNC Turning"
+        },
+        "1": {
+          "text_1": "Diameters, shoulders, grooves, bores and threads for rotational stainless steel components."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "3-Axis Machining"
+        },
+        "1": {
+          "text_1": "Accessible features on blocks, plates, brackets and other prismatic parts."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "3+2-Axis Milling"
+        },
+        "1": {
+          "text_1": "Fixed-angle positioning for inclined faces and multi-side features while the rotary axes remain stationary during cutting."
+        }
+      },
+      "4": {
+        "0": {
+          "text_1": "Simultaneous 5-Axis"
+        },
+        "1": {
+          "text_1": "Coordinated linear and rotary motion for complex surfaces and multi-directional tool access."
+        }
+      }
+    },
+    "part_alts": {
+      "0": {
+        "text_1": "Stainless steel stepped shaft with shoulders, grooves and an end thread"
+      },
+      "1": {
+        "text_1": "Stainless steel flanged sleeve with a through bore and mounting holes"
+      },
+      "2": {
+        "text_1": "Stainless steel threaded connector with hexagonal wrench flats"
+      },
+      "3": {
+        "text_1": "Stainless steel equipment interface block with threaded ports and a side slot"
+      }
+    },
+    "process_images": {
+      "0": {
+        "alt": {
+          "alt_1": "Vertical end mill above a stainless steel interface body secured to a CNC table"
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "Lathe chuck holding a stainless steel shaft with a turning tool at its shoulder"
+        }
+      },
+      "2": {
+        "alt": {
+          "alt_1": "Vertical milling setup for a stainless steel plate with a pocket and mounting holes"
+        }
+      },
+      "3": {
+        "alt": {
+          "alt_1": "Stainless steel port body held at an indexed angle beneath a vertical cutting tool"
+        }
+      },
+      "4": {
+        "alt": {
+          "alt_1": "Contoured stainless steel housing on a rotary fixture with a cutting tool beside its wall"
+        }
+      }
+    },
+    "finishes": {
+      "0": {
+        "title": {
+          "title_1": "Passivation"
+        },
+        "alt": {
+          "alt_1": "Clean stainless steel connector with an external thread and visible machining texture"
+        },
+        "text": {
+          "text_1": "Provide the applicable specification, required preparation, test or documentation needs and surfaces included in the treatment."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Bead blasting"
+        },
+        "alt": {
+          "alt_1": "Stainless steel sensor cover with a matte surface and four mounting holes"
+        },
+        "text": {
+          "text_1": "Identify the target texture, reference appearance, media requirements and areas that must remain protected."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Polishing"
+        },
+        "alt": {
+          "alt_1": "Stainless steel equipment collar with a satin metallic surface, through bore and mounting holes"
+        },
+        "text": {
+          "text_1": "Mark the surfaces involved, target finish or roughness, grain direction, edge requirements and controlled dimensions."
+        }
+      }
+    },
+    "faqs": {
+      "0": {
+        "0": {
+          "text_1": "Which stainless steel grade should I specify?"
+        },
+        "1": {
+          "text_1": "Use the exact grade, standard and material condition required by the design. 303, 304, 316, 316L and 17-4 PH are enquiry options, not guarantees of stock, interchangeability or suitability. If the grade is undecided, share the operating environment and design constraints for review."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "What drawings and files do you need?"
+        },
+        "1": {
+          "text_1": "A dimensioned PDF drawing and a STEP model, if available, help define the component. Include the revision, material condition, quantity, datums, critical tolerances, threads, surface requirements and finish. Upload one file up to 20 MB, or package related files in a ZIP."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "What machining accuracy can you achieve?"
+        },
+        "1": {
+          "text_1": "There is no universal tolerance for every stainless steel component. Feature size, geometry, material condition, fixturing, tool access and inspection requirements are reviewed against the drawing. Critical dimensions and acceptance criteria must be agreed during quotation."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "Can I request passivation, bead blasting or polishing?"
+        },
+        "1": {
+          "text_1": "Include the applicable treatment specification, target appearance, masking areas and dimensions that apply after finishing. These are project-review requests, not guaranteed standard options. Supplier availability, compatibility, inspection and cost are confirmed before order acceptance."
+        }
+      },
+      "4": {
+        "0": {
+          "text_1": "Do you accept small quantities and repeat orders?"
+        },
+        "1": {
+          "text_1": "There is no fixed minimum order quantity. Initial parts, low-volume batches and repeat production are reviewed according to geometry, setup, material requirements and inspection scope. Share both the immediate quantity and expected recurring demand."
+        }
+      },
+      "5": {
+        "0": {
+          "text_1": "Can I request inspection reports or material certificates?"
+        },
+        "1": {
+          "text_1": "List the documents you need in the RFQ, such as an FAI report, a CMM / dimensional report or an EN 10204 3.1 material certificate. Availability, measurement scope, traceability and any additional cost must be agreed; these documents are not automatically included."
+        }
+      },
+      "6": {
+        "0": {
+          "text_1": "How are price and lead time confirmed?"
+        },
+        "1": {
+          "text_1": "Price and estimated lead time depend on the drawing, grade and condition, material availability, quantity, machining route, inspection and finishing scope. Production and delivery timing are confirmed for the specific order after technical review."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Stainless Steel CNC Machining for Precision OEM Components",
+        "description_1": "Drawing-based stainless steel CNC milling and turning for OEM shafts, bushings, connectors and machined blocks. Discuss grades, tolerances, finishing and production requirements."
+      }
+    },
+    "stainless_hero": {
+      "image": {
+        "alt_1": "Stainless steel stepped shaft and threaded connector on an industrial workbench"
+      },
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Materials",
+      "span_1": "Stainless Steel CNC Machining",
+      "span_2": "STAINLESS STEEL CNC MACHINING",
+      "h1_1": "Precision Stainless Steel CNC Machining for OEM Components",
+      "p_1": "Drawing-based stainless steel components for industrial equipment, machinery, and OEM production.",
+      "a_3": "Request a Quote"
+    },
+    "capabilities": {
+      "span_1": "01 / CAPABILITIES",
+      "h2_1": "Stainless Steel Machining Capabilities",
+      "p_1": "Stainless steel milling and turning for custom components made to your engineering drawing. The machining route is reviewed around the grade, material condition, geometry and critical features of each part.",
+      "li_1": "Faces, profiles, pockets and slots",
+      "li_2": "Precision hole locations, bores and threaded features",
+      "li_3": "Turned diameters, shoulders, grooves and mating interfaces",
+      "li_4": "Complex geometry reviewed for tool access, heat, work hardening and fixturing",
+      "a_1": "Explore CNC capabilities",
+      "image": {
+        "alt_1": "Stainless steel port body with a top bore, wrench flats, side threads and mounting base"
+      }
+    },
+    "stainless_grades": {
+      "span_1": "02 / MATERIAL SELECTION",
+      "h2_1": "Stainless Steel Grades",
+      "p_1": "Start with the exact grade, standard and condition on your drawing. The following grades are listed in our enquiry form; stock, procurement, machining suitability and documentation are confirmed for each project.",
+      "span_2": "STAINLESS STEEL",
+      "p_2": "Need another grade or help reviewing the specification? Include the operating environment and requirements in the RFQ. No material substitution is assumed without agreement."
+    },
+    "components": {
+      "span_1": "03 / COMPONENT TYPES",
+      "h2_1": "Typical Stainless Steel Components",
+      "p_1": "Illustrated component types for industrial assemblies, quoted to your drawing and specified stainless steel grade.",
+      "a_1": "View part family"
+    },
+    "processes": {
+      "span_1": "04 / MACHINING ROUTES",
+      "h2_1": "CNC Machining Processes",
+      "p_1": "Belaro Precision supports the following machining configurations. Selection for a stainless steel part depends on its drawing, grade and condition, tool access, cutting strategy and required inspection."
+    },
+    "quality": {
+      "span_1": "05 / INSPECTION",
+      "h2_1": "Tolerances & Quality Control",
+      "p_1": "Identify the dimensions that control fit and function. Tolerance feasibility and the measurement approach are reviewed per feature, rather than covered by a blanket accuracy claim.",
+      "a_1": "Our quality approach",
+      "image": {
+        "alt_1": "Indicator contacting a stainless steel stepped shaft supported between centers"
+      },
+      "dt_1": "Datums & critical features",
+      "dd_1": "Define locating faces, hole positions, fits, threads, runout and surface requirements on the controlled drawing.",
+      "dt_2": "Dimensional verification",
+      "dd_2": "Agree measurement methods, acceptance criteria and first-part, sampling or full-inspection scope before production.",
+      "dt_3": "Material & inspection documents",
+      "dd_3": "Request the reports and material records you need. Equipment, document availability and coverage are confirmed during quotation.",
+      "dt_4": "After-finishing dimensions",
+      "dd_4": "State which dimensions apply after treatment, together with masking, edge and cosmetic requirements."
+    },
+    "finishing": {
+      "span_1": "06 / FINISHING REQUIREMENTS",
+      "h2_1": "Surface Finishing",
+      "p_1": "Surface finishing is coordinated through our Dongguan and Shenzhen supplier network where agreed. The requests below are assessed for supplier availability, grade compatibility and specification; they are not unconditional in-house capability claims.",
+      "a_1": "Discuss coordinated finishing"
+    },
+    "production": {
+      "span_1": "07 / ORDER PLANNING",
+      "h2_1": "Production & Orders",
+      "p_1": "Initial parts, low-volume batches, batch manufacturing and repeat orders are reviewed around your component. There is no fixed MOQ; setup, material availability and order suitability depend on the project.",
+      "a_1": "OEM production approach",
+      "image": {
+        "alt_1": "Stainless steel connector beside individually wrapped parts in a protective shipping box"
+      },
+      "h3_1": "Align the requirements",
+      "p_2": "Share the drawing revision, grade and condition, quantity, finishing and inspection needs.",
+      "h3_2": "Confirm scope & timing",
+      "p_3": "Agree the production route, price and estimated lead time after technical review.",
+      "h3_3": "Plan repeat demand",
+      "p_4": "Provide forecasts and identify revisions or specification changes before each repeat order."
+    },
+    "faq": {
+      "span_1": "08 / BEFORE YOU ENQUIRE",
+      "h2_1": "Frequently Asked Questions"
+    },
+    "quote": {
+      "span_1": "09 / REQUEST A QUOTE",
+      "h2_1": "Your drawing.",
+      "h2_2": "Our technical review.",
+      "p_1": "Upload your drawing for a stainless steel machining review and quotation. Include the grade and condition, quantity, critical dimensions and required finish when available.",
+      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material, document availability and delivery timing are confirmed during quotation.",
+      "a_1": "Contact Belaro Precision"
+    }
+  }
+}

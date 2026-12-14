@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import RfqSection from '../../components/RfqSection.astro';
+import Footer from '../../components/Footer.astro';
+import { Image } from 'astro:assets';
+import { images } from '../../data/images';
+import servicesHero from '../../assets/images/pages/services/services-cnc-part-families-hero.webp';
+import { createPageI18n } from '../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'services/index');
+---
+
+<BaseLayout title={t('content.page.base_layout.title_1')} description={t('content.page.base_layout.description_1')}>
+  <Header quoteHref="#rfq-form" />
+  <main class="services-page">
+    <section class="page-hero services-hero">
+      <div class="services-hero-media"><Image src={servicesHero} alt={t('content.page_hero.image.alt_1')} widths={[480, 800, 1160, 1672]} sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="services-hero-shade" aria-hidden="true"></div>
+      <div class="container"><span class="eyebrow eyebrow-light">{t('content.page_hero.span_1')}</span><h1>{t('content.page_hero.h1_1')}<br/><em>{t('content.page_hero.em_1')}</em></h1><p>{t('content.page_hero.p_1')}</p></div>
+    </section>
+    <section class="section"><div class="container">
+      <div class="machining-overview"><h2>{t('content.section.h2_1')}</h2><p>{t('content.section.p_1')}</p><a class="button button-outline" href={pageHref('/services/cnc-machining/')}>{t('content.section.a_1')} <span aria-hidden="true">&#8594;</span></a></div>
+      <div class="service-row" id="milling"><div class="service-image"><Image src={images['hero-cnc-milling']} alt={t('content.section.image.alt_1')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 48px), 550px" loading="eager" decoding="async"/></div><div class="service-copy"><span class="eyebrow">{t('content.section.span_1')}</span><h2>{t('content.section.h2_2')}<br/><em>{t('content.section.em_1')}</em></h2><p>{t('content.section.p_2')}</p><ul class="check-list"><li>{t('content.section.li_1')}</li><li>{t('content.section.li_2')}</li><li>{t('content.section.li_3')}</li><li>{t('content.section.li_4')}</li></ul><div class="milling-actions"><a class="button button-outline" href={pageHref('/services/cnc-milling/')}>{t('content.section.a_2')} <span aria-hidden="true">→</span></a><a class="button button-orange" href={pageHref('/contact/?process=milling#rfq-form')}>{t('content.section.a_3')} <span aria-hidden="true">↗</span></a></div></div></div>
+      <div class="service-row service-row-reverse" id="turning"><div class="service-image"><Image src={images['hero-cnc-turning']} alt={t('content.section.image.alt_2')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 48px), 550px" loading="lazy" decoding="async"/></div><div class="service-copy"><span class="eyebrow">{t('content.section.span_2')}</span><h2>{t('content.section.h2_3')}<br/><em>{t('content.section.em_2')}</em></h2><p>{t('content.section.p_3')}</p><ul class="check-list"><li>{t('content.section.li_5')}</li><li>{t('content.section.li_6')}</li><li>{t('content.section.li_7')}</li><li>{t('content.section.li_8')}</li></ul><div class="turning-actions"><a class="button button-outline" href={pageHref('/services/cnc-turning/')}>{t('content.section.a_4')} <span aria-hidden="true">→</span></a><a class="button button-orange" href={pageHref('/contact/?process=turning#rfq-form')}>{t('content.section.a_5')} <span aria-hidden="true">↗</span></a></div></div></div>
+      <div class="service-row" id="secondary-processes"><div class="service-image"><Image src={images['secondary-ground-shaft-detail']} alt={t('content.section.image.alt_3')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 36px), 550px" loading="lazy" decoding="async" /></div><div class="service-copy"><span class="eyebrow">{t('content.section.span_3')}</span><h2>{t('content.section.h2_4')}<br/><em>{t('content.section.em_3')}</em></h2><p>{t('content.section.p_4')}</p><div class="secondary-tags"><span>{t('content.section.span_4')}</span><span>{t('content.section.span_5')}</span><span>{t('content.section.span_6')}</span></div><a class="button button-outline" href={pageHref('/services/secondary-processes/')}>{t('content.section.a_6')} <span aria-hidden="true">→</span></a></div></div>
+      <div class="service-row service-row-reverse" id="production"><div class="service-image"><Image src={images['production-separated-components-batch']} alt={t('content.section.image.alt_4')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 36px), 550px" loading="lazy" decoding="async" /></div><div class="service-copy"><span class="eyebrow">{t('content.section.span_7')}</span><h2>{t('content.section.h2_5')}<br/><em>{t('content.section.em_4')}</em></h2><p>{t('content.section.p_5')}</p><a class="button button-outline" href={pageHref('/services/production/')}>{t('content.section.a_7')} <span aria-hidden="true">→</span></a></div></div>
+    </div></section>
+    <RfqSection description={t('content.page.rfq_section.description_1')} />
+  </main>
+  <Footer quoteHref="#rfq-form" />
+</BaseLayout>
+
+<style is:global>
+  /* 仅作用于本页，不依赖组件转发 Astro 作用域属性。背景等比裁切，正文完整显示。 */
+  .services-page .services-hero{position:relative;isolation:isolate;overflow:hidden;padding:0;min-height:560px;display:flex;align-items:center}
+  .services-page .services-hero:after{display:none}
+  .services-page .services-hero-media{position:absolute;inset:0;z-index:-2}
+  .services-page .services-hero-media img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover;object-position:center}
+  .services-page .services-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,23,42,.95),rgba(9,23,42,.82) 30%,rgba(9,23,42,.08) 65%,transparent)}
+  .services-page .services-hero .container{position:relative;padding-block:72px}
+  .services-page .services-hero h1{font-size:48px;line-height:1.15;max-width:470px;letter-spacing:0}
+  .services-page .services-hero p{max-width:390px}
+  .services-page .service-image,.services-page .service-copy{min-width:0}
+  .services-page .service-image img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+  .services-page .service-copy h2{letter-spacing:0}
+  .services-page .machining-overview{border-bottom:1px solid var(--line);padding-bottom:36px;margin-bottom:60px}
+  .services-page .machining-overview h2{font-size:32px;letter-spacing:0}
+  .services-page .machining-overview p{color:var(--muted);max-width:720px}
+  .services-page .milling-actions,.services-page .turning-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;width:100%;max-width:540px}
+  .services-page .secondary-tags{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px}
+  .services-page .secondary-tags span{background:var(--soft);border:1px solid var(--line);padding:8px 12px;font-size:16px;font-weight:600}
+  @media(max-width:1100px){
+    .services-page .services-hero h1{font-size:42px;max-width:410px}
+    .services-page .services-hero-shade{background:linear-gradient(90deg,rgba(9,23,42,.94),rgba(9,23,42,.72) 45%,rgba(9,23,42,.12))}
+  }
+  @media(max-width:700px){
+    .services-page .services-hero{min-height:620px;align-items:flex-start}
+    .services-page .services-hero-media img{object-position:64% center}
+    .services-page .services-hero-shade{background:linear-gradient(180deg,rgba(9,23,42,.94),rgba(9,23,42,.8) 46%,rgba(9,23,42,.12))}
+    .services-page .services-hero h1{font-size:36px}
+    .services-page .services-hero .container{padding-block:44px}
+    .services-page .milling-actions,.services-page .turning-actions{grid-template-columns:1fr}
+    .services-page .milling-actions .button,.services-page .turning-actions .button{width:100%}
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+import BlogListing from '../../../components/BlogListing.astro';
+import { blogPageProps } from '../../../lib/blog-routes';
+import { blogCategories } from '../../../lib/blog-utils.mjs';
+export const prerender = false;
+const { posts, alternates } = await blogPageProps('zh-cn');
+---
+<BlogListing posts={posts} categories={blogCategories(posts)} locale="zh-cn" alternates={alternates} />
+

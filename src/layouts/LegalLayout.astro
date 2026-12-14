@@ -1,0 +1,34 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+import { createPageI18n } from '../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
+interface Props { title: string; description: string; updated?: string; updatedLabel?: string; }
+const { title, description, updated = '2026-11-05', updatedLabel = t('legal_layout.data.copy.text_1') } = Astro.props;
+const policies = [
+  { href: '/privacy-policy/', title: t('legal_layout.data.policies.0.title.title_1') },
+  { href: '/cookie-policy/', title: t('legal_layout.data.policies.1.title.title_1') },
+  { href: '/terms-of-use/', title: t('legal_layout.data.policies.2.title.title_1') },
+];
+---
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <section class="page-hero page-hero-compact"><div class="container">
+      <span class="eyebrow eyebrow-light">{t('legal_layout.content.page_hero.span_1')}</span>
+      <h1>{title}</h1><p>{description}</p><p class="updated">{t('legal_layout.content.page_hero.p_1')} <time datetime={updated}>{updatedLabel}</time></p>
+    </div></section>
+    <section class="section"><div class="container legal-grid">
+      <aside><nav aria-label={t('legal_layout.content.section.nav.aria_label_1')}>{policies.map(policy => <a href={pageHref(policy.href)} aria-current={Astro.url.pathname === pageHref(policy.href) ? 'page' : undefined}>{policy.title}<span aria-hidden="true">→</span></a>)}</nav><div class="legal-contact"><h2>{t('legal_layout.content.section.h2_1')}</h2><p>{t('legal_layout.content.section.p_1')}</p><a href={`mailto:${site.email}`}>{site.email}</a><a href={pageHref('/contact/')}>{t('legal_layout.content.section.a_1')}</a></div></aside>
+      <article class="legal-content"><slot /></article>
+    </div></section>
+  </main><Footer />
+</BaseLayout>
+<style>
+  .updated{font-size:16px!important;margin:24px 0 0}.legal-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:75px;align-items:start}.legal-grid aside{position:sticky;top:28px}.legal-grid aside nav{border-top:1px solid var(--line)}.legal-grid aside nav a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600}.legal-grid aside nav a[aria-current]{color:#a74b19}.legal-contact{background:var(--soft);padding:24px;margin-top:28px;overflow-wrap:anywhere}.legal-contact h2{font-size:23px;letter-spacing:-.5px;margin-bottom:12px}.legal-contact p{color:var(--muted);font-size:16px}.legal-contact a{display:block;font-size:16px;margin-top:12px}.legal-content{min-width:0;overflow-wrap:anywhere}.legal-content :global(h2){font-size:27px;line-height:1.3;letter-spacing:-.6px;margin:36px 0 16px}.legal-content :global(h2:first-child){margin-top:0}.legal-content :global(p),.legal-content :global(li){color:#465365}.legal-content :global(li){margin:8px 0}.legal-content :global(ul){padding-left:22px}.legal-content :global(a){text-decoration:underline;text-underline-offset:3px;color:#a74b19}.legal-grid a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+  .legal-grid aside{top:calc(var(--header-height) + 28px)}
+  @media(max-width:900px){.legal-grid{grid-template-columns:220px minmax(0,1fr);gap:36px}}
+  @media(max-width:700px){.legal-grid{grid-template-columns:minmax(0,1fr);gap:36px}.legal-grid aside{position:static}.legal-contact{margin-top:20px}.legal-content :global(h2){font-size:25px}}
+</style>

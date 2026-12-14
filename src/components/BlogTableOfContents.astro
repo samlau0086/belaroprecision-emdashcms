@@ -1,0 +1,157 @@
+---
+import { parseHTML } from 'linkedom';
+import { collectArticleHeadings } from '../lib/blog-toc.mjs';
+
+const { locale = 'en-us' } = Astro.props;
+const label = locale === 'zh-cn' ? '文章目录' : 'Table of contents';
+const expandLabel = locale === 'zh-cn' ? '展开全部目录' : 'Show full table of contents';
+const collapseLabel = locale === 'zh-cn' ? '收起目录' : 'Collapse table of contents';
+// 在完整模块渲染后提取标题，兼容 ACF 模块与旧文章，保留原有作用域属性。
+const html = await Astro.slots.render('default');
+const { document } = parseHTML('<html><body></body></html>');
+document.body.innerHTML = html;
+const content = document.querySelector('[data-article-content]');
+const entries = content ? collectArticleHeadings(content) : [];
+---
+
+<div class="article-toc" data-article-toc hidden={!entries.length}>
+  <details>
+    <summary>{label}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary>
+    <nav id="article-toc-content" aria-label={label} data-toc-full>
+      <ol>{entries.map(entry => <li data-level={entry.level}><a href={`#${encodeURIComponent(entry.id)}`}>{entry.text}</a></li>)}</ol>
+    </nav>
+  </details>
+  <nav class:list={['article-toc-preview', { 'has-more': entries.length > 3 }]} aria-label={label} data-toc-preview>
+    <ol>{entries.slice(0, 3).map(entry => <li data-level={entry.level}><a href={`#${encodeURIComponent(entry.id)}`}>{entry.text}</a></li>)}</ol>
+  </nav>
+  <button class="article-toc-toggle" type="button" data-toc-toggle data-expand-label={expandLabel} data-collapse-label={collapseLabel} aria-expanded="false" aria-controls="article-toc-content" hidden>
+    <span data-toc-toggle-label>{expandLabel}</span>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+  </button>
+  <aside class="article-toc-floating" data-toc-floating hidden>
+    <details data-toc-floating-details>
+      <summary>{label}<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg></summary>
+      <nav aria-label={label}>
+        <ol>{entries.map(entry => <li data-level={entry.level}><a href={`#${encodeURIComponent(entry.id)}`}>{entry.text}</a></li>)}</ol>
+      </nav>
+    </details>
+  </aside>
+</div>
+<Fragment set:html={document.body.innerHTML} />
+
+<script>
+  import { refreshArticleToc } from '../lib/blog-toc.mjs';
+  document.querySelectorAll<HTMLElement>('[data-article-toc]').forEach(toc => {
+    const details = toc.querySelector('details');
+    const button = toc.querySelector<HTMLButtonElement>('[data-toc-toggle]');
+    const label = button?.querySelector('[data-toc-toggle-label]');
+    if (!details || !button || !label) return;
+
+    const syncToggle = () => {
+      button.setAttribute('aria-expanded', String(details.open));
+      label.textContent = (details.open ? button.dataset.collapseLabel : button.dataset.expandLabel) || '';
+    };
+    // 共用原生 details 状态，顶部与底部入口始终同步；无脚本时保留顶部原生入口。
+    button.hidden = false;
+    syncToggle();
+    details.addEventListener('toggle', syncToggle);
+    button.addEventListener('click', () => {
+      details.open = !details.open;
+      syncToggle();
+      // 长目录收起后避免焦点按钮移出当前视口。
+      if (!details.open) button.scrollIntoView({ block: 'nearest' });
+    });
+
+    const floating = toc.querySelector<HTMLElement>('[data-toc-floating]');
+    const floatingDetails = floating?.querySelector('details');
+    const article = toc.closest('article')?.querySelector('[data-article-content]');
+    if (!floating || !floatingDetails || !article) return;
+    // 原生正文编辑器在客户端挂载，挂载后及编辑标题时同步目录。
+    if (article.querySelector('astro-island')) {
+      const root = toc.closest('article');
+      let tocFrame = 0;
+      const refresh = () => {
+        if (tocFrame || !root) return;
+        tocFrame = requestAnimationFrame(() => {
+          tocFrame = 0;
+          refreshArticleToc(root);
+        });
+      };
+      new MutationObserver(refresh).observe(article, { childList: true, subtree: true, characterData: true });
+      refresh();
+    }
+    const wideScreen = matchMedia('(min-width: 2112px)');
+    const setDefaultState = () => { floatingDetails.open = wideScreen.matches; };
+    setDefaultState();
+    wideScreen.addEventListener('change', setDefaultState);
+    let frame = 0;
+    const updateFloating = () => {
+      frame = 0;
+      const headerBottom = Math.max(0, document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0);
+      floating.style.setProperty('--toc-sticky-top', `${headerBottom + 16}px`);
+      // 仅在原目录向上离屏且仍在阅读正文时显示，不占据原布局位置。
+      floating.hidden = toc.hidden || toc.getBoundingClientRect().bottom > headerBottom || article.getBoundingClientRect().bottom <= headerBottom + 80;
+    };
+    const scheduleUpdate = () => { if (!frame) frame = requestAnimationFrame(updateFloating); };
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    new ResizeObserver(scheduleUpdate).observe(toc);
+    new ResizeObserver(scheduleUpdate).observe(article);
+    floating.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        floatingDetails.open = false;
+        floatingDetails.querySelector('summary')?.focus();
+      }
+    });
+    floating.addEventListener('click', event => {
+      if ((event.target as Element).closest('a') && !wideScreen.matches) {
+        floatingDetails.open = false;
+      }
+    });
+    updateFloating();
+  });
+</script>
+
+<style>
+  .article-toc { margin: 0 0 2.5rem; padding: 2rem 2.5rem; background: #f4f6f8; color: #26384a; font-size: 16px; }
+  .article-toc[hidden] { display: none; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: fit-content; max-width: 100%; min-height: 44px; padding: .6rem 1.25rem; border: 2px solid #536273; border-radius: 3px; font-weight: 500; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: #a95412; border-color: #a95412; }
+  summary:focus-visible, .article-toc-toggle:focus-visible, .article-toc :global(a:focus-visible) { outline: 3px solid #f2a34a; outline-offset: 4px; }
+  summary svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  details[open] summary svg { transform: rotate(180deg); }
+  details[open] + .article-toc-preview { display: none; }
+  /* 收起预览统一向下淡出，恰好三项的目录也保持参考图效果。 */
+  .article-toc-preview {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+  }
+  .article-toc-preview:focus-within { -webkit-mask-image: none; mask-image: none; }
+  .article-toc-toggle { display: flex; align-items: center; justify-content: center; gap: .5rem; box-sizing: border-box; width: fit-content; max-width: 100%; min-height: 44px; margin: .75rem auto 0; padding: .5rem 1rem; appearance: none; border: 1px solid #536273; border-radius: 3px; background: transparent; color: inherit; font: inherit; line-height: 1.5; cursor: pointer; }
+  .article-toc-toggle[hidden] { display: none; }
+  .article-toc-toggle:hover { color: #a95412; border-color: #a95412; }
+  .article-toc-toggle svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .article-toc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  nav { margin-top: 1.5rem; }
+  ol { margin: 0; padding-left: 1.5rem; }
+  .article-toc :global(li) { padding: .2rem 0 .2rem .2rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .article-toc :global(li[data-level="3"]) { margin-left: 1.25rem; }
+  .article-toc :global(a) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .article-toc :global(a:hover) { color: #a95412; }
+  .article-toc-floating { position: fixed; z-index: 40; top: var(--toc-sticky-top, 104px); left: 16px; max-width: calc(100vw - 32px); background: #f4f6f8; border: 1px solid #dce2e9; border-radius: 4px; box-shadow: 0 8px 24px rgb(16 35 61 / 12%); }
+  .article-toc-floating[hidden] { display: none; }
+  .article-toc-floating summary { width: 100%; box-sizing: border-box; border: 0; padding: .65rem 1rem; font-size: 16px; }
+  .article-toc-floating details[open] { width: 318px; max-width: calc(100vw - 34px); }
+  .article-toc-floating nav { margin-top: 0; padding: .75rem 1rem 1rem; border-top: 1px solid #dce2e9; max-height: calc(100dvh - var(--toc-sticky-top, 104px) - 84px); overflow-y: auto; overscroll-behavior: contain; }
+  .article-toc-floating :global(li) { font-size: 16px; line-height: 1.5; }
+  .article-toc-floating :global(li[data-level="3"]) { margin-left: .5rem; }
+  @media (min-width: 2112px) {
+    .article-toc-floating { left: max(16px, calc((100vw - 1400px) / 2 - 340px)); }
+  }
+  @media (max-width: 620px) {
+    .article-toc { padding: 1.25rem; margin-bottom: 2rem; }
+    summary { padding-inline: 1rem; }
+    .article-toc :global(li[data-level="3"]) { margin-left: .75rem; }
+  }
+</style>

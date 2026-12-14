@@ -1,0 +1,25 @@
+---
+import { blogCopy } from '../lib/blog-i18n.mjs';
+const { locale = 'en-us', alternates = [] } = Astro.props;
+const copy = blogCopy[locale];
+const missing = alternates.length < 2;
+---
+<nav class="blog-languages" aria-label={copy.language}>
+  {['en-us', 'zh-cn'].map(code => {
+    const alternate = alternates.find(item => item.locale === code);
+    const label = code === 'zh-cn' ? '简体中文' : 'English';
+    return alternate
+      ? <a href={alternate.href} lang={code === 'zh-cn' ? 'zh-CN' : 'en-US'} aria-current={locale === code ? 'page' : undefined}>{label}</a>
+      : <span aria-disabled="true">{label}</span>;
+  })}
+  {missing && <small>{copy.missing}</small>}
+</nav>
+<style>
+  .blog-languages { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; margin: 0 0 1.5rem; font-size: 16px; }
+  a { padding: .5rem 0; border-bottom: 2px solid transparent; }
+  a[aria-current="page"] { font-weight: 700; border-color: #f47b35; }
+  a:focus-visible { outline: 2px solid #f47b35; outline-offset: 4px; }
+  span, small { color: #687586; }
+  small { flex-basis: 100%; font-size: 16px; }
+</style>
+

@@ -1,0 +1,370 @@
+{
+  "data": {
+    "inspection_media": {
+      "0": {
+        "alt": {
+          "alt_1": "inspection workbench with calipers, micrometers, gauge blocks and machined parts"
+        },
+        "title": {
+          "title_1": "Dimensional inspection tools"
+        },
+        "caption": {
+          "caption_1": "Instrument selection, range and calibration status are confirmed for the project."
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "outside micrometer measuring a steel shaft radially between upper and lower contacts"
+        },
+        "title": {
+          "title_1": "Checking a critical diameter"
+        },
+        "caption": {
+          "caption_1": "Agree the measurement method and acceptance limits for critical features."
+        }
+      }
+    },
+    "packing_media": {
+      "0": {
+        "alt": {
+          "alt_1": "Machined components individually protected with thick white EPE foam inside a corrugated carton"
+        },
+        "title": {
+          "title_1": "Thick EPE foam protection"
+        },
+        "caption": {
+          "caption_1": "Parts are individually wrapped in a single thick EPE foam sheet and packed in a sturdy corrugated carton; additional protection is agreed as needed."
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "Thick EPE foam-wrapped aluminum bracket beside a corrugated carton with a blank identification label"
+        },
+        "title": {
+          "title_1": "Packing & batch identification"
+        },
+        "caption": {
+          "caption_1": "Part number, revision, quantity and lot / batch information are agreed per order."
+        }
+      }
+    },
+    "topic_media": {
+      "requirements": {
+        "alt": {
+          "alt_1": "Machined mounting bracket beside a drawing and CAD model on a monitor"
+        }
+      },
+      "feasibility": {
+        "alt": {
+          "alt_1": "Bore-measurement tool entering a hole in a machined metal block"
+        }
+      },
+      "inspection_plan": {
+        "alt": {
+          "alt_1": "One shaft on supports beside a micrometer and a tray of matching shafts"
+        }
+      },
+      "deviations": {
+        "alt": {
+          "alt_1": "One machined bracket in a separate tray beside a blank review card"
+        }
+      }
+    },
+    "topics": {
+      "0": {
+        "label": {
+          "label_1": "Drawing & material"
+        },
+        "title": {
+          "title_1": "Which drawing, material and dimensions govern the order?"
+        },
+        "intro": {
+          "intro_1": "Use a shared production reference. Resolve open requirements before releasing work for production."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Confirm the released files"
+            },
+            "1": {
+              "text_1": "Identify the part number, drawing revision, date, units and matching 3D model. Clarify differences between the drawing and model, including which reference governs acceptance. Reconfirm revision status for repeat orders."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Specify the material"
+            },
+            "1": {
+              "text_1": "State the material grade, specification and required condition, including temper or heat treatment. Agree material identification and any batch evidence needed. A proposed substitute requires customer approval."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "Mark critical features"
+            },
+            "1": {
+              "text_1": "Identify mating fits, datums, threads, sealing faces and functional surfaces. Include geometric tolerances, roughness and requirements that apply after coating or treatment. Record clarified requirements in the order scope."
+            }
+          }
+        }
+      },
+      "1": {
+        "label": {
+          "label_1": "Tolerance review"
+        },
+        "title": {
+          "title_1": "Can the requirement be machined and measured?"
+        },
+        "intro": {
+          "intro_1": "There is no single achievable tolerance for every material, feature or geometry. Feasibility is reviewed against the actual part."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Review the process route"
+            },
+            "1": {
+              "text_1": "Consider feature size, depth, wall thickness, tool access, workholding and datum relationships. Assess distortion and dimensional changes from heat treatment, grinding or surface finishing."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Define acceptance limits"
+            },
+            "1": {
+              "text_1": "Agree the general tolerance standard and edition, feature-specific limits and final measurement condition. Define whether critical dimensions apply before or after secondary processing. Confirm a suitable measurement method."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "Resolve limitations early"
+            },
+            "1": {
+              "text_1": "If a requirement is difficult to achieve or verify, discuss the tolerance, feature design or process route before accepting the order. Any change to the customer requirement needs approval; do not silently relax a drawing limit."
+            }
+          }
+        }
+      },
+      "2": {
+        "label": {
+          "label_1": "Equipment & checkpoints"
+        },
+        "title": {
+          "title_1": "Which methods and checks will verify the part?"
+        },
+        "intro": {
+          "intro_1": "Discuss the measurement methods, instrument range, resolution and calibration requirements for your part. Confirm whether the agreed checks will be performed in-house or externally."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Size, fit & thread checks"
+            },
+            "1": {
+              "text_1": "Agree suitable dimensional instruments and gauges for lengths, bores, diameters and threads. Check measuring access, range and resolution against the tolerance."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Geometry & surface checks"
+            },
+            "1": {
+              "text_1": "For datum relationships, position or profile, confirm whether coordinate or optical measurement is required and available. For roughness, hardness or coatings, agree the test method, location and any specialist external testing."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "Define the checkpoints"
+            },
+            "1": {
+              "text_1": "Plan checks before machining, at setup / first piece, during production and before dispatch. Include material identification, selected dimensions, visual condition, quantity and labels. Specify checks after heat treatment or finishing and before features become inaccessible."
+            }
+          }
+        }
+      },
+      "3": {
+        "label": {
+          "label_1": "Quality documents"
+        },
+        "title": {
+          "title_1": "Which reports and material records can be included?"
+        },
+        "intro": {
+          "intro_1": "Request these documents during quotation. Availability, content, cost and timing must be confirmed in the order scope; they are not automatic inclusions with every shipment."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Dimensional inspection report"
+            },
+            "1": {
+              "text_1": "Agree checked features, number of parts and reporting format. Request drawing revision, numbered characteristics, nominal values, tolerances and recorded results. Send your template or marked drawing with the enquiry."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Material & process evidence"
+            },
+            "1": {
+              "text_1": "Specify any supplier certificate, mill certificate or grade / batch evidence needed. For treatment or finishing, request the relevant process, hardness or coating records. Confirm supplier availability and how documents link to the supplied parts."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "First-piece & special records"
+            },
+            "1": {
+              "text_1": "Share any first-article template or additional acceptance documents before quotation. Formal FAI, PPAP, accredited testing and certification are not standard inclusions; availability must be explicitly confirmed. Agree report language, file format and delivery before dispatch or with shipment."
+            }
+          }
+        }
+      },
+      "4": {
+        "label": {
+          "label_1": "Inspection coverage"
+        },
+        "title": {
+          "title_1": "First-piece approval, sampling or 100% inspection?"
+        },
+        "intro": {
+          "intro_1": "Define coverage by feature and quantity in the quotation or order confirmation: revision, acceptance limits, method, frequency, records and approval points."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "First-piece confirmation"
+            },
+            "1": {
+              "text_1": "Agree checked features, initial quantity and whether approval uses a report, photographs or physical samples. Name the approval contact. If written approval is a release condition, define the production hold point. Agree when design, material or process changes require renewed approval."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Sampling inspection"
+            },
+            "1": {
+              "text_1": "Agree the lot definition, sample size, selection method, frequency and acceptance / rejection rules, including action after a failed sample. If using a sampling standard, specify its edition and plan. Do not assume an AQL or sampling level."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "100% inspection"
+            },
+            "1": {
+              "text_1": "Identify characteristics to check on every part and any individual result-recording requirement. Confirm feasibility, cost and schedule. Checking selected features on every part does not mean every drawing characteristic is checked. First-piece approval alone does not establish batch acceptance."
+            }
+          }
+        }
+      },
+      "5": {
+        "label": {
+          "label_1": "Deviation handling"
+        },
+        "title": {
+          "title_1": "What happens when a result is outside the agreed limit?"
+        },
+        "intro": {
+          "intro_1": "A deviation needs a shared disposition. An unapproved change to a drawing is not an acceptance decision."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Identify, contain & communicate"
+            },
+            "1": {
+              "text_1": "Identify the part number, revision, affected quantity and batch. Hold affected parts and review related work or shipments. Share the specified requirement, measured result, checking method and relevant photographs or records; investigate the cause and discuss functional impact."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Agree the disposition"
+            },
+            "1": {
+              "text_1": "Discuss rework, replacement or a written customer concession, including timing and commercial impact. Do not ship known nonconforming parts as accepted without the required written approval."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "Recheck & close the issue"
+            },
+            "1": {
+              "text_1": "Agree reinspection after rework or replacement, record the outcome and communicate action to prevent recurrence. For an issue found after delivery, send the order reference, affected quantity and supporting evidence so the scope can be reviewed."
+            }
+          }
+        }
+      },
+      "6": {
+        "label": {
+          "label_1": "Packing & identification"
+        },
+        "title": {
+          "title_1": "How will the parts be protected and identified?"
+        },
+        "intro": {
+          "intro_1": "Confirm packing alongside the part specification, especially for finished surfaces, close fits and components intended for direct assembly."
+        },
+        "cards": {
+          "0": {
+            "0": {
+              "text_1": "Surface & corrosion protection"
+            },
+            "1": {
+              "text_1": "Identify scratch-sensitive, sealing and cosmetic surfaces. Agree separation, wrapping, caps or thread protection as needed. Confirm cleanliness and whether protective oil or corrosion-prevention material is compatible with the application."
+            }
+          },
+          "1": {
+            "0": {
+              "text_1": "Pack format & handling"
+            },
+            "1": {
+              "text_1": "Agree individual or bulk packing, quantity per pack, cushioning and carton requirements for the shipping route. Specify handling constraints and special packaging needs before quotation."
+            }
+          },
+          "2": {
+            "0": {
+              "text_1": "Labels & document matching"
+            },
+            "1": {
+              "text_1": "Agree part number, revision, quantity, order reference and required lot / batch identifiers. Confirm whether labels apply per part, bag or carton, and how inspection and material records link to the delivery."
+            }
+          }
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Quality & Inspection | Drawing Review, Checks & Documentation",
+        "description_1": "Define drawing revisions, tolerances, inspection methods, quality documents, first-piece approval, deviation handling and packing for your Belaro Precision CNC machining project."
+      },
+      "nav": {
+        "aria_label_1": "Quality topics"
+      },
+      "rfq_section": {
+        "description_1": "Include the drawing revision, critical dimensions, inspection coverage, documents and acceptance criteria."
+      }
+    },
+    "page_hero": {
+      "span_1": "QUALITY & INSPECTION",
+      "h1_1": "Define the requirement.",
+      "em_1": "Agree how to verify it.",
+      "p_1": "From the drawing revision to the packing label, agree what will be checked, recorded and delivered before production begins.",
+      "a_1": "Discuss Quality Requirements",
+      "process_image": {
+        "alt_1": "Machined component inspection using dimensional measuring equipment"
+      }
+    },
+    "section": {
+      "a_1": "Include secondary process requirements",
+      "p_1": "Please specify any required certifications or accredited testing in your enquiry so availability can be confirmed before ordering."
+    },
+    "cta_section": {
+      "span_1": "START WITH THE REQUIREMENT",
+      "h2_1": "Send the drawing.",
+      "em_1": "Include the acceptance criteria.",
+      "p_1": "Share the revision, material, quantity, critical features, inspection coverage, document templates and packing requirements. We can then clarify feasibility and the quality scope for quotation.",
+      "a_1": "Request a Quote"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "data": {
+    "milling_parts": {
+      "text_1": "CNC Milling"
+    },
+    "review_items": {
+      "0": {
+        "title": {
+          "title_1": "Geometry & tool access"
+        },
+        "text": {
+          "text_1": "Share pockets, slots, internal corners, hole depths and thin-wall features so machining access and setup requirements can be reviewed."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Datums & critical dimensions"
+        },
+        "text": {
+          "text_1": "Identify locating faces, mating features and the tolerances that affect assembly. Include the drawing revision and inspection requirements."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Material & surface condition"
+        },
+        "text": {
+          "text_1": "Specify the exact material grade, any surface treatment and functional or cosmetic faces. These requirements are confirmed during quotation."
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Quantity & repeat orders"
+        },
+        "text": {
+          "text_1": "Provide the initial quantity, target delivery and expected repeat demand to support a practical production review."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "CNC Milling Services for Custom OEM Parts",
+        "description_1": "Drawing-based 3-axis, 3+2 positional and simultaneous 5-axis CNC milling for OEM brackets, blocks, plates and housings. Share your material, tolerances and batch requirements with Belaro Precision."
+      },
+      "secondary_process_support": {
+        "title_1": "Complete the route beyond milling",
+        "text_1": "Grinding, heat treatment and surface finishing can be coordinated through Belaro Precision's Dongguan and Shenzhen supplier network when they form part of the drawing requirement. Scope and inspection are confirmed per project.",
+        "image_alt_1": "Stepped shaft with contrasting journal and shoulder textures on a V-shaped support"
+      }
+    },
+    "page_hero": {
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Capabilities",
+      "span_1": "CNC Milling",
+      "span_2": "CNC MILLING / OEM COMPONENTS",
+      "h1_1": "Complex profiles.",
+      "em_1": "Made to your drawing.",
+      "p_1": "Drawing-based 3-axis, 3+2 positional and simultaneous 5-axis milling for brackets, blocks, plates and housings in industrial equipment. Start with the features that matter to your assembly.",
+      "a_3": "Request a Milling Quote",
+      "a_4": "Explore milled parts",
+      "process_image": {
+        "alt_1": "CNC milling setup for a pocketed equipment housing"
+      }
+    },
+    "milling_configurations": {
+      "span_1": "MILLING CONFIGURATIONS",
+      "h2_1": "Choose the access",
+      "em_1": "your geometry needs.",
+      "p_1": "Belaro Precision offers 3-axis, 3+2 positional and simultaneous 5-axis milling, with the process route reviewed against the drawing, material, tolerances and critical features.",
+      "process_image": {
+        "alt_1": "Three-axis milling setup for a mounting plate",
+        "alt_2": "Indexed-angle drilling setup for an inclined bracket face",
+        "alt_3": "Five-axis tool access around a contoured mounting component"
+      },
+      "span_2": "01 / 3-AXIS",
+      "h3_1": "3-Axis CNC Machining",
+      "p_2": "Reliable 3-axis milling for plates, blocks, brackets, housings and components with accessible prismatic features.",
+      "a_1": "Discuss a 3-axis part",
+      "span_3": "02 / 3+2 POSITIONAL",
+      "h3_2": "3+2 CNC Milling",
+      "p_3": "Also called positional 5-axis milling: two rotary axes position the part or tool at a fixed angle, then remain stationary during 3-axis cutting. Suitable for angled holes, inclined faces and pockets on multiple sides, subject to tool access and fixture review.",
+      "a_2": "Discuss a 3+2 part",
+      "span_4": "03 / SIMULTANEOUS 5-AXIS",
+      "h3_3": "5-Axis CNC Machining",
+      "p_4": "Simultaneous 5-axis machining for complex surfaces, angled features and geometries that benefit from multi-directional tool access.",
+      "a_3": "Discuss a 5-axis part"
+    },
+    "milled_parts": {
+      "span_1": "PARTS WITH A PURPOSE",
+      "h2_1": "From mounting faces",
+      "em_1": "to assembly interfaces.",
+      "p_1": "Explore typical milled part families for industrial OEM applications. These representative images describe component types; suitability is assessed against your drawing and actual process capability.",
+      "span_2": "REPRESENTATIVE PART",
+      "a_1": "Explore this part family"
+    },
+    "drawing_review": {
+      "section_heading": {
+        "eyebrow_1": "ENGINEERING REQUIREMENTS",
+        "title_1": "A useful quote starts with the right details",
+        "text_1": "A 3D shape alone does not define a production component. Include the requirements that control fit, function and inspection."
+      },
+      "process_image": {
+        "alt_1": "Pocket corner radii and wall features on a milled housing",
+        "alt_2": "Height-gauge setup for a bracket locating face"
+      },
+      "span_1": "/ REVIEW",
+      "strong_1": "Confirm capability against your drawing.",
+      "p_1": "Part size, geometry, material, tolerances, inspection documents and lead time are reviewed per project. This page does not specify guaranteed machining limits or a universal tolerance.",
+      "a_1": "Our quality approach"
+    },
+    "section": {
+      "process_image": {
+        "alt_1": "Equipment housing with contrasting mating and outer surfaces"
+      },
+      "section_heading": {
+        "eyebrow_1": "MATERIAL & FINISH",
+        "title_1": "Specify the result your component needs",
+        "text_1": "Tell us what the part is made from and how its surfaces must perform. Material availability and any finishing scope are confirmed in the quotation.",
+        "eyebrow_2": "FROM RFQ TO PRODUCTION",
+        "title_2": "Align the requirements before cutting begins",
+        "eyebrow_3": "BEFORE YOU ENQUIRE",
+        "title_3": "CNC milling questions"
+      },
+      "dt_1": "Material specification",
+      "dd_1": "Exact grade or standard, temper or condition, and any material documentation required.",
+      "dt_2": "Functional surfaces",
+      "dd_2": "Surface finish callouts, mating faces, fits, edge breaks and burr requirements.",
+      "dt_3": "Surface treatment",
+      "dd_3": "Required coating or treatment specification, masking areas and dimensions to verify after finishing.",
+      "dt_4": "Inspection records",
+      "dd_4": "Critical characteristics, measurement criteria and requested inspection documentation.",
+      "h3_1": "Share the drawing",
+      "p_1": "Send a dimensioned PDF, a 3D model if available, material grade, quantity and target delivery.",
+      "h3_2": "Review the details",
+      "p_2": "Clarify critical features, machining feasibility, inspection needs and commercial scope.",
+      "h3_3": "Confirm the order",
+      "p_3": "Agree the drawing revision, specifications, quantity and delivery arrangements before production.",
+      "a_1": "Low-volume production approach",
+      "summary_1": "How does 3+2 milling differ from simultaneous 5-axis milling?",
+      "p_4": "In 3+2 milling, the rotary axes position the part or tool before each cut and remain stationary while the three linear axes cut the feature. Simultaneous 5-axis milling coordinates linear and rotary motion during cutting. Belaro Precision supports both methods and reviews geometry, tool access, fixturing and critical dimensions to select the route for your part.",
+      "summary_2": "What files should I send for a milling quote?",
+      "p_5": "A dimensioned PDF drawing and, where available, a STEP model are a useful starting point. Include the revision, material grade, quantity, critical tolerances and target delivery. The RFQ form accepts a single attachment; related files can be packaged in a ZIP.",
+      "summary_3": "Can you review low-volume and repeat production?",
+      "p_6": "Yes, enquiries can be reviewed for low-volume OEM batches and repeat orders. Quantity suitability, production arrangements and delivery depend on the part and the agreed requirements.",
+      "summary_4": "What tolerances can you achieve?",
+      "p_7": "Share the required tolerances and datums on your drawing. Feasibility depends on the feature, geometry, material, setup and inspection conditions. Final tolerances must be confirmed during quotation.",
+      "summary_5": "Are material and surface treatments included?",
+      "p_8": "List the exact material grade and any finish or treatment specification in your enquiry. Availability, process suitability, documentation and the scope of supply are confirmed per project.",
+      "summary_6": "What if my component needs both milling and turning?",
+      "p_9": "Send the complete drawing and describe the critical interfaces. Select “Not sure — please review” in the RFQ form if the required process is unclear. Any combined process route must be reviewed before quotation."
+    },
+    "request_quote": {
+      "span_1": "YOUR NEXT MILLED COMPONENT",
+      "h2_1": "Get a CNC",
+      "em_1": "Milling Quote",
+      "p_1": "Tell us who you are and share your milling drawing if available. Material, quantity, tolerances and technical details can be added now or clarified with our team.",
+      "strong_1": "What happens after you submit?",
+      "p_2": "We review the geometry, material, machining route and inspection requirements, then contact you about feasibility, pricing and estimated lead time.",
+      "span_2": "EMAIL",
+      "span_3": "WHATSAPP",
+      "p_3": "Need an NDA first? Contact us before uploading sensitive technical files so suitable handling arrangements can be agreed."
+    },
+    "cta_section": {
+      "span_1": "YOUR NEXT MILLED COMPONENT",
+      "h2_1": "Let’s review",
+      "em_1": "your drawing.",
+      "p_1": "Share the component, material and batch requirements. Start a focused conversation about your milling project.",
+      "a_1": "Request a Milling Quote"
+    }
+  }
+}

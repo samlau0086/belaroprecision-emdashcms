@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import RfqSection from '../../components/RfqSection.astro';
+import Footer from '../../components/Footer.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { Image } from 'astro:assets';
+import partsHero from '../../assets/images/pages/machined-parts/machined-parts-component-collection-hero.webp';
+import ProcessImage from '../../components/ProcessImage.astro';
+import SecondaryProcessSupport from '../../components/SecondaryProcessSupport.astro';
+import { localizeMachinedParts } from '../../data/machined-parts';
+import { createPageI18n } from '../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'machined-parts');
+const machinedParts = localizeMachinedParts(t);
+---
+<BaseLayout title={t('content.page.base_layout.title_1')} description={t('content.page.base_layout.description_1')}>
+  <Header quoteHref="#rfq-form" />
+  <main>
+    <section class="page-hero parts-hero">
+      <div class="parts-hero-media"><Image src={partsHero} alt={t('content.page_hero.image.alt_1')} widths={[480, 800, 1160, partsHero.width]} sizes="100vw" loading="eager" fetchpriority="high" decoding="async" /></div>
+      <div class="container parts-hero-content">
+        <div>
+          <span class="eyebrow eyebrow-light">{t('content.page_hero.span_1')}</span>
+          <h1>{t('content.page_hero.h1_1')}<br/>{t('content.page_hero.h1_2')}<br/><em>{t('content.page_hero.em_1')}</em></h1>
+          <p>{t('content.page_hero.p_1')}</p>
+          <a class="button button-orange" href="#part-families">{t('content.page_hero.a_1')} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="part-families" aria-labelledby="parts-heading">
+      <div class="container">
+        <div class="parts-intro"><div><span class="eyebrow">{t('content.part_families.span_1')}</span><h2 id="parts-heading">{t('content.part_families.h2_1')}<br/><em>{t('content.part_families.em_1')}</em></h2></div><p>{t('content.part_families.p_1')}</p></div>
+        <nav class="part-jumps" aria-label={t('content.part_families.nav.aria_label_1')}>{machinedParts.map(part => <a href={`#${part.id}`}>{part.title}<span aria-hidden="true">↗</span></a>)}</nav>
+        <div class="parts-grid">
+          {machinedParts.map((part, index) => <article class="part-card" id={part.id}>
+            <div class="part-visual"><span class="part-index">{String(index + 1).padStart(2, '0')} {t('content.part_families.span_2')}</span><div class="part-image-frame"><img class="part-image" src={`/images/machined-parts/${part.image}`} alt={`Representative ${part.title.toLowerCase()} component`} loading="lazy" decoding="async" /></div>{part.process === 'CNC Milling' ? <a class="part-process" href={pageHref('/services/cnc-milling/')} aria-label={`CNC Milling services for ${part.title}`}>{part.processLabel}</a> : <span class="part-process">{part.processLabel}</span>}<span class="illustration-label">{t('content.part_families.span_3')}</span></div>
+            <div class:list={["part-gallery", { "part-gallery-empty": part.gallery.length === 0 }]} aria-label={part.gallery.length > 0 ? `${part.title} image details` : undefined} aria-hidden={part.gallery.length === 0 ? 'true' : undefined}>{part.gallery.map((image, galleryIndex) => <img src={`/images/machined-parts/${image}`} alt={`${part.title} detail ${galleryIndex + 1}`} loading="lazy" decoding="async" />)}</div>
+            <div class="part-copy"><p class="part-application">{part.application}</p><h3>{part.title}</h3><p>{part.description}</p><h4>{t('content.part_families.h4_1')}</h4><ul>{part.features.map(feature => <li>{feature}</li>)}</ul><a class="text-link" href={pageHref(`/contact/?part=${part.id}#rfq-form`)} aria-label={`Request similar components: ${part.title}`}>{t('content.part_families.a_1')} <span aria-hidden="true">↗</span></a></div>
+          </article>)}
+        </div>
+        <p class="parts-note">{t('content.part_families.p_2')}</p>
+      </div>
+    </section>
+    <SecondaryProcessSupport imageName="secondary-finished-housing-masking-detail" imageAlt={t('content.page.secondary_process_support.image_alt_1')} soft title={t('content.page.secondary_process_support.title_1')} text={t('content.page.secondary_process_support.text_1')} />
+    <section class="section"><div class="container"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_1')} title={t('content.section.section_heading.title_1')} text={t('content.section.section_heading.text_1')}/>
+      <div class="requirements-grid">
+        <article><div class="requirement-media"><ProcessImage name="home-drawing-led-component-review" alt={t('content.section.process_image.alt_1')} /></div><span>{t('content.section.span_1')}</span><h3>{t('content.section.h3_1')}</h3><p>{t('content.section.p_1')}</p></article>
+        <article><div class="requirement-media"><ProcessImage name="quality-critical-dimension-check" alt={t('content.section.process_image.alt_2')} /></div><span>{t('content.section.span_2')}</span><h3>{t('content.section.h3_2')}</h3><p>{t('content.section.p_2')}</p><a class="text-link" href={pageHref('/quality/')}>{t('content.section.a_1')} <span aria-hidden="true">→</span></a></article>
+        <article><div class="requirement-media"><ProcessImage name="production-separated-components-batch" alt={t('content.section.process_image.alt_3')} /></div><span>{t('content.section.span_3')}</span><h3>{t('content.section.h3_3')}</h3><p>{t('content.section.p_3')}</p><a class="text-link" href={pageHref('/services/#production')}>{t('content.section.a_2')} <span aria-hidden="true">→</span></a></article>
+      </div>
+    </div></section>
+    <section class="section"><div class="container parts-faq"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_2')} title={t('content.section.section_heading.title_2')}/>
+      <div class="faq-list">
+        <details><summary>{t('content.section.summary_1')}</summary><p>{t('content.section.p_4')}</p></details>
+        <details><summary>{t('content.section.summary_2')}</summary><p>{t('content.section.p_5')}</p></details>
+        <details><summary>{t('content.section.summary_3')}</summary><p>{t('content.section.p_6')}</p></details>
+        <details><summary>{t('content.section.summary_4')}</summary><p>{t('content.section.p_7')}</p></details>
+        <details><summary>{t('content.section.summary_5')}</summary><p>{t('content.section.p_8')}</p></details>
+      </div>
+    </div></section>
+    <section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow eyebrow-light">{t('content.cta_section.span_1')}</span><h2>{t('content.cta_section.h2_1')}<br/><em>{t('content.cta_section.em_1')}</em></h2><p>{t('content.cta_section.p_1')}</p></div><a class="button button-orange button-large" href="#rfq-form">{t('content.cta_section.a_1')} <span aria-hidden="true">↗</span></a></div></section>
+    <RfqSection description={t('content.page.rfq_section.description_1')} />
+  </main>
+  <Footer quoteHref="#rfq-form" />
+</BaseLayout>
+
+<style>
+  .requirement-media{margin-bottom:24px;aspect-ratio:4/3;display:flex;align-items:center}.requirement-media :global(figure){width:100%}.requirement-media :global(img){width:100%;height:auto;object-fit:contain}
+  @media(max-width:700px){.requirement-media{aspect-ratio:auto}}
+  .parts-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:end;margin-bottom:35px}.parts-intro h2{font-size:clamp(32px,4vw,44px);line-height:1.2;margin:14px 0 0}.parts-intro h2 em{font-style:normal;color:var(--orange)}.parts-intro>p{margin:0;color:var(--muted)}.part-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}.part-jumps a{border:1px solid var(--line);padding:10px 15px;font-size:16px;font-weight:600;display:inline-flex;gap:15px;align-items:center}.part-jumps a:hover{border-color:var(--orange)}.part-jumps span{color:var(--orange)}
+  .parts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.part-card{border:1px solid var(--line);scroll-margin-top:24px;display:flex;flex-direction:column;min-width:0}.part-visual{position:relative;background-color:var(--soft);background-image:linear-gradient(#e3e8ee80 1px,transparent 1px),linear-gradient(90deg,#e3e8ee80 1px,transparent 1px);background-size:28px 28px;padding:48px 24px 58px;color:#415d7b}.part-image-frame{overflow:hidden;width:100%;background:#fff;border:1px solid #d9e0e7}.part-image{display:block;width:100%;height:auto;transform:scale(1.16);transform-origin:center;object-fit:cover}.part-index{position:absolute;top:18px;left:22px;font-size:16px;letter-spacing:1.5px;color:var(--muted);z-index:1}.part-process{position:absolute;bottom:17px;left:22px;background:var(--white);border:1px solid var(--line);padding:3px 9px;font-size:16px;font-weight:700;z-index:1}.illustration-label{position:absolute;bottom:21px;right:22px;font-size:16px;letter-spacing:1px;color:var(--muted);z-index:1}.part-gallery{height:124px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 24px 0;background:var(--soft)}.part-gallery img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;border:1px solid #d9e0e7;background:#fff}.part-gallery-empty{visibility:hidden}
+  .part-copy{padding:30px;display:flex;flex-direction:column;flex:1}.part-application{font-size:16px!important;letter-spacing:1px;text-transform:uppercase;color:#a74b19!important;margin-bottom:10px}.part-copy h3{font-size:27px;letter-spacing:-.8px;margin:0 0 13px}.part-copy p{font-size:16px;color:var(--muted)}.part-copy h4{font-size:16px;margin:8px 0}.part-copy ul{padding-left:19px;margin:0 0 26px;color:var(--muted);font-size:16px}.part-copy li{padding:3px 0}.part-copy li::marker{color:var(--orange)}.part-copy .text-link{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:16px}.parts-note{margin:28px 0 0;padding-left:18px;border-left:2px solid var(--orange);color:var(--muted);font-size:16px}
+  .requirements-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.requirements-grid article{border-top:2px solid var(--orange);padding-top:22px}.requirements-grid article>span{font-size:16px;color:var(--muted);letter-spacing:1px}.requirements-grid h3{font-size:23px;letter-spacing:-.6px;margin:17px 0 12px}.requirements-grid p{color:var(--muted)}.parts-faq{display:grid;grid-template-columns:1fr 1.2fr;gap:70px}.faq-list details{border-bottom:1px solid var(--line);padding:20px 0}.faq-list details:first-child{border-top:1px solid var(--line)}.faq-list summary{font-weight:600;cursor:pointer;padding-right:14px}.faq-list details p{color:var(--muted);margin:15px 0 0}.part-jumps a:focus-visible,.part-card a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+  @media(max-width:900px){.parts-intro{gap:35px}.parts-faq{gap:30px}.part-copy{padding:24px}.requirements-grid{gap:22px}}
+  @media(max-width:700px){.parts-intro,.parts-grid,.requirements-grid,.parts-faq{grid-template-columns:minmax(0,1fr)}.parts-intro{gap:20px}.parts-grid{gap:24px}.part-visual{padding:42px 15px 52px}.part-gallery{height:84px;padding-inline:15px}.part-copy{padding:24px}.part-copy h3{font-size:25px}.part-jumps{gap:8px}.part-jumps a{padding:8px 11px;font-size:16px;gap:8px}.illustration-label{right:14px;font-size:16px;letter-spacing:.5px}.part-process{left:14px}.requirements-grid{gap:30px}.parts-faq{gap:0}}
+</style>
+
+<style is:global>
+  .parts-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:700px;padding:72px 0}
+  .parts-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,23,42,.96),rgba(9,23,42,.83) 35%,rgba(9,23,42,.16) 72%,rgba(9,23,42,.05));z-index:1;pointer-events:none}
+  .parts-hero::after{display:none}
+  .parts-hero .parts-hero-media{position:absolute;inset:0;z-index:0}
+  .parts-hero .parts-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .parts-hero .parts-hero-content{position:relative;z-index:2}
+  .parts-hero .parts-hero-content>div{max-width:550px}
+  .parts-hero h1{font-size:66px;letter-spacing:0}
+  .parts-hero .button{margin-top:12px}
+  @media(max-width:700px){
+    .parts-hero{min-height:660px;padding:56px 0}
+    .parts-hero::before{background:linear-gradient(90deg,rgba(9,23,42,.93),rgba(9,23,42,.65))}
+    .parts-hero .parts-hero-media img{object-position:65% center}
+    .parts-hero h1{font-size:42px}
+  }
+</style>

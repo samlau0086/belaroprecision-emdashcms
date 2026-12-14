@@ -1,0 +1,663 @@
+{
+  "site": {
+    "location": "Shajing, Bao'an District, Shenzhen, Guangdong, China",
+    "factory_location": "Mingsheng Machinery Factory, Building A, Yonglida Smart Industrial Park, No. 115 Xinhua South Road, Xinhe Community, Wanjiang Subdistrict, Dongguan, Guangdong, China"
+  },
+  "search_dropdown": {
+    "show_options": "Show {label} options",
+    "no_materials": "No matching materials. You can enter your own material.",
+    "no_countries": "No countries or regions found.",
+    "invalid_selection": "Please select a country or region from the list.",
+    "options_label": "{label} options",
+    "options_available": "{count} {label} options available."
+  },
+  "header": {
+    "data": {
+      "languages": {
+        "0": {
+          "label": {
+            "label_1": "English"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "Belaro Precision home"
+        },
+        "strong_1": "BELARO",
+        "small_1": "PRECISION",
+        "nav": {
+          "aria_label_1": "Main navigation",
+          "aria_label_2": "Mobile navigation"
+        },
+        "a_1": "Capabilities",
+        "div": {
+          "aria_label_1": "Capabilities submenu",
+          "aria_label_2": "Materials submenu",
+          "aria_label_3": "Capabilities submenu",
+          "aria_label_4": "Materials submenu"
+        },
+        "a_2": "All Capabilities",
+        "a_3": "CNC Machining",
+        "a_4": "CNC Milling",
+        "a_5": "3-Axis CNC Machining",
+        "a_6": "3+2 CNC Milling",
+        "a_7": "5-Axis CNC Machining",
+        "a_8": "CNC Turning",
+        "a_9": "Secondary Processes",
+        "a_10": "OEM & Low-Volume Production",
+        "a_11": "Materials",
+        "a_12": "Machined Parts",
+        "a_13": "Industries",
+        "a_14": "Quality",
+        "a_15": "About",
+        "a_16": "Request a Quote",
+        "button": {
+          "aria_label_1": "Toggle navigation",
+          "aria_label_2": "Close navigation"
+        },
+        "summary_1": "Capabilities",
+        "a_17": "All Capabilities",
+        "a_18": "CNC Machining",
+        "a_19": "CNC Milling",
+        "a_20": "3-Axis CNC Machining",
+        "a_21": "3+2 CNC Milling",
+        "a_22": "5-Axis CNC Machining",
+        "a_23": "CNC Turning",
+        "a_24": "Secondary Processes",
+        "a_25": "OEM & Low-Volume Production",
+        "summary_2": "Materials",
+        "a_26": "Machined Parts",
+        "a_27": "Industries",
+        "a_28": "Quality",
+        "a_29": "About",
+        "a_30": "Request a Quote"
+      }
+    }
+  },
+  "footer": {
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "Belaro Precision home"
+        },
+        "strong_1": "BELARO",
+        "small_1": "PRECISION",
+        "p_1": "Precision Parts. Reliable Production.",
+        "p_2": "CNC-machined components for industrial OEM manufacturers.",
+        "h4_1": "Explore",
+        "a_1": "CNC Capabilities",
+        "a_2": "CNC Machining",
+        "a_3": "CNC Milling",
+        "a_4": "CNC Turning",
+        "a_5": "Secondary Processes",
+        "a_6": "OEM Production",
+        "a_7": "Machined Parts",
+        "a_8": "Industries",
+        "a_9": "Quality",
+        "a_10": "About Belaro Precision",
+        "h4_2": "Start a Project",
+        "a_11": "Request a Quote",
+        "a_12": "WhatsApp:",
+        "strong_2": "Shenzhen Office",
+        "strong_3": "Dongguan CNC Factory",
+        "span_1": "Drawing-based enquiries welcome",
+        "span_2": "Belaro Precision. All rights reserved.",
+        "nav": {
+          "aria_label_1": "Website policies"
+        },
+        "a_13": "Privacy Policy",
+        "a_14": "Cookie Policy",
+        "a_15": "Terms of Use",
+        "button_1": "Advertising preferences"
+      }
+    }
+  },
+  "hero_slider": {
+    "data": {
+      "slides": {
+        "0": {
+          "label": {
+            "label_1": "CNC MACHINING FOR INDUSTRIAL OEMS"
+          },
+          "title": {
+            "title_1": "Precision CNC Machining"
+          },
+          "accent": {
+            "accent_1": "for OEM Manufacturers."
+          },
+          "text": {
+            "text_1": "Drawing-based machined components for industrial machinery, automation systems and demanding production applications."
+          },
+          "action": {
+            "action_1": "Explore capabilities"
+          }
+        },
+        "1": {
+          "label": {
+            "label_1": "CNC MILLING & TURNING"
+          },
+          "title": {
+            "title_1": "Your drawing."
+          },
+          "accent": {
+            "accent_1": "Our machining focus."
+          },
+          "text": {
+            "text_1": "From milled housings and brackets to turned shafts and sleeves, every component starts with a review of your requirements."
+          },
+          "action": {
+            "action_1": "Explore machining"
+          }
+        },
+        "2": {
+          "label": {
+            "label_1": "QUALITY & INSPECTION"
+          },
+          "title": {
+            "title_1": "Critical dimensions."
+          },
+          "accent": {
+            "accent_1": "Clear inspection criteria."
+          },
+          "text": {
+            "text_1": "Align tolerances, material requirements and inspection documentation before production begins, with capability reviewed for each part."
+          },
+          "action": {
+            "action_1": "Our quality approach"
+          }
+        },
+        "3": {
+          "label": {
+            "label_1": "LOW-VOLUME OEM PRODUCTION"
+          },
+          "title": {
+            "title_1": "Built for your next batch."
+          },
+          "accent": {
+            "accent_1": "Ready for repeat orders."
+          },
+          "text": {
+            "text_1": "Production support for drawing-based OEM components, with batch quantities and manufacturing requirements confirmed for your project."
+          },
+          "action": {
+            "action_1": "Explore production"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "section": {
+          "aria_label_1": "Belaro Precision machining highlights"
+        }
+      },
+      "home_hero": {
+        "a_1": "Request a Quote",
+        "strong_1": "Fast Response & Lead Times",
+        "small_1": "Responsive quoting, engineering communication and delivery to shorten your product development cycle.",
+        "strong_2": "Broad Material Capabilities",
+        "small_2": "Machining a wide range of metals and engineering plastics for different applications and performance needs.",
+        "strong_3": "Complex CNC Machining",
+        "small_3": "Complex geometries, multi-face machining, precision parts and multi-axis capabilities.",
+        "strong_4": "Flexible Low-Volume Production",
+        "small_4": "From one-off prototypes to small batches, with flexible quantities and manufacturing solutions.",
+        "strong_5": "Precision Inspection & Quality Assurance",
+        "small_5": "Dimensional inspection and quality control to ensure parts meet drawing requirements and quality standards.",
+        "div": {
+          "aria_label_1": "Choose a slide"
+        },
+        "button": {
+          "aria_label_1": "Previous slide",
+          "aria_label_2": "Next slide",
+          "aria_label_3": "Pause slideshow"
+        }
+      }
+    }
+  },
+  "rfq_section": {
+    "content": {
+      "rfq_section": {
+        "span_1": "REQUEST A QUOTE",
+        "h2_1": "Your drawing.",
+        "h2_2": "Our technical review.",
+        "p_1": "The complete RFQ request, including the attachment and form fields, is limited to 8 MiB. Use a ZIP for multiple drawings and models.",
+        "p_2": "Your drawings may contain confidential technical information. Avoid uploading sensitive files until suitable confidentiality arrangements have been agreed."
+      }
+    }
+  },
+  "rfq_form": {
+    "content": {
+      "page": {
+        "h3_1": "RFQ Details",
+        "span_1": "* Required fields",
+        "label_1": "Full name *",
+        "input": {
+          "placeholder_1": "Your name",
+          "placeholder_2": "name@company.com",
+          "placeholder_3": "Company Ltd."
+        },
+        "label_2": "Business email *",
+        "label_3": "Company name *",
+        "label_4": "Upload drawing or CAD file",
+        "span_2": "Drag & drop your file here",
+        "span_3": "or",
+        "span_4": "browse files",
+        "span_5": "Files kept confidential, used only to quote and make your parts.",
+        "a_1": "Privacy policy",
+        "small_1": "Accepted formats: PDF, STEP, STP, IGES, IGS, X_T, DWG, DXF or ZIP. The complete RFQ request is limited to 8 MiB.",
+        "button": {
+          "aria_label_1": "Remove selected file"
+        },
+        "button_1": "Remove",
+        "span_6": "Add details (optional)",
+        "small_2": "Process, material, quantity, tolerances, documents and project notes",
+        "label_5": "Machining process",
+        "option_1": "Select process",
+        "option_2": "CNC Milling",
+        "option_3": "CNC Turning",
+        "option_4": "Not sure — please review",
+        "label_6": "Estimated quantity",
+        "option_5": "Select quantity",
+        "option_6": "1–19 pcs",
+        "option_7": "20–50 pcs",
+        "option_8": "51–100 pcs",
+        "option_9": "101–500 pcs",
+        "option_10": "More than 500 pcs",
+        "option_11": "Recurring / annual demand",
+        "label_7": "Tolerance / critical requirements",
+        "textarea": {
+          "placeholder_1": "List critical dimensions, tolerances, surface finish or inspection requirements.",
+          "placeholder_2": "Describe the component, application, quantity forecast or any other useful details."
+        },
+        "legend_1": "Documents you need",
+        "label_8": "FAI report",
+        "label_9": "CMM / dimensional report",
+        "label_10": "EN 10204 3.1 material cert",
+        "p_1": "Document availability and scope will be confirmed during quotation.",
+        "label_11": "Project details",
+        "label_12": "I agree that Belaro Precision may contact me about this enquiry. *",
+        "p_2": "Read our",
+        "a_2": "Privacy Policy",
+        "p_3": "for how we handle your contact details and technical files. This enquiry does not subscribe you to marketing emails. See also our",
+        "a_3": "Terms of Use",
+        "button_2": "Submit RFQ",
+        "p_4": "Please enable JavaScript to submit this form, or contact us by email.",
+        "p_5": "Please do not submit export-controlled or highly sensitive technical data without first agreeing appropriate handling arrangements."
+      }
+    },
+    "script": {
+      "part_details": "Part family: {part}\nPlease describe your component and project requirements.",
+      "one_file": "Please select one file. Combine multiple drawings in a ZIP file.",
+      "unsupported_file": "Please choose a supported drawing, CAD or ZIP file.",
+      "request_too_large": "The complete RFQ request is too large. Please use a smaller attachment or ZIP.",
+      "unavailable": "Online enquiries are temporarily unavailable. Please contact us by email.",
+      "submit": "Submit RFQ",
+      "changed": "Your enquiry has changed. Please submit it again.",
+      "submitting": "Submitting your enquiry…",
+      "check_field": "Please check this field.",
+      "check_fields": "Please check the highlighted fields and try again.",
+      "success": "Thank you. Your enquiry has been received. We will contact you about your project.",
+      "submitted": "RFQ submitted ✓",
+      "failure": "We could not confirm receipt of your enquiry. Your details have been kept. Please contact us by email, or check before submitting again."
+    }
+  },
+  "country_select": {
+    "content": {
+      "page": {
+        "search_dropdown": {
+          "label_1": "Country / Region",
+          "placeholder_1": "Search country / region"
+        }
+      }
+    }
+  },
+  "phone_field": {
+    "content": {
+      "page": {
+        "label_1": "Phone / WhatsApp",
+        "button": {
+          "aria_label_1": "Select phone country code"
+        },
+        "input": {
+          "aria_label_1": "Search phone country or code",
+          "placeholder_1": "Search country or code",
+          "placeholder_2": "Phone number"
+        },
+        "ul": {
+          "aria_label_1": "Phone country codes"
+        },
+        "p_1": "No countries or codes found."
+      }
+    }
+  },
+  "material_select": {
+    "data": {
+      "materials": {
+        "0": {
+          "0": {
+            "text_1": "Aluminium 6061"
+          }
+        },
+        "1": {
+          "0": {
+            "text_1": "Aluminium 6082"
+          }
+        },
+        "2": {
+          "0": {
+            "text_1": "Aluminium 7075"
+          }
+        },
+        "3": {
+          "0": {
+            "text_1": "Aluminium 5052"
+          }
+        },
+        "4": {
+          "0": {
+            "text_1": "Aluminium 2024"
+          }
+        },
+        "5": {
+          "0": {
+            "text_1": "Stainless Steel 303"
+          }
+        },
+        "6": {
+          "0": {
+            "text_1": "Stainless Steel 304"
+          }
+        },
+        "7": {
+          "0": {
+            "text_1": "Stainless Steel 316"
+          }
+        },
+        "8": {
+          "0": {
+            "text_1": "Stainless Steel 316L"
+          }
+        },
+        "9": {
+          "0": {
+            "text_1": "Stainless Steel 17-4 PH"
+          }
+        },
+        "10": {
+          "0": {
+            "text_1": "Carbon Steel 1018"
+          }
+        },
+        "11": {
+          "0": {
+            "text_1": "Carbon Steel 1045"
+          }
+        },
+        "12": {
+          "0": {
+            "text_1": "Alloy Steel 4140"
+          }
+        },
+        "13": {
+          "0": {
+            "text_1": "Brass C360"
+          }
+        },
+        "14": {
+          "0": {
+            "text_1": "Copper C110"
+          }
+        },
+        "15": {
+          "0": {
+            "text_1": "Bronze C932"
+          }
+        },
+        "16": {
+          "0": {
+            "text_1": "Titanium Grade 2"
+          }
+        },
+        "17": {
+          "0": {
+            "text_1": "Titanium Grade 5"
+          }
+        },
+        "18": {
+          "0": {
+            "text_1": "POM / Acetal"
+          }
+        },
+        "19": {
+          "0": {
+            "text_1": "Nylon / PA"
+          }
+        },
+        "20": {
+          "0": {
+            "text_1": "PEEK"
+          }
+        },
+        "21": {
+          "0": {
+            "text_1": "PTFE"
+          }
+        },
+        "22": {
+          "0": {
+            "text_1": "ABS"
+          }
+        },
+        "23": {
+          "0": {
+            "text_1": "Polycarbonate / PC"
+          }
+        },
+        "24": {
+          "0": {
+            "text_1": "PMMA / Acrylic"
+          }
+        },
+        "25": {
+          "0": {
+            "text_1": "Not sure — please advise"
+          }
+        }
+      }
+    },
+    "content": {
+      "page": {
+        "search_dropdown": {
+          "label_1": "Material",
+          "placeholder_1": "Search or enter material"
+        }
+      }
+    }
+  },
+  "secondary_process_support": {
+    "data": {
+      "copy": {
+        "text_1": "BEYOND MACHINING"
+      }
+    },
+    "content": {
+      "section": {
+        "a_1": "Explore secondary processes",
+        "h3_1": "Grinding",
+        "p_1": "For drawings that require a grinding step after machining, subject to geometry, tolerance and process review.",
+        "h3_2": "Heat Treatment",
+        "p_2": "Coordinated to the material condition, hardness or treatment specification stated in your requirements.",
+        "h3_3": "Surface Finishing",
+        "p_3": "Reviewed against the finish specification, masking needs, functional surfaces and post-finish dimensions."
+      }
+    }
+  },
+  "back_to_top": {
+    "content": {
+      "page": {
+        "button": {
+          "aria_label_1": "Back to top",
+          "title_1": "Back to top"
+        }
+      }
+    }
+  },
+  "whats_app_float": {
+    "content": {
+      "page": {
+        "a": {
+          "aria_label_1": "Chat on WhatsApp",
+          "title_1": "Chat on WhatsApp"
+        }
+      }
+    }
+  },
+  "ad_attribution": {
+    "content": {
+      "ad_attribution": {
+        "h2_1": "Advertising preferences",
+        "p_1": "May we save Google Ads click identifiers for up to 30 days and include them with your quote request to measure advertising results? Your enquiry works either way.",
+        "a_1": "Cookie Policy",
+        "button_1": "Decline",
+        "button_2": "Allow"
+      }
+    }
+  },
+  "legal_layout": {
+    "data": {
+      "copy": {
+        "text_1": "November 5, 2026"
+      },
+      "policies": {
+        "0": {
+          "title": {
+            "title_1": "Privacy Policy"
+          }
+        },
+        "1": {
+          "title": {
+            "title_1": "Cookie Policy"
+          }
+        },
+        "2": {
+          "title": {
+            "title_1": "Terms of Use"
+          }
+        }
+      }
+    },
+    "content": {
+      "page_hero": {
+        "span_1": "BELARO PRECISION / WEBSITE INFORMATION",
+        "p_1": "Last updated:"
+      },
+      "section": {
+        "nav": {
+          "aria_label_1": "Website policies"
+        },
+        "h2_1": "Questions?",
+        "p_1": "Contact Belaro Precision about this notice or your enquiry.",
+        "a_1": "Contact us →"
+      }
+    }
+  },
+  "material_links": {
+    "aluminum": "Aluminum CNC Machining",
+    "stainless_steel": "Stainless Steel CNC Machining",
+    "brass": "Brass CNC Machining",
+    "carbon_alloy_steel": "Carbon & Alloy Steel CNC Machining",
+    "titanium": "Titanium CNC Machining",
+    "engineering_plastics": "Engineering Plastics CNC Machining"
+  },
+  "machined_parts": {
+    "mounting_brackets": {
+      "title": "Mounting Brackets",
+      "process": "CNC Milling",
+      "application": "Equipment mounting & positioning",
+      "description": "Custom brackets and supports for mounting sensors, tooling and mechanical assemblies to your equipment.",
+      "features": [
+        "Mounting faces and hole positions",
+        "Slots, pockets and tool access",
+        "Assembly clearances and edge requirements"
+      ]
+    },
+    "machined_blocks": {
+      "title": "Machined Blocks",
+      "process": "CNC Milling",
+      "application": "Locating & assembly interfaces",
+      "description": "Drawing-based blocks and mounting bases with machined faces, pockets and hole patterns for industrial assemblies.",
+      "features": [
+        "Datum faces and locating features",
+        "Bore positions and depths",
+        "Flatness and perpendicularity requirements"
+      ]
+    },
+    "precision_shafts": {
+      "title": "Precision Shafts",
+      "process": "CNC Turning",
+      "application": "Rotating & guiding assemblies",
+      "description": "Stepped shafts and rotational components reviewed around bearing seats, mating parts and functional surfaces.",
+      "features": [
+        "Diameter fits and shoulder locations",
+        "Runout and concentricity requirements",
+        "Surface finish on mating features"
+      ]
+    },
+    "bushings_sleeves": {
+      "title": "Bushings & Sleeves",
+      "process": "CNC Turning",
+      "application": "Spacing, guiding & fitted interfaces",
+      "description": "Custom bushings, sleeves and spacers for assemblies that require defined internal and external dimensions.",
+      "features": [
+        "Bore and outside diameter fits",
+        "Wall thickness and overall length",
+        "End faces, chamfers and surface finish"
+      ]
+    },
+    "custom_connectors": {
+      "title": "Custom Connectors",
+      "process": "CNC Turning",
+      "application": "Mechanical connections & adapters",
+      "description": "Drawing-based metal adapters and connecting components with project-specific interfaces and turned features.",
+      "features": [
+        "Thread standards and mating interfaces",
+        "Shoulder positions and bore geometry",
+        "Secondary machining requirements"
+      ]
+    },
+    "plates_housings": {
+      "title": "Plates & Housings",
+      "process": "CNC Milling",
+      "application": "Equipment structures & enclosures",
+      "description": "Machined plates and housing concepts for supporting, locating or enclosing components in industrial equipment.",
+      "features": [
+        "Pocket geometry and wall thickness",
+        "Mounting patterns and datum references",
+        "Functional and cosmetic surfaces"
+      ]
+    }
+  },
+  "material_page": {
+    "hero_alt": "CNC equipment machining a component; process context, not verification of the specified material",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "materials": "Materials",
+    "machining_eyebrow": "{material} CNC Machining",
+    "request_quote": "Request a Quote",
+    "page_sections": "Page sections",
+    "faq": "FAQ",
+    "inspection_alt": "Dimensional inspection process context; measurement scope is agreed per project",
+    "inspection_note": "Illustrative inspection context. Measurement methods, material records and report coverage are confirmed during quotation.",
+    "faq_eyebrow": "08 / BEFORE YOU ENQUIRE",
+    "faq_title": "Frequently Asked Questions",
+    "quote_eyebrow": "09 / REQUEST A QUOTE",
+    "quote_title_1": "Your drawing.",
+    "quote_title_2": "Our technical review.",
+    "quote_intro": "Upload your drawing for a {material} machining review and quotation.",
+    "quote_note": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
+    "contact": "Contact Belaro Precision"
+  }
+}

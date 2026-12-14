@@ -1,0 +1,85 @@
+{
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Custom CNC Machined Parts for OEM Production",
+        "description_1": "Explore drawing-based brackets, blocks, shafts, bushings, connectors and housings for OEM applications. Send your requirements for a CNC machining review."
+      },
+      "secondary_process_support": {
+        "image_alt_1": "Dark housing with exposed metallic bores and mating faces and yellow masking",
+        "title_1": "From machined geometry to the finished component",
+        "text_1": "Where your drawing requires grinding, heat treatment or surface finishing, Belaro Precision can review and coordinate those secondary processes through its Dongguan and Shenzhen supplier network."
+      },
+      "rfq_section": {
+        "description_1": "Share your component drawing, material, quantity and critical features for a machining review."
+      }
+    },
+    "page_hero": {
+      "image": {
+        "alt_1": "Machined bracket, block, stepped shaft, flanged sleeve, threaded connector and open housing"
+      },
+      "span_1": "MACHINED PARTS / OEM COMPONENTS",
+      "h1_1": "Your drawing.",
+      "h1_2": "Your application.",
+      "em_1": "Your part.",
+      "p_1": "Custom CNC-milled and turned components for industrial equipment. Milling capabilities include 3-axis, 3+2 positional and simultaneous 5-axis machining. Explore part families, then share your drawing, quantity and requirements for review.",
+      "a_1": "Explore part families"
+    },
+    "part_families": {
+      "span_1": "BUILT TO YOUR REQUIREMENTS",
+      "h2_1": "A starting point for",
+      "em_1": "your next component.",
+      "p_1": "Explore illustrated component types and share your drawing for a project-specific review.",
+      "nav": {
+        "aria_label_1": "Part families"
+      },
+      "span_2": "/ PART FAMILY",
+      "span_3": "REPRESENTATIVE PART IMAGE",
+      "h4_1": "What we review with your drawing",
+      "a_1": "Request similar components",
+      "p_2": "Material grade, dimensions, tolerances, finishes and batch suitability are confirmed during drawing review. The examples above are not standard stocked products."
+    },
+    "section": {
+      "section_heading": {
+        "eyebrow_1": "FROM PART FAMILY TO PRODUCTION",
+        "title_1": "The details that define your part",
+        "text_1": "A part name is only the beginning. Share the specifications that matter to its function and assembly.",
+        "eyebrow_2": "BEFORE YOU ENQUIRE",
+        "title_2": "A few practical answers"
+      },
+      "process_image": {
+        "alt_1": "Machined mounting bracket beside a drawing and CAD model on a monitor",
+        "alt_2": "Micrometer checking the diameter of a shaft supported on V-blocks",
+        "alt_3": "Small batch of identical mounting brackets in separated blue trays"
+      },
+      "span_1": "01 / GEOMETRY",
+      "h3_1": "Drawing & revision",
+      "p_1": "Provide a dimensioned drawing and, where available, a 3D model. Identify the revision and critical mating features.",
+      "span_2": "02 / REQUIREMENTS",
+      "h3_2": "Material & inspection",
+      "p_2": "Specify material grade, surface treatment, critical tolerances and any inspection records needed for the order.",
+      "a_1": "Quality approach",
+      "span_3": "03 / PRODUCTION",
+      "h3_3": "Quantity & delivery",
+      "p_3": "Tell us the initial batch quantity, target delivery and whether repeat orders are expected.",
+      "a_2": "Production approach",
+      "summary_1": "Can I order a part shown on this page?",
+      "p_4": "Explore the part families shown here. Components are quoted to your drawings and agreed specifications rather than sold as catalogue items.",
+      "summary_2": "What if my component is not shown here?",
+      "p_5": "Send your drawing through the RFQ form and select the relevant process, or choose “Not sure — please review”. The illustrations do not cover every possible geometry.",
+      "summary_3": "Can you review small batches and repeat orders?",
+      "p_6": "The intended focus is low-volume OEM production, with indicative batches around 20–500 pieces. Suitability and any repeat-order arrangements depend on the part and production review.",
+      "summary_4": "What tolerances and materials can you support?",
+      "p_7": "Include the material grade and tolerances on your drawing. Feasibility depends on geometry, size, process and inspection conditions; final requirements must be confirmed during quotation.",
+      "summary_5": "Can you support grinding, heat treatment and surface finishing?",
+      "p_8": "These secondary processes can be reviewed and coordinated through suitable suppliers in Dongguan and Shenzhen. Include the exact process specification, final dimensions and requested records in your RFQ."
+    },
+    "cta_section": {
+      "span_1": "HAVE SOMETHING SIMILAR?",
+      "h2_1": "Let’s start with",
+      "em_1": "your drawing.",
+      "p_1": "Share your component, material and quantity. We’ll review the requirements and clarify the next steps.",
+      "a_1": "Request a Quote"
+    }
+  }
+}

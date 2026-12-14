@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import RfqSection from '../../../components/RfqSection.astro';
+import Footer from '../../../components/Footer.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import SecondaryProcessSupport from '../../../components/SecondaryProcessSupport.astro';
+import ProcessImage from '../../../components/ProcessImage.astro';
+import { createPageI18n } from '../../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'services/production');
+---
+<BaseLayout title={t('content.page.base_layout.title_1')} description={t('content.page.base_layout.description_1')}>
+  <Header quoteHref="#rfq-form" /><main>
+    <section class="page-hero"><div class="container"><nav class="breadcrumbs" aria-label={t('content.page_hero.nav.aria_label_1')}><a href={pageHref('/')}>{t('content.page_hero.a_1')}</a><span aria-hidden="true">/</span><a href={pageHref('/services/')}>{t('content.page_hero.a_2')}</a><span aria-hidden="true">/</span><span aria-current="page">{t('content.page_hero.span_1')}</span></nav><div class="production-hero-grid"><div><span class="eyebrow eyebrow-light">{t('content.page_hero.span_2')}</span><h1>{t('content.page_hero.h1_1')}<br/><em>{t('content.page_hero.em_1')}</em></h1><p>{t('content.page_hero.p_1')}</p><div class="production-actions"><a class="button button-orange" href="#rfq-form">{t('content.page_hero.a_3')} <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="#production-flow">{t('content.page_hero.a_4')} <span aria-hidden="true">↓</span></a></div></div><ProcessImage loading="eager" name="production-oem" alt={t('content.page_hero.process_image.alt_1')} width={1586} height={992} /></div></div></section>
+    <section class="section"><div class="container production-intro">
+      <SectionHeading eyebrow={t('content.section.section_heading.eyebrow_1')} title={t('content.section.section_heading.title_1')} text={t('content.section.section_heading.text_1')}/>
+      <div class="production-batch-media"><ProcessImage name="production-separated-components-batch" alt={t('content.section.process_image.alt_1')} /></div>
+      <div class="production-principles">
+        <article><span>01</span><div><h3>{t('content.section.h3_1')}</h3><p>{t('content.section.p_1')}</p></div></article>
+        <article><span>02</span><div><h3>{t('content.section.h3_2')}</h3><p>{t('content.section.p_2')}</p></div></article>
+        <article><span>03</span><div><h3>{t('content.section.h3_3')}</h3><p>{t('content.section.p_3')}</p></div></article>
+      </div>
+    </div></section>
+    <section class="section section-soft" id="production-flow"><div class="container"><SectionHeading eyebrow={t('content.production_flow.section_heading.eyebrow_1')} title={t('content.production_flow.section_heading.title_1')}/><ol class="production-steps">
+      <li><div><span>01</span><h3>{t('content.production_flow.h3_1')}</h3><p>{t('content.production_flow.p_1')}</p></div><div class="production-step-media"><ProcessImage name="home-drawing-led-component-review" alt={t('content.production_flow.process_image.alt_1')} /></div></li>
+      <li><div><span>02</span><h3>{t('content.production_flow.h3_2')}</h3><p>{t('content.production_flow.p_2')}</p></div><div class="production-step-media"><ProcessImage name="production-first-piece-comparison" alt={t('content.production_flow.process_image.alt_2')} /></div></li>
+      <li><div><span>03</span><h3>{t('content.production_flow.h3_3')}</h3><p>{t('content.production_flow.p_3')}</p></div><div class="production-step-media"><ProcessImage name="contact-rfq" alt={t('content.production_flow.process_image.alt_3')} /></div></li>
+      <li><div><span>04</span><h3>{t('content.production_flow.h3_4')}</h3><p>{t('content.production_flow.p_4')}</p></div><div class="production-step-media"><ProcessImage name="production-repeat-order-revision-review" alt={t('content.production_flow.process_image.alt_4')} /></div></li>
+    </ol></div></section>
+    <section class="section"><div class="container production-scope"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_2')} title={t('content.section.section_heading.title_2')} text={t('content.section.section_heading.text_2')}/><dl class="scope-list"><div><dt>{t('content.section.dt_1')}</dt><dd><p>{t('content.section.p_4')}</p><div class="scope-media"><ProcessImage name="home-drawing-led-component-review" alt={t('content.section.process_image.alt_2')} /></div></dd></div><div><dt>{t('content.section.dt_2')}</dt><dd><p>{t('content.section.p_5')}</p><div class="scope-media"><ProcessImage name="production-separated-components-batch" alt={t('content.section.process_image.alt_3')} /></div></dd></div><div><dt>{t('content.section.dt_3')}</dt><dd><p>{t('content.section.p_6')}</p><div class="scope-media"><ProcessImage name="quality-batch-identification" alt={t('content.section.process_image.alt_4')} /></div></dd></div><div><dt>{t('content.section.dt_4')}</dt><dd><p>{t('content.section.p_7')}</p><div class="scope-media"><ProcessImage name="quality-protective-packaging" alt={t('content.section.process_image.alt_5')} /></div></dd></div></dl></div></section>
+    <SecondaryProcessSupport imageName="secondary-finished-housing-masking-detail" imageAlt={t('content.page.secondary_process_support.image_alt_1')} soft title={t('content.page.secondary_process_support.title_1')} text={t('content.page.secondary_process_support.text_1')} />
+    <section class="section"><div class="container production-faq"><SectionHeading eyebrow={t('content.section.section_heading.eyebrow_3')} title={t('content.section.section_heading.title_3')}/><div class="production-faq-list"><details><summary>{t('content.section.summary_1')}</summary><p>{t('content.section.p_8')}</p></details><details><summary>{t('content.section.summary_2')}</summary><p>{t('content.section.p_9')}</p></details><details><summary>{t('content.section.summary_3')}</summary><p>{t('content.section.p_10')}</p></details><details><summary>{t('content.section.summary_4')}</summary><p>{t('content.section.p_11')}</p></details><details><summary>{t('content.section.summary_5')}</summary><p>{t('content.section.p_12')}</p></details></div></div></section>
+    <section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow eyebrow-light">{t('content.cta_section.span_1')}</span><h2>{t('content.cta_section.h2_1')}<br/><em>{t('content.cta_section.em_1')}</em></h2><p>{t('content.cta_section.p_1')}</p></div><a class="button button-orange button-large" href="#rfq-form">{t('content.cta_section.a_1')} <span aria-hidden="true">↗</span></a></div></section>
+    <RfqSection description={t('content.page.rfq_section.description_1')} />
+  </main><Footer quoteHref="#rfq-form" />
+</BaseLayout>
+
+<style>
+  .production-scope :global(.section-heading){margin-bottom:0}.production-scope :global(.section-heading p){margin-bottom:0}
+  .production-batch-media,.scope-media{margin-top:20px}.scope-list dd p{margin:0}.production-batch-media :global(img),.production-step-media :global(img),.scope-media :global(img){width:100%;height:auto;object-fit:contain}
+  .breadcrumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;font-size:16px;color:#c7d1dd}.breadcrumbs a:hover{color:var(--orange)}
+  .production-hero-grid :global(.process-image){border:1px solid #40516a;background:#14263e}.production-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:50px}.production-hero-grid h1{font-size:clamp(38px,4.6vw,62px)}.production-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:28px}.production-study{border:1px solid #40516a;background:linear-gradient(135deg,#223a57,#14263e);padding:26px;color:#bdccdb}.production-study>span{font-size:16px;letter-spacing:1px}.production-study>p{font-size:16px;color:#bdccdb;margin:22px 0 0}.study-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}.study-grid>div{min-height:150px;padding:16px 12px;border:1px solid #40516a;display:flex;flex-direction:column;justify-content:space-between}.study-grid b{color:var(--orange);font-size:16px}.study-grid strong{font:700 19px var(--display);color:#fff}.study-grid small{font-size:16px;color:#bdccdb}
+  .production-intro,.production-faq{display:grid;grid-template-columns:1fr 1.2fr;gap:65px}.production-scope{display:grid;gap:36px}.production-scope :global(.section-heading){max-width:680px}.production-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.production-principles article{border-top:2px solid var(--orange);padding:20px 0}.production-principles span,.production-steps span{color:#a74b19;font-weight:700}.production-principles h3{font-size:22px;margin:20px 0 10px}.production-principles p,.production-steps p{color:var(--muted)}
+  .production-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:0;margin:0}.production-steps li{display:flex;flex-direction:column;gap:20px;border-top:2px solid var(--orange);padding-top:24px;min-width:0}.production-steps p{margin-bottom:0}.production-steps h3{font-size:22px;margin:16px 0 10px}.production-step-media{margin-top:auto}.production-step-media :global(.process-image),.scope-media :global(.process-image){aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--soft)}.scope-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:0}.scope-list>div{display:flex;flex-direction:column;padding:24px 0 0;border-top:1px solid var(--line);min-width:0}.scope-list dt{font-weight:700;margin-bottom:8px}.scope-list dd{display:flex;flex:1;flex-direction:column;margin:0;color:var(--muted)}.scope-media{margin-top:auto;padding-top:20px}.production-faq-list details{border-bottom:1px solid var(--line);padding:20px 0}.production-faq-list details:first-child{border-top:1px solid var(--line)}.production-faq-list summary{cursor:pointer;font-weight:600}.production-faq-list p{color:var(--muted);margin:15px 0 0}
+  .production-hero a:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:4px}#production-flow{scroll-margin-top:24px}
+  .production-intro{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:36px;align-items:center}
+  .production-intro :global(.section-heading){grid-column:1/-1;max-width:720px;margin-bottom:0}
+  .production-intro :global(.section-heading p){margin-bottom:0}
+  .production-intro :global(h2){text-wrap:balance}
+  .production-batch-media{margin-top:0;min-width:0}
+  .production-principles{grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
+  .production-principles article{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+  .production-principles article:first-child{border-top:2px solid var(--orange)}
+  .production-principles h3{margin:0 0 8px}
+  .production-principles p{margin-bottom:0}
+  @media(max-width:1100px){.production-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+  @media(max-width:1000px){.production-hero-grid,.production-intro,.production-scope,.production-faq{gap:30px}.production-principles{grid-template-columns:1fr}}
+  @media(max-width:700px){.production-hero-grid,.production-intro,.production-faq,.production-steps,.scope-list{grid-template-columns:minmax(0,1fr)}.production-hero-grid h1{font-size:clamp(36px,8.7vw,48px)}.production-study{padding:20px}.study-grid>div{min-height:125px}.breadcrumbs{margin-bottom:28px}.production-faq{gap:0}}
+</style>

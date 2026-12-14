@@ -1,0 +1,135 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Belaro Precision",
+    "description": "Belaro Precision 官网内容模型",
+    "author": "Belaro Precision"
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "网站页面",
+      "labelSingular": "页面",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "fields": [
+        { "slug": "title", "label": "页面标题", "type": "string", "required": true, "searchable": true },
+        { "slug": "page_path", "label": "页面路径", "type": "string", "required": true, "searchable": true },
+        { "slug": "language", "label": "语言", "type": "select", "validation": { "options": ["en", "zh-cn"] } },
+        { "slug": "description", "label": "搜索摘要", "type": "text" },
+        { "slug": "hero_title", "label": "主标题", "type": "string", "searchable": true },
+        { "slug": "hero_summary", "label": "主标题说明", "type": "text", "searchable": true },
+        { "slug": "content", "label": "页面正文", "type": "portableText", "searchable": true }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "博客文章",
+      "labelSingular": "文章",
+      "supports": ["drafts", "revisions", "preview", "search", "seo"],
+      "commentsEnabled": true,
+      "fields": [
+        { "slug": "title", "label": "标题", "type": "string", "required": true, "searchable": true },
+        { "slug": "language", "label": "语言", "type": "select", "validation": { "options": ["en", "zh-cn"] }, "required": true },
+        { "slug": "featured_image", "label": "封面图片", "type": "image" },
+        { "slug": "excerpt", "label": "摘要", "type": "text", "searchable": true },
+        { "slug": "category", "label": "分类", "type": "string", "searchable": true },
+        { "slug": "content", "label": "正文", "type": "portableText", "searchable": true },
+        { "slug": "seo_title", "label": "SEO 标题", "type": "string" },
+        { "slug": "seo_description", "label": "SEO 描述", "type": "text" },
+        { "slug": "wordpress_source", "label": "WordPress 原始记录", "type": "json" },
+        { "slug": "source_published_at", "label": "原始发布日期", "type": "datetime" }
+      ]
+    },
+    {
+      "slug": "rfq_settings",
+      "label": "询价表单配置",
+      "labelSingular": "询价表单配置",
+      "supports": ["drafts", "revisions"],
+      "fields": [
+        { "slug": "title", "label": "配置名称", "type": "string", "required": true },
+        { "slug": "language", "label": "语言", "type": "select", "validation": { "options": ["en", "zh-cn"] }, "required": true },
+        { "slug": "heading", "label": "表单标题", "type": "string" },
+        { "slug": "intro", "label": "表单说明", "type": "text" },
+        { "slug": "process_options", "label": "工艺选项", "type": "text" },
+        { "slug": "material_options", "label": "材料选项", "type": "text" },
+        { "slug": "quantity_options", "label": "数量选项", "type": "text" },
+        { "slug": "document_options", "label": "随货文件选项", "type": "text" },
+        { "slug": "upload_help", "label": "上传提示", "type": "text" },
+        { "slug": "dynamic_copy", "label": "动态脚本提示 JSON", "type": "text" },
+        { "slug": "form_layout", "label": "表单结构 JSON", "type": "text" }
+      ]
+    }
+  ],
+  "content": {
+    "rfq_settings": [
+      {
+        "id": "rfq-settings-en",
+        "slug": "rfq-settings-en",
+        "status": "published",
+        "data": {
+          "title": "RFQ form settings — English",
+          "language": "en",
+          "heading": "Tell us about your project",
+          "intro": "Share your requirements and our team will review the details.",
+          "process_options": "[{\"value\":\"CNC Milling\",\"label\":\"CNC Milling\"},{\"value\":\"CNC Turning\",\"label\":\"CNC Turning\"},{\"value\":\"Not sure — please review\",\"label\":\"Not sure — please review\"}]",
+          "material_options": "[{\"value\":\"Aluminium 6061\",\"label\":\"Aluminium 6061\"},{\"value\":\"Aluminium 6082\",\"label\":\"Aluminium 6082\"},{\"value\":\"Aluminium 7075\",\"label\":\"Aluminium 7075\"},{\"value\":\"Aluminium 5052\",\"label\":\"Aluminium 5052\"},{\"value\":\"Aluminium 2024\",\"label\":\"Aluminium 2024\"},{\"value\":\"Stainless Steel 303\",\"label\":\"Stainless Steel 303\"},{\"value\":\"Stainless Steel 304\",\"label\":\"Stainless Steel 304\"},{\"value\":\"Stainless Steel 316\",\"label\":\"Stainless Steel 316\"},{\"value\":\"Stainless Steel 316L\",\"label\":\"Stainless Steel 316L\"},{\"value\":\"Stainless Steel 17-4 PH\",\"label\":\"Stainless Steel 17-4 PH\"},{\"value\":\"Carbon Steel 1018\",\"label\":\"Carbon Steel 1018\"},{\"value\":\"Carbon Steel 1045\",\"label\":\"Carbon Steel 1045\"},{\"value\":\"Alloy Steel 4140\",\"label\":\"Alloy Steel 4140\"},{\"value\":\"Brass C360\",\"label\":\"Brass C360\"},{\"value\":\"Copper C110\",\"label\":\"Copper C110\"},{\"value\":\"Bronze C932\",\"label\":\"Bronze C932\"},{\"value\":\"Titanium Grade 2\",\"label\":\"Titanium Grade 2\"},{\"value\":\"Titanium Grade 5\",\"label\":\"Titanium Grade 5\"},{\"value\":\"POM / Acetal\",\"label\":\"POM / Acetal\"},{\"value\":\"Nylon / PA\",\"label\":\"Nylon / PA\"},{\"value\":\"PEEK\",\"label\":\"PEEK\"},{\"value\":\"PTFE\",\"label\":\"PTFE\"},{\"value\":\"ABS\",\"label\":\"ABS\"},{\"value\":\"Polycarbonate / PC\",\"label\":\"Polycarbonate / PC\"},{\"value\":\"PMMA / Acrylic\",\"label\":\"PMMA / Acrylic\"},{\"value\":\"Not sure — please advise\",\"label\":\"Not sure — please advise\"}]",
+          "quantity_options": "[{\"value\":\"1–19 pieces\",\"label\":\"1–19 pieces\"},{\"value\":\"20–50 pieces\",\"label\":\"20–50 pieces\"},{\"value\":\"51–100 pieces\",\"label\":\"51–100 pieces\"},{\"value\":\"101–500 pieces\",\"label\":\"101–500 pieces\"},{\"value\":\"More than 500 pieces\",\"label\":\"More than 500 pieces\"},{\"value\":\"Recurring / annual demand\",\"label\":\"Recurring / annual demand\"}]",
+          "document_options": "[{\"value\":\"FAI report\",\"label\":\"FAI report\"},{\"value\":\"CMM / dimensional report\",\"label\":\"CMM / dimensional report\"},{\"value\":\"EN 10204 3.1 material cert\",\"label\":\"EN 10204 3.1 material cert\"}]",
+          "upload_help": "Accepted formats: PDF, STEP, STP, IGES, IGS, X_T, DWG, DXF or ZIP. The complete RFQ request is limited to 8 MiB.",
+          "dynamic_copy": "{\"request_too_large\":\"The complete RFQ request is too large. Please use a smaller attachment or ZIP.\",\"process_placeholder\":\"Select a process\",\"quantity_placeholder\":\"Select a quantity\"}",
+          "form_layout": "{\"main\":[\"name\",\"email\",\"company\",\"country\",\"phoneCountryCode\",\"phone\",\"attachment\"],\"optional\":[\"process\",\"material\",\"quantity\",\"tolerance\",\"documents\",\"details\"]}"
+        }
+      },
+      {
+        "id": "rfq-settings-zh-cn",
+        "slug": "rfq-settings-zh-cn",
+        "status": "published",
+        "data": {
+          "title": "询价表单配置 — 简体中文",
+          "language": "zh-cn",
+          "heading": "请介绍您的项目",
+          "intro": "请提供项目要求，我们的团队将审核相关信息。",
+          "process_options": "[{\"value\":\"CNC Milling\",\"label\":\"CNC 铣削\"},{\"value\":\"CNC Turning\",\"label\":\"CNC 车削\"},{\"value\":\"Not sure — please review\",\"label\":\"不确定，请协助评估\"}]",
+          "material_options": "[{\"value\":\"Aluminium 6061\",\"label\":\"铝合金 6061\"},{\"value\":\"Aluminium 6082\",\"label\":\"铝合金 6082\"},{\"value\":\"Aluminium 7075\",\"label\":\"铝合金 7075\"},{\"value\":\"Aluminium 5052\",\"label\":\"铝合金 5052\"},{\"value\":\"Aluminium 2024\",\"label\":\"铝合金 2024\"},{\"value\":\"Stainless Steel 303\",\"label\":\"不锈钢 303\"},{\"value\":\"Stainless Steel 304\",\"label\":\"不锈钢 304\"},{\"value\":\"Stainless Steel 316\",\"label\":\"不锈钢 316\"},{\"value\":\"Stainless Steel 316L\",\"label\":\"不锈钢 316L\"},{\"value\":\"Stainless Steel 17-4 PH\",\"label\":\"不锈钢 17-4 PH\"},{\"value\":\"Carbon Steel 1018\",\"label\":\"碳钢 1018\"},{\"value\":\"Carbon Steel 1045\",\"label\":\"碳钢 1045\"},{\"value\":\"Alloy Steel 4140\",\"label\":\"合金钢 4140\"},{\"value\":\"Brass C360\",\"label\":\"黄铜 C360\"},{\"value\":\"Copper C110\",\"label\":\"铜 C110\"},{\"value\":\"Bronze C932\",\"label\":\"青铜 C932\"},{\"value\":\"Titanium Grade 2\",\"label\":\"钛 2 级\"},{\"value\":\"Titanium Grade 5\",\"label\":\"钛合金 5 级\"},{\"value\":\"POM / Acetal\",\"label\":\"聚甲醛 / POM\"},{\"value\":\"Nylon / PA\",\"label\":\"尼龙 / PA\"},{\"value\":\"PEEK\",\"label\":\"聚醚醚酮（PEEK）\"},{\"value\":\"PTFE\",\"label\":\"PTFE\"},{\"value\":\"ABS\",\"label\":\"ABS\"},{\"value\":\"Polycarbonate / PC\",\"label\":\"聚碳酸酯 / PC\"},{\"value\":\"PMMA / Acrylic\",\"label\":\"PMMA / 丙烯酸\"},{\"value\":\"Not sure — please advise\",\"label\":\"不确定，请提供建议\"}]",
+          "quantity_options": "[{\"value\":\"1–19 pieces\",\"label\":\"1–19 件\"},{\"value\":\"20–50 pieces\",\"label\":\"20–50 件\"},{\"value\":\"51–100 pieces\",\"label\":\"51–100 件\"},{\"value\":\"101–500 pieces\",\"label\":\"101–500 件\"},{\"value\":\"More than 500 pieces\",\"label\":\"500 件以上\"},{\"value\":\"Recurring / annual demand\",\"label\":\"重复 / 年度需求\"}]",
+          "document_options": "[{\"value\":\"FAI report\",\"label\":\"首件检验报告（FAI）\"},{\"value\":\"CMM / dimensional report\",\"label\":\"CMM / 尺寸报告\"},{\"value\":\"EN 10204 3.1 material cert\",\"label\":\"EN 10204 3.1 材料证明\"}]",
+          "upload_help": "支持 PDF、STEP、STP、IGES、IGS、X_T、DWG、DXF 或 ZIP。完整 RFQ 请求上限为 8 MiB。",
+          "dynamic_copy": "{\"request_too_large\":\"完整 RFQ 请求过大，请减小附件或使用 ZIP。\",\"process_placeholder\":\"请选择加工工艺\",\"quantity_placeholder\":\"请选择数量范围\"}",
+          "form_layout": "{\"main\":[\"name\",\"email\",\"company\",\"country\",\"phoneCountryCode\",\"phone\",\"attachment\"],\"optional\":[\"process\",\"material\",\"quantity\",\"tolerance\",\"documents\",\"details\"]}"
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "page_path": "/",
+          "language": "en",
+          "description": "Drawing-based CNC milling and turning for industrial OEM parts, low-volume production and repeat orders.",
+          "hero_title": "Precision CNC Machining for OEM Manufacturers",
+          "hero_summary": "Drawing-based CNC milling and turning for industrial OEM parts, low-volume production and repeat orders, with project-specific technical review and inspection.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Belaro Precision supports engineering and purchasing teams with drawing-based CNC milling and turning, project-specific technical review, and repeatable production."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "menus": [
+    { "name": "primary", "label": "主导航", "items": [] },
+    { "name": "footer", "label": "页脚导航", "items": [] }
+  ]
+}

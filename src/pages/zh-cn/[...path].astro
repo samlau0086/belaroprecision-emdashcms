@@ -1,0 +1,49 @@
+---
+import AboutPage from '../about/index.astro';
+import ContactPage from '../contact/index.astro';
+import CookiePolicyPage from '../cookie-policy/index.astro';
+import IndustriesPage from '../industries/index.astro';
+import MachinedPartsPage from '../machined-parts/index.astro';
+import AluminumPage from '../materials/aluminum-cnc-machining/index.astro';
+import BrassPage from '../materials/brass-cnc-machining/index.astro';
+import SteelPage from '../materials/carbon-alloy-steel-cnc-machining/index.astro';
+import StainlessSteelPage from '../materials/stainless-steel-cnc-machining/index.astro';
+import PrivacyPolicyPage from '../privacy-policy/index.astro';
+import QualityPage from '../quality/index.astro';
+import CncMachiningPage from '../services/cnc-machining/index.astro';
+import CncMillingPage from '../services/cnc-milling/index.astro';
+import CncTurningPage from '../services/cnc-turning/index.astro';
+import ProductionPage from '../services/production/index.astro';
+import SecondaryProcessesPage from '../services/secondary-processes/index.astro';
+import ServicesPage from '../services/index.astro';
+import TermsPage from '../terms-of-use/index.astro';
+import MaterialPage from '../../components/MaterialPage.astro';
+import { materialPages } from '../../data/material-pages';
+
+const staticPages = {
+  'about': AboutPage,
+  'contact': ContactPage,
+  'cookie-policy': CookiePolicyPage,
+  'industries': IndustriesPage,
+  'machined-parts': MachinedPartsPage,
+  'materials/aluminum-cnc-machining': AluminumPage,
+  'materials/brass-cnc-machining': BrassPage,
+  'materials/carbon-alloy-steel-cnc-machining': SteelPage,
+  'materials/stainless-steel-cnc-machining': StainlessSteelPage,
+  'privacy-policy': PrivacyPolicyPage,
+  'quality': QualityPage,
+  'services': ServicesPage,
+  'services/cnc-machining': CncMachiningPage,
+  'services/cnc-milling': CncMillingPage,
+  'services/cnc-turning': CncTurningPage,
+  'services/production': ProductionPage,
+  'services/secondary-processes': SecondaryProcessesPage,
+  'terms-of-use': TermsPage,
+} as const;
+
+const path = Astro.params.path ?? '';
+const material = materialPages.find(item => path === `materials/${item.slug}`);
+const Page = staticPages[path as keyof typeof staticPages];
+if (!Page && !material) return Astro.rewrite('/404');
+---
+{Page ? <Page /> : <MaterialPage material={material} />}

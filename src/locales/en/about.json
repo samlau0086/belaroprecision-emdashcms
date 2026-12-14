@@ -1,0 +1,324 @@
+{
+  "data": {
+    "capabilities": {
+      "0": {
+        "title": {
+          "title_1": "CNC Milling"
+        },
+        "text": {
+          "text_1": "3-axis machining for prismatic features, 3+2 positional milling for angled faces and multi-sided features, and simultaneous 5-axis machining for complex geometry."
+        },
+        "label": {
+          "label_1": "Explore CNC Milling"
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "CNC Turning"
+        },
+        "text": {
+          "text_1": "Drawing-based shafts, bushings, sleeves and connectors, with attention to mating diameters, shoulders, threads and functional surfaces."
+        },
+        "label": {
+          "label_1": "Explore CNC Turning"
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "OEM & Low-Volume Production"
+        },
+        "text": {
+          "text_1": "A focus on manageable batches and repeat requirements, with drawing revision, quantity, inspection and delivery aligned for each order."
+        },
+        "label": {
+          "label_1": "Explore OEM production"
+        }
+      }
+    },
+    "workflow": {
+      "0": {
+        "title": {
+          "title_1": "Understand the requirement"
+        },
+        "text": {
+          "text_1": "Start with your drawing, available model, material, quantity and application. Identify the revision and the features that matter to assembly or performance."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Align the manufacturing scope"
+        },
+        "text": {
+          "text_1": "Review machining, secondary processes, inspection records and target delivery. Clarify technical questions and the scope included in the quotation."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Confirm before production"
+        },
+        "text": {
+          "text_1": "Agree the drawing revision, acceptance criteria, quantity and commercial requirements in writing before work begins. Confirm milestone updates, any first-piece approval point and how schedule risks or proposed changes will be communicated."
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Plan for the next order"
+        },
+        "text": {
+          "text_1": "Agree inspection documents, packing labels and dispatch requirements. For repeat orders, reconfirm revision status, quantity and delivery needs. Review design changes rather than assuming an earlier specification still applies."
+        }
+      }
+    },
+    "principles": {
+      "0": {
+        "label": {
+          "label_1": "01 / CLARITY"
+        },
+        "title": {
+          "title_1": "Understand the drawing."
+        },
+        "text": {
+          "text_1": "Clear technical and commercial requirements give both teams a shared basis for the work. Questions should be resolved before they become production assumptions."
+        }
+      },
+      "1": {
+        "label": {
+          "label_1": "02 / FOCUS"
+        },
+        "title": {
+          "title_1": "Match the part to the process."
+        },
+        "text": {
+          "text_1": "Geometry, material and inspection requirements determine whether a job is a fit. Feasibility and any limitations belong in the review and quotation."
+        }
+      },
+      "2": {
+        "label": {
+          "label_1": "03 / CONSISTENCY"
+        },
+        "title": {
+          "title_1": "Think beyond one order."
+        },
+        "text": {
+          "text_1": "OEM supply involves revisions, repeat demand and changing schedules. Our approach centres on clear communication and agreed requirements at each stage."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "About Belaro Precision | CNC Machining for OEM Manufacturers",
+        "description_1": "Based in Shenzhen, Belaro Precision focuses on drawing-based CNC milling, turning and low-volume OEM components, with coordinated secondary process support."
+      },
+      "secondary_process_support": {
+        "image_alt_1": "Dark housing with exposed metallic bores and mating faces and yellow masking",
+        "eyebrow_1": "REGIONAL SUPPLIER NETWORK",
+        "title_1": "Regional manufacturing depth. Flexible support beyond machining.",
+        "text_1": "Based in Shenzhen, we draw on the manufacturing ecosystems and supplier networks in Dongguan and Shenzhen. This allows us to coordinate grinding, heat treatment, surface finishing and other secondary processes around your component. The route, supplier scope, specifications and requested records are agreed per project."
+      }
+    },
+    "page_hero": {
+      "image": {
+        "alt_1": "Workshop aisle beside CNC machines, with a spindle and metal components in the foreground"
+      },
+      "span_1": "ABOUT BELARO PRECISION / SHENZHEN, CHINA",
+      "h1_1": "Precision parts.",
+      "em_1": "Clear communication.",
+      "p_1": "Precision CNC machining for OEM manufacturers. Drawing-based components, a focused production approach and a practical connection to the manufacturing networks in Dongguan and Shenzhen.",
+      "a_1": "Discuss Your Project",
+      "a_2": "Meet Belaro Precision"
+    },
+    "about_profile_band": {
+      "span_1": "BELARO PRECISION AT A GLANCE",
+      "h2_1": "Built around your component.",
+      "a_1": "View our capabilities",
+      "dt_1": "Location",
+      "dt_2": "Core processes",
+      "dd_1": "CNC Milling & CNC Turning",
+      "dt_3": "Milling capability",
+      "dd_2": "3-axis, 3+2 & simultaneous 5-axis",
+      "dt_4": "Production focus",
+      "dd_3": "Low-volume & repeat OEM orders"
+    },
+    "our_approach": {
+      "span_1": "OUR POSITION",
+      "h2_1": "Focused on the parts behind",
+      "em_1": "your products.",
+      "image": {
+        "alt_1": "Machined mounting bracket beside a drawing and CAD model on a monitor"
+      },
+      "p_1": "Belaro Precision focuses on supplying drawing-based CNC-machined components to industrial OEM manufacturers and engineering businesses.",
+      "p_2": "Our work starts with your component: how it fits, which features are critical and what the finished part needs to achieve. We review the drawing, material, production quantity and inspection requirements together so that the manufacturing scope is clear.",
+      "p_3": "We focus on low-volume production and repeat component requirements. For purchasing and engineering teams sourcing overseas, that means an approach centred on technical clarity, practical production planning and communication throughout the order.",
+      "a_1": "Explore component families"
+    },
+    "section": {
+      "section_heading": {
+        "eyebrow_1": "WHAT WE DO",
+        "title_1": "Machining at the core. Your drawing as the reference.",
+        "text_1": "Our CNC capabilities support custom industrial components. The suitable process, achievable requirements and delivery scope are confirmed after reviewing each part.",
+        "eyebrow_2": "HOW WE THINK",
+        "title_2": "Three principles behind the work",
+        "eyebrow_3": "GETTING TO KNOW BELARO PRECISION",
+        "title_3": "A few practical questions"
+      },
+      "span_1": "/ CAPABILITY",
+      "span_2": "APPLICATION AREAS",
+      "li_1": "Industrial automation",
+      "li_2": "Industrial machinery",
+      "li_3": "Hydraulics & pneumatics",
+      "li_4": "Laboratory & testing",
+      "a_1": "Explore applications",
+      "summary_1": "What types of customers are a good fit?",
+      "p_1": "Our focus is OEM manufacturers, industrial equipment builders and engineering businesses with drawing-based machining requirements, manageable batches and potential repeat demand. Share the part and project context so we can review suitability.",
+      "summary_2": "Are all processes carried out in-house?",
+      "p_2": "CNC machining is our core focus. Grinding, heat treatment, surface finishing and other secondary processes can be coordinated through suitable suppliers in Dongguan and Shenzhen. The operations and responsibilities included in an order are confirmed during quotation.",
+      "summary_3": "Can you support an additional or backup supply source?",
+      "p_3": "Send the drawing revision, material, quantity, inspection requirements and target delivery for review. An initial batch and any future repeat requirements can be discussed against the part and agreed production scope.",
+      "summary_4": "What should I send with my first enquiry?",
+      "p_4": "Provide your drawing, available 3D model, material grade, quantity and target delivery. Include critical tolerances, secondary process specifications and required documents. Use the RFQ form to share the project details and drawing attachment."
+    },
+    "company_information": {
+      "span_1": "COMPANY INFORMATION",
+      "h2_1": "The company",
+      "h2_2": "behind",
+      "em_1": "Belaro Precision.",
+      "p_1": "Drawing-based CNC component supply for industrial OEM customers, with coordinated secondary services.",
+      "a_1": "Company information & terms",
+      "dt_1": "LEGAL COMPANY NAME",
+      "dt_2": "TRADING BRAND",
+      "dd_1": "Belaro Precision",
+      "dt_3": "BASED IN",
+      "dt_4": "BUSINESS FOCUS",
+      "dd_2": "CNC machining & OEM component supply"
+    },
+    "manufacturing_scope": {
+      "section_heading": {
+        "eyebrow_1": "MANUFACTURING SCOPE",
+        "title_1": "Our machining. Coordinated secondary services.",
+        "text_1": "Understand which operations form our machining scope and which require supplier coordination before placing an order."
+      },
+      "span_1": "01 / OWN MACHINING CAPABILITY",
+      "h3_1": "CNC milling & turning",
+      "li_1": "3-axis CNC milling",
+      "li_2": "3+2 positional milling",
+      "li_3": "Simultaneous 5-axis milling",
+      "li_4": "CNC turning",
+      "p_1": "Drawing-based parts, with the machine route, material, size, tolerance and batch quantity reviewed for each enquiry.",
+      "strong_1": "Confirm for your part",
+      "p_2": "Agree the in-house operations in the quotation. This overview is not a machine inventory or a guarantee that every feature can be produced in-house.",
+      "a_1": "Explore machining capabilities",
+      "span_2": "02 / COORDINATED SUPPLIER SERVICES",
+      "h3_2": "Secondary processes",
+      "li_5": "Grinding",
+      "li_6": "Heat treatment",
+      "li_7": "Surface finishing",
+      "p_3": "Coordinated through suppliers in Dongguan and Shenzhen, subject to the part specification and supplier availability.",
+      "strong_2": "Agree before production",
+      "p_4": "Confirm the outsourced route, acceptance criteria and required records. Specialist testing and supplier documents require separate confirmation.",
+      "a_2": "Explore secondary processes"
+    },
+    "workshop_team": {
+      "section_heading": {
+        "eyebrow_1": "WORKSHOP, EQUIPMENT & PEOPLE",
+        "title_1": "Get to know the operation behind your part",
+        "text_1": "Our confirmed machining capabilities include 3-axis CNC milling, 3+2 positional milling, simultaneous 5-axis CNC milling and CNC turning. Supporting workshop and team information should relate to the operation proposed for your project."
+      },
+      "process_image": {
+        "alt_1": "workshop overview with enclosed CNC machines along an organized production aisle"
+      },
+      "span_1": "WORKSHOP",
+      "h3_1": "Production context",
+      "p_1": "For supplier assessment, ask which current workshop views and process information can be shared for your proposed machining route.",
+      "span_2": "EQUIPMENT",
+      "h3_2": "Machine details",
+      "p_2": "Discuss the equipment and measurement capabilities relevant to your part during quotation.",
+      "span_3": "TEAM",
+      "h3_3": "Project responsibilities",
+      "p_3": "During project review, agree the contacts for technical questions, order coordination and quality follow-up, along with any supplier-assessment information needed.",
+      "gallery": {
+        "0": { "alt": "three-axis vertical CNC milling center with a vise and workpiece", "title": "3-axis CNC milling", "caption": "Vertical milling for accessible faces, pockets and hole patterns." },
+        "1": { "alt": "five-axis CNC machine with a tilted rotary table holding an aluminum workpiece", "title": "Simultaneous 5-axis machining", "caption": "Rotary and tilting workholding for complex machining access; 3+2 positional milling is also available." },
+        "2": { "alt": "CNC lathe interior with a shaft held in a chuck beside a tool turret", "title": "CNC turning", "caption": "Turning for shafts, sleeves and rotational components." },
+        "3": { "alt": "engineering team reviewing a machined component and a technical drawing at a workbench", "title": "Technical & order coordination", "caption": "Drawing review, machining questions and project communication." }
+      }
+    },
+    "supplier_coordination": {
+      "section_heading": {
+        "eyebrow_1": "SUPPLIER COORDINATION",
+        "title_1": "Define the handoffs as carefully as the machining",
+        "text_1": "When external operations are included, use the quotation and order confirmation to agree the controls below. Specific supplier qualifications, checks and records must be confirmed for the project."
+      },
+      "h3_1": "Define the scope",
+      "p_1": "Agree the outsourced operations, sequence and supplier suitability before release.",
+      "li_1": "Process, material condition & masking",
+      "li_2": "Final finish & dimensional requirements",
+      "li_3": "Customer approval, where required",
+      "h3_2": "Control the handoff",
+      "p_2": "Pass on the agreed requirements with clear part and batch identification.",
+      "li_4": "Drawing revision & treatment instructions",
+      "li_5": "Required supplier records",
+      "li_6": "Information sharing & confidentiality",
+      "h3_3": "Check the return",
+      "p_3": "Define the checks after processing and who is responsible for each one.",
+      "li_7": "Final dimensions & visual condition",
+      "li_8": "Hardness or coating checks, if required",
+      "li_9": "Records linked to the delivered batch",
+      "h3_4": "Resolve & release",
+      "p_4": "Communicate changes, delays or deviations before accepting affected parts for shipment.",
+      "li_10": "Written rework or concession agreement",
+      "li_11": "Reinspection requirements",
+      "li_12": "Confirmed delivery impact",
+      "a_1": "Review inspection & acceptance planning",
+      "image": {
+        "alt_1": "Foam-protected mounting bracket beside wrapped parts in a carton with a blank label"
+      }
+    },
+    "working_together": {
+      "section_heading": {
+        "eyebrow_1": "WORKING WITH BELARO PRECISION",
+        "title_1": "A clear path from drawing to repeat requirement",
+        "text_1": "Good manufacturing relationships are built on shared expectations. This is how we approach the conversation, from an initial enquiry to the next batch."
+      },
+      "a_1": "Our production approach"
+    },
+    "quality_band": {
+      "span_1": "QUALITY & TECHNICAL ALIGNMENT",
+      "h2_1": "Agree what matters.",
+      "em_1": "Define how it is checked.",
+      "p_1": "Critical dimensions, material requirements, final surface condition and inspection records should be part of the discussion before production. The same applies when secondary processes form part of the agreed route.",
+      "a_1": "Our Quality Approach",
+      "image": {
+        "alt_1": "Micrometer checking the diameter of a shaft supported on V-blocks"
+      },
+      "h3_1": "Bring these to the review",
+      "li_1": "The current drawing revision and available 3D model",
+      "li_2": "Critical fits, datums and functional surfaces",
+      "li_3": "Material, finish and treatment specifications",
+      "li_4": "Required inspection records and acceptance criteria",
+      "p_2": "Capability, documentation and any application-specific requirements are confirmed per project."
+    },
+    "cta_section": {
+      "span_1": "WORK WITH BELARO PRECISION",
+      "h2_1": "Let’s talk about",
+      "em_1": "your next component.",
+      "p_1": "Share your drawing, material, quantity and project requirements. We’ll review the fit and clarify the next steps.",
+      "a_1": "Request a Quote"
+    },
+    "company_contact": {
+      "span_1": "CONTACT BELARO PRECISION",
+      "h2_1": "Let’s discuss",
+      "em_1": "your component.",
+      "p_1": "Connect with us about your drawing, order requirements or supplier onboarding.",
+      "a_1": "Send Project Requirements",
+      "dt_1": "Legal company name",
+      "dt_2": "Shenzhen Office",
+      "dt_3": "Dongguan CNC Factory",
+      "dt_4": "Email",
+      "dt_5": "WhatsApp",
+      "strong_1": "Planning a visit or delivery?",
+      "p_2": "Confirm the full premises address and receiving contact with us first."
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "data": {
+    "processes": {
+      "0": {
+        "title": {
+          "title_1": "CNC Milling"
+        },
+        "label": {
+          "label_1": "Prismatic & multi-face parts"
+        },
+        "text": {
+          "text_1": "3-axis, 3+2 positional and simultaneous 5-axis milling for brackets, blocks, plates and housings."
+        },
+        "alt": {
+          "alt_1": "CNC milling operation on a metal component"
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "CNC Turning"
+        },
+        "label": {
+          "label_1": "Rotational components"
+        },
+        "text": {
+          "text_1": "Drawing-based shafts, sleeves, bushings and connectors, reviewed around fits, threads and mating features."
+        },
+        "alt": {
+          "alt_1": "CNC turning machine and operator"
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Secondary Processes"
+        },
+        "label": {
+          "label_1": "Coordinated project support"
+        },
+        "text": {
+          "text_1": "Grinding, heat treatment and surface finishing coordinated through suppliers in Dongguan and Shenzhen. Scope confirmed per project."
+        },
+        "alt": {
+          "alt_1": "Examples of secondary processing and finishing for machined components"
+        }
+      }
+    },
+    "steps": {
+      "0": {
+        "0": {
+          "text_1": "Send your requirements"
+        },
+        "1": {
+          "text_1": "Share a drawing or CAD file, material grade and quantity. Not sure about the process? Ask us to review it."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "Review & quotation"
+        },
+        "1": {
+          "text_1": "We clarify critical features, material, machining route, inspection scope, price and estimated lead time."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "Approve for production"
+        },
+        "1": {
+          "text_1": "Confirm the drawing revision, specifications and commercial terms before machining begins."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "Inspect & deliver"
+        },
+        "1": {
+          "text_1": "Inspection, documentation, packaging and delivery follow the scope agreed for your order."
+        }
+      }
+    },
+    "faqs": {
+      "0": {
+        "0": {
+          "text_1": "Is there a minimum order quantity?"
+        },
+        "1": {
+          "text_1": "There is no fixed minimum order quantity. Send your required quantity for review, from an initial part to low-volume batches and repeat orders. Feasibility, setup costs and pricing depend on the component."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "How quickly will I receive a quotation?"
+        },
+        "1": {
+          "text_1": "We aim to respond to complete drawing-based enquiries within 24 hours. Complex geometry, material availability or additional process requirements may need clarification before a quotation can be completed. This is a quotation response target, not a production or delivery promise."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "Which materials and tolerances can you review?"
+        },
+        "1": {
+          "text_1": "Include the exact material grade, condition, datums and critical tolerances on your drawing. Material availability and achievable tolerances are confirmed per feature and project; there is no universal tolerance or material guarantee."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "Can one component require both milling and turning?"
+        },
+        "1": {
+          "text_1": "Yes, send the complete drawing so the process route and critical interfaces can be reviewed together. You do not need to choose a machining process to submit an enquiry."
+        }
+      },
+      "4": {
+        "0": {
+          "text_1": "What files can I upload?"
+        },
+        "1": {
+          "text_1": "Upload one PDF, STEP, STP, IGES, IGS, X_T, DWG, DXF or ZIP file up to 20 MB. Use a ZIP for related drawings and models. A dimensioned drawing, material and quantity help us prepare a useful quotation. You can also start without an attachment."
+        }
+      },
+      "5": {
+        "0": {
+          "text_1": "Can I request an NDA or inspection documents?"
+        },
+        "1": {
+          "text_1": "Contact us before sharing sensitive files if you need an NDA or specific handling arrangements. Tell us whether you require an FAI report, a CMM / dimensional report or an EN 10204 3.1 material certificate. Availability, scope and any additional cost must be agreed during quotation; these documents are not automatically included."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Custom CNC Machining Services | Milling & Turning",
+        "description_1": "Custom CNC machining for drawing-based OEM parts. 3-axis and 5-axis milling, CNC turning and coordinated finishing. No fixed MOQ. Send your drawing for a quote."
+      },
+      "section": {
+        "aria_label_1": "Quotation and production approach",
+        "aria_label_2": "Send your drawing for review"
+      }
+    },
+    "machining_hero": {
+      "image": {
+        "alt_1": "Machined mounting brackets with a stepped shaft and flanged bushing"
+      },
+      "span_1": "BELARO PRECISION / CUSTOM OEM PARTS",
+      "h1_1": "CNC Machining",
+      "h1_2": "Services",
+      "p_1": "Custom parts made to your engineering drawings. CNC milling, turning and coordinated finishing for industrial OEM components.",
+      "a_1": "Get a CNC Machining Quote",
+      "p_2": "Send your drawing. We review the requirements before quoting."
+    },
+    "offer_band": {
+      "strong_1": "No fixed MOQ",
+      "span_1": "Initial parts, batches & repeat orders",
+      "strong_2": "24-hour response target",
+      "span_2": "For complete enquiries; subject to review",
+      "strong_3": "Drawing-led production",
+      "span_3": "Material, tolerances & scope agreed first"
+    },
+    "section": {
+      "span_1": "THE PROCESS YOUR PART NEEDS",
+      "h2_1": "From a single feature",
+      "h2_2": "to a complete component.",
+      "p_1": "Start with your part requirements, not a machine selection. We review geometry, material, critical dimensions and quantity to confirm a practical manufacturing route.",
+      "a_1": "Explore",
+      "span_2": "PARTS FOR INDUSTRIAL ASSEMBLIES",
+      "h2_3": "Does your part look familiar?",
+      "p_2": "Explore illustrated brackets, housings, shafts and other component types for industrial equipment.",
+      "span_3": "REQUIREMENTS BEFORE PROMISES",
+      "h2_4": "Built around what",
+      "h2_5": "your drawing controls.",
+      "p_3": "Fit, function and inspection start with a shared understanding of the requirements. We confirm the details that matter before production.",
+      "a_2": "Our quality approach",
+      "image": {
+        "alt_1": "Micrometer checking the diameter of a shaft supported on V-blocks",
+        "alt_2": "Machined brackets and shafts separated by protective foam inside a shipping carton"
+      },
+      "dt_1": "Material & surface requirements",
+      "dd_1": "Specify the grade, condition, finish and any treatment. Material availability and secondary process scope are confirmed in the quote.",
+      "dt_2": "Critical dimensions & tolerances",
+      "dd_2": "Identify datums, fits and functional faces. Feasibility is reviewed against the geometry, setup and inspection requirements.",
+      "dt_3": "Inspection & documentation",
+      "dd_3": "Agree measurement criteria, inspection coverage and requested reports or certificates before placing the order.",
+      "dt_4": "Quantity & repeatability",
+      "dd_4": "Share your first-order quantity and repeat demand. Drawing revisions, batch requirements and lead time are agreed per project.",
+      "span_4": "FROM DRAWING TO DELIVERY",
+      "h2_6": "Know what happens next.",
+      "span_5": "BEFORE YOU SEND",
+      "h2_7": "Your CNC machining",
+      "h2_8": "questions, answered."
+    },
+    "drawing_quote_band": {
+      "strong_1": "Already have a drawing?",
+      "span_1": "Send it with your material and quantity for review.",
+      "a_1": "Request a Quote"
+    },
+    "request_quote": {
+      "span_1": "YOUR NEXT MACHINED COMPONENT",
+      "h2_1": "Get a CNC",
+      "h2_2": "Machining Quote",
+      "p_1": "Tell us who you are and share your drawing if available. Material, quantity and technical details can be added now or clarified with our team.",
+      "strong_1": "What happens after you submit?",
+      "p_2": "We review your requirements and contact you about feasibility, pricing and estimated lead time. Submitting an enquiry does not place an order.",
+      "span_2": "EMAIL",
+      "span_3": "WHATSAPP",
+      "span_4": "YOUR MANUFACTURING CONTACT",
+      "p_3": "Shenzhen office & Dongguan CNC factory",
+      "a_1": "About Belaro Precision",
+      "p_4": "Need an NDA first? Contact us before uploading sensitive technical files so suitable handling arrangements can be agreed.",
+      "image": {
+        "alt_1": "Two people reviewing an engineering drawing beside a CAD model and machined component"
+      }
+    }
+  }
+}

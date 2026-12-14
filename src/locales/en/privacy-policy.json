@@ -1,0 +1,50 @@
+{
+  "content": {
+    "page": {
+      "legal_layout": {
+        "title_1": "Privacy Policy",
+        "description_1": "How Belaro Precision handles website enquiries, business contact details and technical files, and how to contact us about your information."
+      },
+      "h2_1": "1. About this notice",
+      "p_1": "This notice covers information handled through the Belaro Precision website and related business enquiries. The website is operated by",
+      "p_2": ", based in",
+      "p_3": ", under the Belaro Precision brand. For questions about the handling of your information, email",
+      "h2_2": "2. Information you provide",
+      "p_4": "When you request a quotation or contact us, you may provide your name, business email, company, country or region, and optional telephone number. Your enquiry may also include a machining process, material, quantity, tolerances, project details and a drawing or CAD attachment. We also receive your enquiry contact agreement and subsequent correspondence.",
+      "p_5": "Please provide only information relevant to the project. Do not send personal identification documents, payment card details, sensitive personal information or export-controlled technical data through the form. Agree appropriate confidentiality and handling arrangements before sharing sensitive drawings.",
+      "h2_3": "3. Technical information and external services",
+      "p_6": "When your browser connects to this website or its service providers, technical information such as IP address, browser and device information, requested pages, timestamps and security signals may be processed to deliver and protect the service.",
+      "li_1": "Our enquiry form sends submitted details and any attachment to our EmDash-based enquiry service for enquiry handling.",
+      "li_2": "Our live chat loads a script and chat interface from wsdesk.geekmt.com. Your browser contacts that service to load the chat, and messages and any files you choose to send through it are handled by the chat service for responding to your enquiry. Browser storage is used to maintain the conversation. Do not send sensitive drawings through chat before agreeing suitable confidentiality arrangements.",
+      "li_3": "When enabled, Cloudflare Turnstile processes browser and device signals to help prevent automated form abuse. See",
+      "a_1": "Cloudflare’s Privacy Policy",
+      "li_4": "Page images are served from this website. Fonts are loaded from Google Fonts, which receives requests from your browser. See",
+      "a_2": "Google’s Privacy Policy",
+      "p_7": "See our",
+      "a_3": "Cookie Policy",
+      "p_8": "for information about browser storage and the current use of advertising and analytics technologies.",
+      "p_9": "For convenience, the enquiry form stores the basic contact fields you enter in your browser's local storage so they can be restored across RFQ pages. These values are not sent to us until you submit the form and can be removed by clearing this website's browser data.",
+      "p_10": "When you submit a blog comment, its name and email are saved in this browser for future comments; the comment text is not saved in browser storage. You can remove these details by clearing this website's browser data. Submitted comments are handled by our EmDash service, and your email is not published.",
+      "h2_4": "4. Why information is used",
+      "p_11": "We use enquiry information to assess manufacturing suitability, clarify technical requirements, prepare and discuss quotations, communicate about the project and, where an order is agreed, support its administration. Technical information is used to operate the site, troubleshoot problems and help prevent abuse.",
+      "p_12": "Submitting an enquiry does not subscribe you to a marketing mailing list. The form’s contact agreement relates to that enquiry.",
+      "p_13": "If you allow advertising attribution, we save Google Ads click identifiers (gclid, gbraid or wbraid) from the page address for up to 30 days. When you submit an enquiry, available identifiers are sent with it to our form service to help measure advertising results. A new advertising click replaces the previous identifiers. These optional identifiers are separate from the enquiry contact agreement. You can decline or withdraw this choice using Advertising preferences in the footer without affecting your ability to enquire. Withdrawing clears the browser attribution record, but does not delete identifiers already submitted with an enquiry.",
+      "p_14": "Drawings, CAD files and other technical files you submit are kept confidential and used only to evaluate and quote your project and, if you place an order, make and inspect your parts. We do not use your technical files for marketing, publish them or share them for unrelated purposes.",
+      "h2_5": "5. Who may receive information",
+      "p_15": "Information may be handled by personnel responsible for your enquiry and service providers supporting hosting, forms, email and website security. Access to technical files is limited to those who need them for quotation or production support. Where a project requires supplier input, only the technical information needed for that work is shared with the relevant manufacturing or secondary-process suppliers, subject to confidentiality requirements. Agree any project-specific restrictions or NDA requirements before submitting files so the permitted scope can be established.",
+      "p_16": "Information may also be disclosed where required by applicable law or where necessary to address fraud, security incidents or legal claims.",
+      "h2_6": "6. International handling",
+      "p_17": "Belaro Precision operates in China. If you contact us from another country, your information may be handled in China and in countries where relevant service providers operate. Data protection rules may differ from those in your location. Contact us before sending information if your organisation requires particular data locations, safeguards or contractual terms.",
+      "h2_7": "7. Retention and security",
+      "p_18": "The period for keeping enquiry details, correspondence and files depends on the enquiry, any resulting order, recordkeeping obligations and the need to resolve disputes. This website does not offer an automatic file-deletion schedule or a self-service deletion tool. You can request deletion or ask about retention using the email below; some records may need to be retained under applicable requirements.",
+      "p_19": "No internet transmission or storage method is completely secure. Please contact us to agree suitable handling before submitting confidential technical information.",
+      "h2_8": "8. Your choices and requests",
+      "p_20": "Depending on applicable law, you may have rights to request access, correction, deletion, restriction or portability of personal information, or to object to processing or withdraw consent where processing relies on it. Withdrawal does not affect earlier lawful processing. You may also have a right to complain to a relevant data protection authority.",
+      "p_21": "Email",
+      "p_22": "with the subject “Privacy request” and enough context to identify your enquiry. We may need to verify your identity and assess the request against applicable requirements. You can also ask us to stop further enquiry follow-up.",
+      "h2_9": "9. Changes and contact",
+      "p_23": "Updates will be published on this page with a revised date. For questions about this notice, your files or an enquiry,",
+      "a_4": "contact Belaro Precision"
+    }
+  }
+}

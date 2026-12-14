@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import { images } from '../data/images';
+import { createPageI18n } from '../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
+const { homePage } = Astro.props;
+const slides = [
+  {
+    label: t('hero_slider.data.slides.0.label.label_1'), title: t('hero_slider.data.slides.0.title.title_1'), accent: t('hero_slider.data.slides.0.accent.accent_1'),
+    text: t('hero_slider.data.slides.0.text.text_1'),
+    link: '/services/', action: t('hero_slider.data.slides.0.action.action_1'), image: images['hero-cnc-milling'], position: 'center',
+  },
+  {
+    label: t('hero_slider.data.slides.1.label.label_1'), title: t('hero_slider.data.slides.1.title.title_1'), accent: t('hero_slider.data.slides.1.accent.accent_1'),
+    text: t('hero_slider.data.slides.1.text.text_1'),
+    link: '/services/#milling', action: t('hero_slider.data.slides.1.action.action_1'), image: images['hero-cnc-turning'], position: 'center',
+  },
+  {
+    label: t('hero_slider.data.slides.2.label.label_1'), title: t('hero_slider.data.slides.2.title.title_1'), accent: t('hero_slider.data.slides.2.accent.accent_1'),
+    text: t('hero_slider.data.slides.2.text.text_1'),
+    link: '/quality/', action: t('hero_slider.data.slides.2.action.action_1'), image: images['quality-inspection'], position: '75% center',
+  },
+  {
+    label: t('hero_slider.data.slides.3.label.label_1'), title: t('hero_slider.data.slides.3.title.title_1'), accent: t('hero_slider.data.slides.3.accent.accent_1'),
+    text: t('hero_slider.data.slides.3.text.text_1'),
+    link: '/services/#production', action: t('hero_slider.data.slides.3.action.action_1'), image: images['production-oem'], position: '75% center',
+  },
+];
+---
+<section id="home-hero" class="hero hero-slider" aria-label={t('hero_slider.content.page.section.aria_label_1')} aria-roledescription="carousel" data-hero-slider data-home-module="hero">
+  <div class="hero-backdrops" aria-hidden="true">
+    {slides.map((slide, index) => <Image class:list={['hero-backdrop', { 'is-active': index === 0 }]} src={slide.image} alt="" widths={[640, 960, 1280, slide.image.width]} sizes="100vw" hidden={index !== 0} style={{ objectPosition: slide.position }} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={index === 0 ? 'high' : 'low'} />)}
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-stage" aria-live="off">
+    {slides.map((slide, index) => (
+      <div id={`hero-slide-${index + 1}`} class:list={['hero-slide', { 'is-active': index === 0 }]} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${slide.label}`} hidden={index !== 0} aria-hidden={index !== 0} inert={index !== 0}>
+        <div class="container hero-content">
+          <span class="eyebrow eyebrow-light"><i></i>{slide.label}</span>
+          {index === 0 ? <h1 data-cms-native={homePage ? '' : undefined} {...homePage?.edit.hero_title}>{homePage?.data.hero_title ?? slide.title}</h1> : <h2 class="hero-title">{slide.title}<br/><em>{slide.accent}</em></h2>}
+          <p data-cms-native={index === 0 && homePage ? '' : undefined} {...(index === 0 ? homePage?.edit.hero_summary : undefined)}>{index === 0 ? homePage?.data.hero_summary ?? slide.text : slide.text}</p>
+          <div class="hero-actions">
+            <a class="button button-orange" href={pageHref('/contact/')}>{t('hero_slider.content.home_hero.a_1')} <span aria-hidden="true">↗</span></a>
+            <a class="text-link text-link-light" href={pageHref(slide.link)}>{slide.action}<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="container hero-footer">
+    <div class="hero-proof">
+      <div><strong>{t('hero_slider.content.home_hero.strong_1')}</strong><small>{t('hero_slider.content.home_hero.small_1')}</small></div>
+      <div><strong>{t('hero_slider.content.home_hero.strong_2')}</strong><small>{t('hero_slider.content.home_hero.small_2')}</small></div>
+      <div><strong>{t('hero_slider.content.home_hero.strong_3')}</strong><small>{t('hero_slider.content.home_hero.small_3')}</small></div>
+      <div><strong>{t('hero_slider.content.home_hero.strong_4')}</strong><small>{t('hero_slider.content.home_hero.small_4')}</small></div>
+      <div><strong>{t('hero_slider.content.home_hero.strong_5')}</strong><small>{t('hero_slider.content.home_hero.small_5')}</small></div>
+    </div>
+    <div class="hero-controls" hidden>
+      <div class="hero-pagination" role="group" aria-label={t('hero_slider.content.home_hero.div.aria_label_1')}>
+        {slides.map((slide, index) => <button type="button" class="hero-page" aria-label={`Show slide ${index + 1}: ${slide.label}`} aria-controls={`hero-slide-${index + 1}`} aria-current={index === 0 ? 'true' : undefined} data-slide={index}><span></span></button>)}
+      </div>
+      <div class="hero-navigation">
+        <button type="button" data-previous aria-label={t('hero_slider.content.home_hero.button.aria_label_1')}>←</button>
+        <span class="hero-counter"><b data-current>01</b><span>/</span>04</span>
+        <button type="button" data-next aria-label={t('hero_slider.content.home_hero.button.aria_label_2')}>→</button>
+        <button type="button" class="hero-playback" data-playback aria-label={t('hero_slider.content.home_hero.button.aria_label_3')}><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </div>
+  </div>
+  <span class="hero-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
+</section>
+
+<style>
+  .hero-slider{display:block;padding:70px 0 30px;isolation:isolate;touch-action:pan-y}
+  .hero-backdrops,.hero-backdrop{position:absolute;inset:0;width:100%;height:100%}
+  .hero-backdrops,.hero-shade{z-index:-1;pointer-events:none}
+  .hero-backdrop{object-fit:cover;opacity:0;transition:opacity .7s ease}
+  .hero-backdrop.is-active{opacity:.65}
+  .hero-slide[hidden],.hero-backdrop[hidden]{display:none}
+  .hero-stage{display:grid}
+  .hero-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .5s ease}
+  .hero-slide.is-active{opacity:1;visibility:visible}
+  .hero-content{padding-top:0;padding-bottom:0}
+  .hero-title{font-size:clamp(43px,6vw,72px);line-height:1.12;font-weight:700;margin:23px 0 22px;max-width:960px}
+  .hero-footer{position:relative}
+  .hero-proof{margin-top:65px;width:100%;max-width:100%}
+  .hero-proof div{flex:1 1 0;min-width:0;padding-left:24px;padding-right:24px}
+  .hero-proof div:first-child{padding-left:0}
+  .hero-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px}
+  .hero-controls[hidden]{display:none}
+  .hero-pagination,.hero-navigation{display:flex;align-items:center;gap:10px}
+  .hero-controls button{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font:600 20px var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+  .hero-controls button:hover{background:rgba(255,255,255,.12);border-color:var(--orange)}
+  .hero-controls button:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+  .hero-controls .hero-page{width:44px;border:0}
+  .hero-page span{display:block;width:100%;height:3px;background:rgba(255,255,255,.35);transition:background .2s}
+  .hero-page[aria-current=true] span{background:var(--orange)}
+  .hero-counter{display:flex;gap:12px;align-items:center;padding:0 8px;font:700 16px var(--display);font-variant-numeric:tabular-nums;letter-spacing:2px}
+  .hero-counter>span{color:var(--orange)}
+  .hero-playback{margin-left:6px}
+  .hero-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:700px){
+    .hero-slider{padding-top:48px;padding-bottom:20px}
+    .hero-title,.hero-content h1{font-size:clamp(34px,8.8vw,43px);overflow-wrap:break-word}
+    .hero-content .eyebrow{font-size:16px;letter-spacing:1.3px}
+    .hero-proof{margin-top:38px}
+    .hero-proof div{flex:initial;min-width:initial;padding:0}
+    .hero-controls{margin-top:24px;gap:8px;flex-wrap:wrap}
+    .hero-pagination{gap:6px}
+    .hero-controls .hero-page{width:28px}
+    .hero-navigation{gap:5px}
+    .hero-counter{gap:6px;padding:0 4px;font-size:16px}
+    .hero-playback{margin-left:0}
+  }
+  @media(prefers-reduced-motion:reduce){.hero-slide,.hero-backdrop,.hero-controls button,.hero-page span{transition:none}}
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero-slider]');
+  if (hero) {
+    const slides = [...hero.querySelectorAll<HTMLElement>('.hero-slide')];
+    const backgrounds = [...hero.querySelectorAll<HTMLImageElement>('.hero-backdrop')];
+    const pages = [...hero.querySelectorAll<HTMLButtonElement>('[data-slide]')];
+    const playback = hero.querySelector<HTMLButtonElement>('[data-playback]')!;
+    const counter = hero.querySelector<HTMLElement>('[data-current]')!;
+    const announcement = hero.querySelector<HTMLElement>('.hero-announcement')!;
+    let current = 0;
+    let paused = false;
+    let hovered = false;
+    let focused = false;
+    let visible = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !hovered && !focused && visible && !document.hidden) {
+        timer = setTimeout(() => show(current + 1), 7000);
+      }
+    }
+    function show(index: number, manual = false) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle('is-active', active);
+        slide.hidden = !active;
+        slide.setAttribute('aria-hidden', String(!active));
+        slide.inert = !active;
+        backgrounds[i].classList.toggle('is-active', active);
+        backgrounds[i].hidden = !active;
+        if (active) backgrounds[i].loading = 'eager';
+        if (active) pages[i].setAttribute('aria-current', 'true');
+        else pages[i].removeAttribute('aria-current');
+      });
+      counter.textContent = String(current + 1).padStart(2, '0');
+      if (manual) announcement.textContent = slides[current].getAttribute('aria-label');
+      schedule();
+    }
+    function updatePlayback() {
+      playback.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      playback.firstElementChild!.textContent = paused ? '▶' : 'Ⅱ';
+      schedule();
+    }
+    hero.querySelector('[data-previous]')!.addEventListener('click', () => show(current - 1, true));
+    hero.querySelector('[data-next]')!.addEventListener('click', () => show(current + 1, true));
+    pages.forEach((page, i) => page.addEventListener('click', () => show(i, true)));
+    playback.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+    hero.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      // Keep focus on a visible control before the outgoing slide becomes inert.
+      if ((event.target as HTMLElement).closest('.hero-slide')) pages[current].focus();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1), true);
+    });
+    hero.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
+    hero.addEventListener('pointerleave', () => { hovered = false; schedule(); });
+    hero.addEventListener('focusin', () => { focused = true; schedule(); });
+    hero.addEventListener('focusout', (event) => { focused = hero.contains(event.relatedTarget as Node | null); schedule(); });
+    let touchStart: { x: number; y: number } | undefined;
+    hero.addEventListener('touchstart', (event) => {
+      touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : undefined;
+    }, { passive: true });
+    hero.addEventListener('touchend', (event) => {
+      if (!touchStart || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStart.x;
+      const dy = event.changedTouches[0].clientY - touchStart.y;
+      touchStart = undefined;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (slides[current].contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+        show(current + (dx < 0 ? 1 : -1), true);
+      }
+    }, { passive: true });
+    hero.addEventListener('touchcancel', () => { touchStart = undefined; });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.15 }).observe(hero);
+    hero.querySelector<HTMLElement>('.hero-controls')!.hidden = false;
+    updatePlayback();
+  }
+</script>

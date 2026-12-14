@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "building-emdash-site": {
+      "commit": "c8c9195d1f4d0063b578f0ca96c3c2b06e9abf27",
+      "computedHash": "b7b72d46c4b7bdc779d2d7e6c64ac582e93302147eea3898b5b7592e8af9cd67",
+      "skillPath": "skills/building-emdash-site/SKILL.md",
+      "source": "emdash-cms/skills",
+      "sourceType": "github"
+    },
+    "emdash-cli": {
+      "commit": "c8c9195d1f4d0063b578f0ca96c3c2b06e9abf27",
+      "computedHash": "636995c94bb4111b6913f18877b0c2c2ab8f682b7bf070f902564152e54b5e01",
+      "skillPath": "skills/emdash-cli/SKILL.md",
+      "source": "emdash-cms/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

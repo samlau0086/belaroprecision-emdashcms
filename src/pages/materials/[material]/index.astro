@@ -1,0 +1,7 @@
+---
+import MaterialPage from '../../../components/MaterialPage.astro';
+import { materialPages } from '../../../data/material-pages';
+const material = materialPages.find(item => item.slug === Astro.params.material);
+if (!material) return Astro.rewrite('/404');
+---
+<MaterialPage material={material} />

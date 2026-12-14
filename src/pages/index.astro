@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProcessImage from '../components/ProcessImage.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import { localizeMachinedParts } from '../data/machined-parts';
+import { Image } from 'astro:assets';
+import { images } from '../data/images';
+import drawingReview from '../assets/images/pages/home/home-drawing-led-component-review.webp';
+import { createPageI18n } from '../lib/page-i18n';
+import { getEmDashEntry } from 'emdash';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'home');
+const { entry: homePage } = Astro.url.pathname.startsWith('/zh-cn/')
+  ? { entry: undefined }
+  : await getEmDashEntry('pages', 'home', { locale: 'en' });
+const machinedParts = localizeMachinedParts(t);
+
+const representativeParts = [machinedParts[0], machinedParts[1], machinedParts[2], machinedParts[3]];
+---
+<BaseLayout title={homePage?.data.title ?? t('content.page.base_layout.title_1')} description={homePage?.data.description ?? t('content.page.base_layout.description_1')}>
+  <Header />
+  <main>
+    <HeroSlider homePage={homePage} />
+
+    <section id="procurement-fit" class="section procurement-section" data-home-module="procurement-fit">
+      <div class="container">
+        <SectionHeading eyebrow={t('content.procurement_fit.section_heading.eyebrow_1')} title={t('content.procurement_fit.section_heading.title_1')} text={t('content.procurement_fit.section_heading.text_1')} />
+        <div class="procurement-image"><Image src={drawingReview} alt={t('content.procurement_fit.image.alt_1')} widths={[480, 800, 1160, 1672]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1208px) calc(100vw - 48px), 1160px" loading="lazy" decoding="async" /></div>
+        <div class="requirement-grid">
+          <article><b>01</b><h3>{t('content.procurement_fit.h3_1')}</h3><p>{t('content.procurement_fit.p_1')}</p></article>
+          <article><b>02</b><h3>{t('content.procurement_fit.h3_2')}</h3><p>{t('content.procurement_fit.p_2')}</p></article>
+          <article><b>03</b><h3>{t('content.procurement_fit.h3_3')}</h3><p>{t('content.procurement_fit.p_3')}</p></article>
+          <article><b>04</b><h3>{t('content.procurement_fit.h3_4')}</h3><p>{t('content.procurement_fit.p_4')}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise-strip" aria-label={t('content.page.section.aria_label_1')}>
+      <div class="container promise-strip-inner">
+        <div><strong>{t('content.promise_strip.strong_1')}</strong><span>{t('content.promise_strip.span_1')}</span></div>
+        <div><strong>{t('content.promise_strip.strong_2')}</strong><span>{t('content.promise_strip.span_2')}</span></div>
+        <a class="text-link text-link-light" href={pageHref('/contact/#rfq-form')}>{t('content.promise_strip.a_1')} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="core-services" class="section section-soft" data-home-module="core-services">
+      <div class="container">
+        <div class="split-heading">
+          <SectionHeading eyebrow={t('content.core_services.section_heading.eyebrow_1')} title={t('content.core_services.section_heading.title_1')} text={t('content.core_services.section_heading.text_1')} />
+          <a class="button button-outline" href={pageHref('/services/')}>{t('content.core_services.a_1')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="capability-grid core-service-grid">
+          <article class="cap-card">
+            <Image src={images['hero-cnc-milling']} alt={t('content.core_services.image.alt_1')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 48px), 550px" loading="lazy" decoding="async" />
+            <div class="cap-body"><span class="card-number">{t('content.core_services.span_1')}</span><h3>{t('content.core_services.h3_1')}</h3><p>{t('content.core_services.p_1')}</p><a href={pageHref('/services/cnc-milling/')} class="button button-orange">{t('content.core_services.a_2')} <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="cap-card">
+            <Image src={images['hero-cnc-turning']} alt={t('content.core_services.image.alt_2')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 48px), 550px" loading="lazy" decoding="async" />
+            <div class="cap-body"><span class="card-number">{t('content.core_services.span_2')}</span><h3>{t('content.core_services.h3_2')}</h3><p>{t('content.core_services.p_2')}</p><a href={pageHref('/services/cnc-turning/')} class="button button-orange">{t('content.core_services.a_3')} <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="representative-parts" class="section parts-preview" data-home-module="representative-parts">
+      <div class="container">
+        <div class="split-heading">
+          <SectionHeading eyebrow={t('content.representative_parts.section_heading.eyebrow_1')} title={t('content.representative_parts.section_heading.title_1')} text={t('content.representative_parts.section_heading.text_1')} />
+          <a class="button button-outline" href={pageHref('/machined-parts/')}>{t('content.representative_parts.a_1')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="parts-preview-grid">
+          {representativeParts.map(part => <a class="parts-preview-card" href={pageHref(`/machined-parts/#${part.id}`)}><div><img src={`/images/machined-parts/${part.image}`} alt={`Representative ${part.title.toLowerCase()} CNC machined part`} loading="lazy" decoding="async"/><span>{t('content.representative_parts.span_1')}</span></div><p>{part.processLabel} · {part.application}</p><h3>{part.title} <span aria-hidden="true">↗</span></h3></a>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="capability-overview" class="section section-soft capability-overview" data-home-module="capability-overview">
+      <div class="container capability-overview-grid">
+        <div>
+          <SectionHeading eyebrow={t('content.capability_overview.section_heading.eyebrow_1')} title={t('content.capability_overview.section_heading.title_1')} text={t('content.capability_overview.section_heading.text_1')} />
+          <a class="text-link" href={pageHref('/services/secondary-processes/')}>{t('content.capability_overview.a_1')} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="capability-examples"><div><ProcessImage name="milling-three-axis-plate-setup" alt={t('content.capability_overview.process_image.alt_1')} sizes="(max-width: 700px) calc((100vw - 64px) / 2), 260px" /><p>{t('content.capability_overview.p_1')}</p></div><div><ProcessImage name="milling-indexed-angled-bracket" alt={t('content.capability_overview.process_image.alt_2')} sizes="(max-width: 700px) calc((100vw - 64px) / 2), 260px" /><p>{t('content.capability_overview.p_2')}</p></div><div><ProcessImage name="milling-five-axis-contoured-mount" alt={t('content.capability_overview.process_image.alt_3')} sizes="(max-width: 700px) calc((100vw - 64px) / 2), 260px" /><p>{t('content.capability_overview.p_3')}</p></div><div><ProcessImage name="turning-shaft-shoulder-cut" alt={t('content.capability_overview.process_image.alt_4')} sizes="(max-width: 700px) calc((100vw - 64px) / 2), 260px" /><p>{t('content.capability_overview.p_4')}</p></div></div>
+        <dl class="capability-list">
+          <div><dt>{t('content.capability_overview.dt_1')}</dt><dd>{t('content.capability_overview.dd_1')}</dd></div>
+          <div><dt>{t('content.capability_overview.dt_2')}</dt><dd>{t('content.capability_overview.dd_2')}</dd></div>
+          <div><dt>{t('content.capability_overview.dt_3')}</dt><dd>{t('content.capability_overview.dd_3')}</dd></div>
+          <div><dt>{t('content.capability_overview.dt_4')}</dt><dd>{t('content.capability_overview.dd_4')}</dd></div>
+          <div><dt>{t('content.capability_overview.dt_5')}</dt><dd>{t('content.capability_overview.dd_5')}</dd></div>
+          <div><dt>{t('content.capability_overview.dt_6')}</dt><dd>{t('content.capability_overview.dd_6')}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="quality-inspection" class="quality-band" data-home-module="quality-inspection">
+      <div class="container quality-band-grid">
+        <div><span class="eyebrow eyebrow-light">{t('content.quality_inspection.span_1')}</span><h2>{t('content.quality_inspection.h2_1')}<br/><em>{t('content.quality_inspection.em_1')}</em></h2><p>{t('content.quality_inspection.p_1')}</p><a class="button button-white" href={pageHref('/quality/')}>{t('content.quality_inspection.a_1')} <span aria-hidden="true">→</span></a></div>
+        <div class="quality-evidence">
+          <div class="quality-image"><Image src={images['quality-critical-dimension-check']} alt={t('content.quality_inspection.image.alt_1')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1208px) 50vw, 550px" loading="lazy" decoding="async" /></div>
+          <div class="quality-checklist" aria-label={t('content.quality_inspection.div.aria_label_1')}><div><b>01</b><span>{t('content.quality_inspection.span_2')}</span></div><div><b>02</b><span>{t('content.quality_inspection.span_3')}</span></div><div><b>03</b><span>{t('content.quality_inspection.span_4')}</span></div><div><b>04</b><span>{t('content.quality_inspection.span_5')}</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="target-applications" class="section applications-section" data-home-module="target-applications">
+      <div class="container">
+        <div class="split-heading">
+          <SectionHeading eyebrow={t('content.target_applications.section_heading.eyebrow_1')} title={t('content.target_applications.section_heading.title_1')} text={t('content.target_applications.section_heading.text_1')} />
+          <a class="button button-outline" href={pageHref('/industries/')}>{t('content.target_applications.a_1')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="application-grid">
+          <article><div class="application-image"><Image src={images['industry-automation-fixture']} alt={t('content.target_applications.image.alt_1')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 82px), (max-width: 1208px) 50vw, 500px" loading="lazy" decoding="async" /></div><span>{t('content.target_applications.span_1')}</span><h3>{t('content.target_applications.h3_1')}</h3><p>{t('content.target_applications.p_1')}</p><a class="text-link" href={pageHref('/industries/#automation')}>{t('content.target_applications.a_2')} <span aria-hidden="true">→</span></a></article>
+          <article><div class="application-image"><Image src={images['industry-machinery-shaft-assembly']} alt={t('content.target_applications.image.alt_2')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 82px), (max-width: 1208px) 50vw, 500px" loading="lazy" decoding="async" /></div><span>{t('content.target_applications.span_2')}</span><h3>{t('content.target_applications.h3_2')}</h3><p>{t('content.target_applications.p_2')}</p><a class="text-link" href={pageHref('/industries/#machinery')}>{t('content.target_applications.a_3')} <span aria-hidden="true">→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="production-flow" class="section section-soft process-section" data-home-module="production-flow">
+      <div class="container">
+        <SectionHeading eyebrow={t('content.production_flow.section_heading.eyebrow_1')} title={t('content.production_flow.section_heading.title_1')} text={t('content.production_flow.section_heading.text_1')} />
+        <ol class="process-flow" role="list">
+          <li class="process-card"><b>01</b><h3>{t('content.production_flow.h3_1')}</h3><p>{t('content.production_flow.p_1')}</p><span class="process-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></li>
+          <li class="process-card"><b>02</b><h3>{t('content.production_flow.h3_2')}</h3><p>{t('content.production_flow.p_2')}</p><span class="process-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></li>
+          <li class="process-card"><b>03</b><h3>{t('content.production_flow.h3_3')}</h3><p>{t('content.production_flow.p_3')}</p><span class="process-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></li>
+          <li class="process-card"><b>04</b><h3>{t('content.production_flow.h3_4')}</h3><p>{t('content.production_flow.p_4')}</p></li>
+        </ol>
+        <div class="delivery-image"><Image src={images['quality-protective-packaging']} alt={t('content.production_flow.image.alt_1')} widths={[480, 800, 1160]} sizes="(max-width: 700px) calc(100vw - 36px), 640px" loading="lazy" decoding="async" /></div>
+      </div>
+    </section>
+
+    <section id="faq-rfq" class="section faq-rfq-section" data-home-module="faq-rfq">
+      <div class="container faq-layout">
+        <SectionHeading eyebrow={t('content.faq_rfq.section_heading.eyebrow_1')} title={t('content.faq_rfq.section_heading.title_1')} text={t('content.faq_rfq.section_heading.text_1')} />
+        <div class="faq-list">
+          <details><summary>{t('content.faq_rfq.summary_1')}</summary><p>{t('content.faq_rfq.p_1')}</p></details>
+          <details><summary>{t('content.faq_rfq.summary_2')}</summary><p>{t('content.faq_rfq.p_2')}</p></details>
+          <details><summary>{t('content.faq_rfq.summary_3')}</summary><p>{t('content.faq_rfq.p_3')}</p></details>
+          <details><summary>{t('content.faq_rfq.summary_4')}</summary><p>{t('content.faq_rfq.p_4')}</p></details>
+        </div>
+      </div>
+      <div class="cta-section">
+        <div class="container cta-inner"><div><span class="eyebrow eyebrow-light">{t('content.faq_rfq.span_1')}</span><h2>{t('content.faq_rfq.h2_1')}<br/><em>{t('content.faq_rfq.em_1')}</em></h2><p>{t('content.faq_rfq.p_5')}</p></div><a class="button button-orange button-large" href={pageHref('/contact/')}>{t('content.faq_rfq.a_1')} <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .capability-examples{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;order:1}.capability-examples>div{min-width:0}.capability-examples p{font-weight:600;font-size:16px;margin:12px 0 0}.capability-examples :global(img){width:100%;height:auto;object-fit:contain}@media(max-width:700px){.capability-examples{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+  /* 由页面原生容器约束图片，不依赖 Image 组件转发页面作用域属性。 */
+  .procurement-image :global(img),.quality-image :global(img),.application-image :global(img),.delivery-image :global(img){display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+  .procurement-image{margin-bottom:32px}.quality-evidence{min-width:0}.quality-image{margin-bottom:24px}.application-image{margin-bottom:26px}.delivery-image{max-width:640px;margin:40px auto 0}
+  .quality-evidence .quality-checklist{border-left:0;padding-left:0}
+  .requirement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .requirement-grid article{background:#fff;padding:30px 25px;min-width:0}.requirement-grid b,.application-grid>article>span{color:var(--orange);font:700 16px var(--display);letter-spacing:1.4px}.requirement-grid h3{font-size:20px;line-height:1.35;margin:30px 0 10px}.requirement-grid p{color:var(--muted);margin:0;font-size:16px}
+  .promise-strip{background:var(--orange);color:#fff}.promise-strip-inner{display:flex;align-items:center;gap:38px;padding:22px 0}.promise-strip-inner>div{display:flex;flex-direction:column;gap:3px;padding-right:38px;border-right:1px solid rgba(255,255,255,.35)}.promise-strip-inner strong{font:700 20px var(--display)}.promise-strip-inner span{font-size:16px;color:rgba(255,255,255,.86)}.promise-strip-inner .text-link{margin-left:auto;white-space:nowrap;border:1px solid rgba(255,255,255,.9);padding:14px 24px;gap:14px;transition:background .2s,color .2s}.promise-strip-inner .text-link:hover{background:#fff;color:var(--orange)}.promise-strip-inner .text-link:hover span{color:var(--orange)}
+  .core-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.core-service-grid .cap-card{border:1px solid var(--line)}.core-service-grid .cap-card>img{height:310px}.core-service-grid .cap-body h3{font-size:27px;min-height:73px}.core-service-grid .cap-body p{min-height:82px}.core-service-grid .button{margin-top:5px}
+  .parts-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.parts-preview-card{border:1px solid var(--line);min-width:0;transition:border-color .2s,transform .2s}.parts-preview-card>div{background:var(--soft);color:#415d7b;padding:18px;position:relative}.parts-preview-card img{width:100%;height:150px;display:block;object-fit:cover;margin-bottom:12px}.parts-preview-card>div>span{font-size:16px;letter-spacing:1px;color:var(--muted)}.parts-preview-card>p{font-size:16px;color:var(--muted);margin:20px 20px 7px}.parts-preview-card h3{font-size:18px;letter-spacing:-.3px;margin:0 20px 22px;display:flex;justify-content:space-between;gap:10px}.parts-preview-card h3 span{color:var(--orange)}.parts-preview-card:hover{border-color:var(--orange);transform:translateY(-3px)}.parts-preview-card:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+  .capability-overview-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}.capability-overview .section-heading{margin-bottom:25px}.capability-list{margin:0;border-top:1px solid #ccd4de}.capability-list>div{display:grid;grid-template-columns:165px 1fr;gap:25px;padding:20px 0;border-bottom:1px solid #ccd4de}.capability-list dt{font:700 16px var(--display);color:var(--navy)}.capability-list dd{margin:0;color:var(--muted)}
+  .quality-checklist{border-left:1px solid rgba(255,255,255,.2);padding-left:42px}.quality-checklist>div{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.16)}.quality-checklist>div:last-child{border-bottom:0}.quality-checklist b{color:var(--orange);font:700 16px var(--display)}.quality-checklist span{font-weight:600;line-height:1.45}
+  .application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.application-grid article{border-top:3px solid var(--orange);background:var(--soft);padding:35px}.application-grid h3{font-size:27px;line-height:1.3;margin:20px 0 13px}.application-grid p{color:var(--muted);margin-bottom:24px}
+  .process-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:0;margin:0;list-style:none}.process-card{position:relative;min-width:0;padding:26px 24px 30px;border-top:3px solid var(--orange);background:#fff}.process-card>b{color:var(--orange);font:700 16px var(--display);letter-spacing:1px}.process-card h3{margin:24px 0 12px;font-size:19px;line-height:1.4;letter-spacing:-.5px}.process-card p{margin:0;color:var(--muted);font-size:16px}.process-arrow{position:absolute;top:50%;right:-32px;width:24px;height:24px;color:var(--orange);transform:translateY(-50%)}.process-arrow :global(svg){display:block;width:100%;height:100%}
+  .faq-rfq-section{padding-bottom:0}.faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start;margin-bottom:80px}.faq-list{border-top:1px solid var(--line)}.faq-list details{border-bottom:1px solid var(--line)}.faq-list summary{cursor:pointer;list-style:none;padding:22px 42px 22px 0;font:700 18px var(--display);position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:'+';position:absolute;right:5px;top:17px;color:var(--orange);font:400 25px var(--display)}.faq-list details[open] summary:after{content:'−'}.faq-list summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}.faq-list p{color:var(--muted);padding:0 35px 22px 0;margin:0}.faq-rfq-section .cta-section{margin-top:0}.cta-inner h2 em{color:var(--orange)}
+  @media(max-width:900px){.requirement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.parts-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.capability-overview-grid,.faq-layout{gap:45px}.process-flow{grid-template-columns:minmax(0,1fr)}.process-card h3{margin-top:16px}.process-arrow{top:auto;right:auto;bottom:-32px;left:50%;transform:translateX(-50%) rotate(90deg)}.promise-strip-inner{flex-wrap:wrap;gap:20px}.promise-strip-inner>div{padding-right:20px}.promise-strip-inner .text-link{margin-left:0}}
+  @media(max-width:700px){.requirement-grid,.core-service-grid,.parts-preview-grid,.capability-overview-grid,.application-grid,.faq-layout{grid-template-columns:minmax(0,1fr)}.requirement-grid h3{margin-top:18px}.core-service-grid .cap-card>img{height:220px}.core-service-grid .cap-body h3,.core-service-grid .cap-body p{min-height:0}.parts-preview-card img{height:220px}.capability-overview-grid,.faq-layout{gap:28px}.capability-list>div{grid-template-columns:1fr;gap:5px}.quality-checklist{border-left:0;border-top:1px solid rgba(255,255,255,.2);padding:22px 0 0}.application-grid article{padding:27px 23px}.faq-layout{margin-bottom:55px}.promise-strip-inner{display:grid;grid-template-columns:1fr;gap:16px}.promise-strip-inner>div{padding:0 0 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.35)}.promise-strip-inner .text-link{margin-top:2px}}
+</style>

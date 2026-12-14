@@ -1,0 +1,340 @@
+{
+  "data": {
+    "parts": {
+      "0": {
+        "title": {
+          "title_1": "Mounting brackets"
+        },
+        "alt": {
+          "alt_1": "Aluminum motor mounting bracket with adjustment slots"
+        },
+        "text": {
+          "text_1": "Mounting faces, slots and locating holes for equipment and mechanical assemblies."
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Machined blocks"
+        },
+        "alt": {
+          "alt_1": "Aluminum locating block with a machined slot and mounting holes"
+        },
+        "text": {
+          "text_1": "Datum faces, pockets, bores and threaded features for locating and assembly interfaces."
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Plates & housings"
+        },
+        "alt": {
+          "alt_1": "Aluminum instrument housing and matching cover plate"
+        },
+        "text": {
+          "text_1": "Mounting patterns, pockets and enclosure interfaces reviewed for wall thickness and access."
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Shafts & turned parts"
+        },
+        "alt": {
+          "alt_1": "Turned aluminum stepped shaft with an end thread"
+        },
+        "text": {
+          "text_1": "Stepped diameters, shoulders and mating features reviewed against the specified alloy and fits."
+        }
+      }
+    },
+    "processes": {
+      "0": {
+        "0": {
+          "text_1": "CNC Milling"
+        },
+        "1": {
+          "text_1": "Faces, pockets, slots, bores and hole patterns for prismatic aluminum components."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "CNC Turning"
+        },
+        "1": {
+          "text_1": "Diameters, shoulders, bores and threads for rotational components."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "3-Axis Machining"
+        },
+        "1": {
+          "text_1": "Accessible features on plates, blocks, brackets and housings."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "3+2-Axis Milling"
+        },
+        "1": {
+          "text_1": "Fixed-angle positioning for inclined faces and features on multiple sides; rotary axes remain stationary during cutting."
+        }
+      },
+      "4": {
+        "0": {
+          "text_1": "Simultaneous 5-Axis"
+        },
+        "1": {
+          "text_1": "Coordinated linear and rotary motion for complex surfaces and multi-directional tool access."
+        }
+      }
+    },
+    "process_images": {
+      "0": {
+        "alt": {
+          "alt_1": "Milling tool above an open aluminum housing pocket"
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "Aluminum turned part in a lathe chuck beside an external turning tool"
+        }
+      },
+      "2": {
+        "alt": {
+          "alt_1": "Vertical milling setup for an aluminum mounting plate"
+        }
+      },
+      "3": {
+        "alt": {
+          "alt_1": "Machining setup for an aluminum bracket with an angled face"
+        }
+      },
+      "4": {
+        "alt": {
+          "alt_1": "Angled tool access around a contoured aluminum mount"
+        }
+      }
+    },
+    "finishes": {
+      "0": {
+        "title": {
+          "title_1": "As-Machined"
+        },
+        "text": {
+          "text_1": "Bare aluminum straight from CNC machining, with tool paths visible and no added coating."
+        },
+        "alt": {
+          "alt_1": "As-machined aluminum mounting bracket with visible milling tool paths"
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "Bead Blasting"
+        },
+        "text": {
+          "text_1": "Creates an even, low-gloss texture that softens the appearance of machining marks. Specify the desired texture and protected surfaces."
+        },
+        "alt": {
+          "alt_1": "Bead-blasted aluminum sensor housing with a matte silver texture"
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "Clear Anodizing"
+        },
+        "text": {
+          "text_1": "Adds a protective oxide layer for improved corrosion resistance while preserving a silver metallic appearance. Final tone depends on the alloy and preparation."
+        },
+        "alt": {
+          "alt_1": "Silver aluminum flange adapter for a clear-anodized appearance"
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Hard Anodizing"
+        },
+        "text": {
+          "text_1": "Builds a wear-resistant oxide layer for demanding mechanical applications. Agree coating thickness, masking and final fits; color varies with alloy and process."
+        },
+        "alt": {
+          "alt_1": "Charcoal gray aluminum guide carriage for a hard-anodized appearance"
+        }
+      },
+      "4": {
+        "title": {
+          "title_1": "Powder Coating"
+        },
+        "text": {
+          "text_1": "Applies a durable colored protective coating to suitable parts. Specify the color, gloss, coating thickness and areas that must remain uncoated."
+        },
+        "alt": {
+          "alt_1": "Blue-coated aluminum equipment cover with an exposed silver mounting rim"
+        }
+      }
+    },
+    "faqs": {
+      "0": {
+        "0": {
+          "text_1": "Which aluminum grade should I specify?"
+        },
+        "1": {
+          "text_1": "Use the grade, standard and temper required by your design. 6061, 6082 and 7075 are enquiry options, not a guarantee of stock or suitability. If the material is undecided, share the application and constraints for review; procurement and machining feasibility must be confirmed before ordering."
+        }
+      },
+      "1": {
+        "0": {
+          "text_1": "What drawings and files do you need?"
+        },
+        "1": {
+          "text_1": "A dimensioned PDF drawing and a STEP model, if available, help define the component. Include the revision, material condition, quantity, datums, critical tolerances and finish. Upload one file up to 20 MB, or package related files in a ZIP."
+        }
+      },
+      "2": {
+        "0": {
+          "text_1": "What machining accuracy can you achieve?"
+        },
+        "1": {
+          "text_1": "There is no universal tolerance for every aluminum component. We review feature size, geometry, material condition, fixturing and inspection requirements against your drawing. Critical dimensions and acceptance criteria must be agreed during quotation."
+        }
+      },
+      "3": {
+        "0": {
+          "text_1": "Can I request bead blasting, anodizing or powder coating?"
+        },
+        "1": {
+          "text_1": "Include the treatment specification, color or appearance reference, masking areas and dimensions that apply after finishing. For clear or hard anodizing and powder coating, identify coating requirements and final fits. Supplier availability, compatibility, inspection and cost are confirmed before order acceptance."
+        }
+      },
+      "4": {
+        "0": {
+          "text_1": "Do you accept small quantities and repeat orders?"
+        },
+        "1": {
+          "text_1": "There is no fixed minimum order quantity. Initial parts, low-volume batches and repeat production are reviewed according to geometry, setup and material requirements. Share both the immediate quantity and any expected recurring demand."
+        }
+      },
+      "5": {
+        "0": {
+          "text_1": "Can I request inspection reports or material certificates?"
+        },
+        "1": {
+          "text_1": "List the documents you need in the RFQ, such as an FAI report, a CMM / dimensional report or an EN 10204 3.1 material certificate. Availability, measurement scope, traceability and any additional cost must be agreed; these documents are not automatically included."
+        }
+      },
+      "6": {
+        "0": {
+          "text_1": "How are price and lead time confirmed?"
+        },
+        "1": {
+          "text_1": "Price and estimated lead time depend on the drawing, alloy availability, quantity, machining route, inspection and finishing scope. Send complete requirements for technical review and quotation. Production and delivery timing are confirmed for the specific order, not promised by this page."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Aluminum CNC Machining for Precision OEM Components",
+        "description_1": "Drawing-based aluminum CNC milling and turning for OEM brackets, housings, blocks, plates and shafts. Discuss alloy grades, tolerances, finishing and production requirements."
+      }
+    },
+    "aluminum_hero": {
+      "image": {
+        "alt_1": "Aluminum housing and flange adapter on a workbench"
+      },
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Materials",
+      "span_1": "Aluminum CNC Machining",
+      "span_2": "ALUMINUM CNC MACHINING",
+      "h1_1": "Precision Aluminum CNC Machining for OEM Components",
+      "p_1": "Drawing-based aluminum components for industrial equipment, machinery, and OEM production.",
+      "a_3": "Request a Quote"
+    },
+    "capabilities": {
+      "span_1": "01 / CAPABILITIES",
+      "h2_1": "Aluminum Machining Capabilities",
+      "p_1": "Aluminum milling and turning for custom components made to your engineering drawing. The machining route follows the geometry, assembly requirements and critical features of your part.",
+      "li_1": "Faces, profiles, pockets and slots",
+      "li_2": "Precision hole locations, bores and threaded features",
+      "li_3": "Turned diameters, shoulders and mating interfaces",
+      "li_4": "Complex geometry reviewed for tool access, thin walls and fixturing",
+      "a_1": "Explore CNC capabilities",
+      "image": {
+        "alt_1": "Aluminum equipment bracket with milled pockets and mounting slots"
+      }
+    },
+    "aluminum_grades": {
+      "span_1": "02 / MATERIAL SELECTION",
+      "h2_1": "Aluminum Grades",
+      "p_1": "Start with the exact alloy and temper on your drawing. The following grades are listed in our enquiry form; stock, procurement, machining suitability and documentation are confirmed for each project.",
+      "span_2": "ALUMINUM",
+      "p_2": "Specify the required temper, material standard, stock form and any certificate requirements with your enquiry.",
+      "p_3": "Need another grade or help reviewing the specification? Include your requirements in the RFQ. No material substitution is assumed without agreement."
+    },
+    "components": {
+      "span_1": "03 / COMPONENT TYPES",
+      "h2_1": "Typical Aluminum Components",
+      "p_1": "Illustrated component types for industrial assemblies, quoted to your drawing and specified aluminum grade.",
+      "a_1": "View part family"
+    },
+    "processes": {
+      "span_1": "04 / MACHINING ROUTES",
+      "h2_1": "CNC Machining Processes",
+      "p_1": "Belaro Precision supports the following machining configurations. Selection for an aluminum part depends on its drawing, material condition, tool access and required inspection."
+    },
+    "quality": {
+      "span_1": "05 / INSPECTION",
+      "h2_1": "Tolerances & Quality Control",
+      "p_1": "Identify the dimensions that control fit and function. Tolerance feasibility and the measurement approach are reviewed per feature, rather than covered by a blanket accuracy claim.",
+      "a_1": "Our quality approach",
+      "image": {
+        "alt_1": "Machine-mounted dimensional probe beside an aluminum component"
+      },
+      "dt_1": "Datums & critical features",
+      "dd_1": "Define locating faces, hole positions, fits, threads and surface requirements on the controlled drawing.",
+      "dt_2": "Dimensional verification",
+      "dd_2": "Agree measurement methods, acceptance criteria and first-part, sampling or full-inspection scope before production.",
+      "dt_3": "Inspection documents",
+      "dd_3": "Request the reports and material records you need. Equipment, document availability and coverage are confirmed during quotation.",
+      "dt_4": "After-finishing dimensions",
+      "dd_4": "State which dimensions apply after treatment, together with masking and cosmetic requirements."
+    },
+    "finishing": {
+      "span_1": "06 / FINISHING REQUIREMENTS",
+      "h2_1": "Surface Finishing",
+      "p_1": "Surface finishing is coordinated through our Dongguan and Shenzhen supplier network where agreed. The requests below are assessed for supplier availability and suitability; they are not unconditional in-house capability claims.",
+      "p_2": "Actual texture and color are agreed per order.",
+      "a_1": "Discuss coordinated finishing"
+    },
+    "production": {
+      "span_1": "07 / ORDER PLANNING",
+      "h2_1": "Production & Orders",
+      "p_1": "Initial parts, low-volume batches, batch manufacturing and repeat orders are reviewed around your component. There is no fixed MOQ; setup, material availability and order suitability depend on the project.",
+      "a_1": "OEM production approach",
+      "image": {
+        "alt_1": "Six aluminum housing frames in separated protective packaging"
+      },
+      "h3_1": "Align the requirements",
+      "p_2": "Share the drawing revision, alloy, quantity, finishing and inspection needs.",
+      "h3_2": "Confirm scope & timing",
+      "p_3": "Agree the production route, price and estimated lead time after technical review.",
+      "h3_3": "Plan repeat demand",
+      "p_4": "Provide forecasts and identify revisions or specification changes before each repeat order."
+    },
+    "faq": {
+      "span_1": "08 / BEFORE YOU ENQUIRE",
+      "h2_1": "Frequently Asked Questions"
+    },
+    "quote": {
+      "span_1": "09 / REQUEST A QUOTE",
+      "h2_1": "Your drawing.",
+      "h2_2": "Our technical review.",
+      "p_1": "Upload your drawing for an aluminum machining review and quotation. Include the alloy and temper, quantity, critical dimensions and required finish when available.",
+      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Document availability and delivery timing are confirmed during quotation.",
+      "a_1": "Contact Belaro Precision"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+---
+import SearchDropdown from './SearchDropdown.astro';
+import { createPageI18n } from '../lib/page-i18n';
+import { getEmDashCollection } from 'emdash';
+import { parseRfqSettings } from '../lib/rfq-config.mjs';
+const { t } = createPageI18n(Astro.url.pathname, 'common');
+const { options: providedOptions } = Astro.props;
+let cmsOptions = [];
+try {
+  const { entries = [] } = await getEmDashCollection('rfq_settings', { locale: 'en', limit: 10 });
+  cmsOptions = parseRfqSettings(entries, Astro.url.pathname.startsWith('/zh-cn/') ? 'zh-cn' : 'en').materialOptions ?? [];
+} catch {
+  // 配置不可用时保持空选项，避免提交不在 EmDash 中的材料。
+}
+const materials = (Array.isArray(providedOptions) ? providedOptions : cmsOptions).map(option => ({
+  name: option.label,
+  value: option.value,
+  code: String(option.code ?? option.value).toLowerCase(),
+}));
+---
+<SearchDropdown name="material" label={t('material_select.content.page.search_dropdown.label_1')} placeholder={t('material_select.content.page.search_dropdown.placeholder_1')} options={materials}/>

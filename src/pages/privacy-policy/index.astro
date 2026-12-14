@@ -1,0 +1,42 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { site } from '../../config';
+import { createPageI18n } from '../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'privacy-policy');
+---
+<LegalLayout title={t('content.page.legal_layout.title_1')} description={t('content.page.legal_layout.description_1')} updated="2026-11-19" updatedLabel="November 19, 2026">
+  <h2>{t('content.page.h2_1')}</h2>
+  <p>{t('content.page.p_1')} {site.legalName}{t('content.page.p_2')} {t('site.location')}{t('content.page.p_3')} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>{t('content.page.h2_2')}</h2>
+  <p>{t('content.page.p_4')}</p>
+  <p>{t('content.page.p_5')}</p>
+  <h2>{t('content.page.h2_3')}</h2>
+  <p>{t('content.page.p_6')}</p>
+  <ul>
+    <li>{t('content.page.li_1')}</li>
+    <li>{t('content.page.li_2')}</li>
+    <li>{t('content.page.li_3')} <a href="https://www.cloudflare.com/privacypolicy/">{t('content.page.a_1')}</a>.</li>
+    <li>{t('content.page.li_4')} <a href="https://policies.google.com/privacy">{t('content.page.a_2')}</a>.</li>
+  </ul>
+  <p>{t('content.page.p_7')} <a href={pageHref('/cookie-policy/')}>{t('content.page.a_3')}</a> {t('content.page.p_8')}</p>
+  <p>{t('content.page.p_9')}</p>
+  <p>{t('content.page.p_10')}</p>
+  <h2>{t('content.page.h2_4')}</h2>
+  <p>{t('content.page.p_11')}</p>
+  <p>{t('content.page.p_12')}</p>
+  <p>{t('content.page.p_13')}</p>
+  <p>{t('content.page.p_14')}</p>
+  <h2>{t('content.page.h2_5')}</h2>
+  <p>{t('content.page.p_15')}</p>
+  <p>{t('content.page.p_16')}</p>
+  <h2>{t('content.page.h2_6')}</h2>
+  <p>{t('content.page.p_17')}</p>
+  <h2>{t('content.page.h2_7')}</h2>
+  <p>{t('content.page.p_18')}</p>
+  <p>{t('content.page.p_19')}</p>
+  <h2>{t('content.page.h2_8')}</h2>
+  <p>{t('content.page.p_20')}</p>
+  <p>{t('content.page.p_21')} <a href={`mailto:${site.email}`}>{site.email}</a> {t('content.page.p_22')}</p>
+  <h2>{t('content.page.h2_9')}</h2>
+  <p>{t('content.page.p_23')} <a href={pageHref('/contact/')}>{t('content.page.a_4')}</a>.</p>
+</LegalLayout>

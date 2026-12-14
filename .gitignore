@@ -1,0 +1,46 @@
+# 依赖与构建产物
+/node_modules/
+/dist/
+/dist-pages/
+/.astro/
+/.wrangler/
+
+# EmDash 自动生成的清单、类型与合并种子
+/.emdash/
+/emdash-env.d.ts
+/seed/site.json
+/seed/rfq.json
+
+# 数据、私有附件、迁移包与历史翻译备份
+/data/
+/migration/
+/translation-work/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# 本机环境与私密凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 临时验证产物、日志和测试报告
+/.tmp*
+*.log
+*.tsbuildinfo
+/coverage/
+/playwright-report/
+/test-results/
+
+# 镜像发布包
+/bundle/
+/belaroprecision-*.tar.gz
+
+# 操作系统缓存
+.DS_Store
+Thumbs.db

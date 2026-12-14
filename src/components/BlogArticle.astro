@@ -1,0 +1,91 @@
+---
+import BlogLanguageSwitch from './BlogLanguageSwitch.astro';
+import { blogCopy, htmlLanguage, blogIndexPath } from '../lib/blog-i18n.mjs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import BlogTableOfContents from './BlogTableOfContents.astro';
+import { PortableText, Image } from 'emdash/ui';
+import BlogComments from './BlogComments.astro';
+import { articleBreadcrumbCategory, articlePath, categoryPath, plainText } from '../lib/blog-utils.mjs';
+import '../styles/blog-heading.css';
+
+const { post, locale = 'en-us', alternates = [] } = Astro.props;
+const copy = blogCopy[locale];
+const title = post ? plainText(post.title) : copy.article;
+const image = post?.data.featured_image;
+const blocks = post?.content;
+const breadcrumbCategory = articleBreadcrumbCategory(post?.categories?.nodes);
+---
+
+<BaseLayout lang={htmlLanguage(locale)} alternates={alternates} title={`${title} | Belaro Precision`} canonical={post ? new URL(articlePath(post.slug, locale), Astro.site).href : undefined} description={post ? plainText(post.excerpt).slice(0, 160) : copy.description}>
+  <Header alternates={alternates} />
+  <main class="article-page" data-locale={locale}>
+    <div class="article-shell">
+      <p class="article-status" data-article-status role="status" aria-live="polite">{post ? '' : (locale === 'zh-cn' ? '正在加载文章…' : 'Loading article...')}</p>
+    </div>
+    <article data-article hidden={!post}>
+      <header class="blog-heading">
+        <div class="heading-inner">
+          <nav class="blog-breadcrumb" aria-label={copy.breadcrumb}>
+            <a href="/">{copy.home}</a><span aria-hidden="true">/</span><a href={blogIndexPath(locale)}>{copy.blog}</a><span data-breadcrumb-category hidden={!breadcrumbCategory}><span aria-hidden="true">/</span> <a href={breadcrumbCategory ? categoryPath(breadcrumbCategory.slug, locale) : undefined}>{breadcrumbCategory?.name}</a></span><span aria-hidden="true">/</span><span aria-current="page">{copy.article}</span>
+          </nav>
+          <BlogLanguageSwitch locale={locale} alternates={alternates} />
+          <p class="blog-eyebrow" data-article-categories {...(post?.edit.category)}>{post?.categories?.nodes?.map(category => category.name).join(' · ') || copy.journal}</p>
+          <h1 data-article-title {...(post?.edit.title)}>{post ? title : ''}</h1>
+          <time class="blog-intro" data-article-date datetime={post?.date}>{post?.date ? new Intl.DateTimeFormat(htmlLanguage(locale), { dateStyle: 'long' }).format(new Date(post.date)) : ''}</time>
+        </div>
+      </header>
+      <div class="article-shell article-body">
+        <BlogTableOfContents locale={locale}>
+          <div class="article-featured" {...(post?.edit.featured_image)}>{image && <Image image={image} />}</div>
+          <div class="article-content" data-article-content {...(post?.edit.content)}>
+            {Array.isArray(blocks) && blocks.length > 0 ? <PortableText value={blocks} /> : null}
+          </div>
+        </BlogTableOfContents>
+      </div>
+    </article>
+    <div class="article-shell">
+      {post && <section class="comments-section" aria-labelledby="comments-title">
+        <div class="comments-heading">
+          <div><p class="section-label">{copy.discussion}</p><h2 id="comments-title">{copy.comments}</h2></div>
+        </div>
+        <BlogComments contentId={post.databaseId} locale={locale} />
+      </section>}
+    </div>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<script>
+  import { formatBlogChecklists } from '../lib/blog-checklist.mjs';
+  document.querySelectorAll('[data-article-content]').forEach(formatBlogChecklists);
+</script>
+
+<style>
+  /* 全宽模块以文章页面为参照，避免 100vw 将滚动条宽度计入而产生横向溢出。 */
+  .article-page { container-type: inline-size; min-height: 70vh; background: #fff; padding-bottom: 5rem; }
+  .article-shell { max-width: 1448px; margin: 0 auto; padding-inline: 1.5rem; }
+  .article-body { padding-top: 2.5rem; }
+  .article-status { min-height: 1.5rem; color: #536273; }
+  .article-status:empty { display: none; }
+  .section-label { margin: 0 0 .65rem; color: #a95412; font-size: 16px; font-weight: 700; text-transform: uppercase; }
+  .article-featured { display: block; width: 100%; max-height: 520px; margin: 0 0 2.5rem; object-fit: cover; }
+  .article-featured[hidden] { display: none; }
+  .article-featured :global(img) { display: block; width: 100%; max-height: 520px; object-fit: cover; }
+  .article-content { color: #26384a; font-size: 1.08rem; line-height: 1.8; }
+  .article-content :global(h2), .article-content :global(h3) { color: #10233d; line-height: 1.25; }
+  .article-content :global(h2) { margin: 2.6rem 0 1rem; font-size: 1.85rem; }
+  .article-content :global(h3) { margin: 2rem 0 .8rem; font-size: 1.35rem; }
+  .article-content :global(img) { max-width: 100%; height: auto; }
+  .article-content :global(a) { color: #a95412; }
+  .article-content :global(blockquote) { margin: 2rem 0; padding-left: 1.25rem; border-left: 3px solid #cf7621; color: #536273; }
+  .article-content :global(.blog-checklist-item) { position: relative; list-style: none; padding-left: 1.9em; margin: .55em 0; overflow-wrap: anywhere; }
+  .article-content :global(ul:has(> .blog-checklist-item):not(:has(> li:not(.blog-checklist-item)))), .article-content :global(ol:has(> .blog-checklist-item):not(:has(> li:not(.blog-checklist-item)))) { padding-left: 0; }
+  .article-content :global(.blog-checklist-item > p:first-of-type) { margin-top: 0; }
+  .article-content :global(.blog-checklist-box) { position: absolute; left: 0; top: .3em; display: flex; align-items: center; justify-content: center; width: 1.2em; height: 1.2em; border: 1.5px solid #687788; border-radius: 3px; background: #fff; color: #fff; font: inherit; font-weight: 700; line-height: 1; }
+  .article-content :global(.blog-checklist-item[data-checked="true"] > .blog-checklist-box) { background: #a95412; border-color: #a95412; }
+  .comments-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #ccd5de; }
+  .comments-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .comments-heading h2 { margin: 0; color: #10233d; }
+</style>

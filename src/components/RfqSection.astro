@@ -1,0 +1,34 @@
+---
+import RfqForm from './RfqForm.astro';
+import { createPageI18n } from '../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
+
+interface Props {
+  description: string;
+  defaultProcess?: string;
+}
+
+const { description, defaultProcess = '' } = Astro.props;
+---
+
+<section class="section rfq-section" aria-labelledby="rfq-title">
+  <div class="container rfq-layout">
+    <div class="rfq-intro">
+      <span class="eyebrow">{t('rfq_section.content.rfq_section.span_1')}</span>
+      <h2 id="rfq-title">{t('rfq_section.content.rfq_section.h2_1')}<br />{t('rfq_section.content.rfq_section.h2_2')}</h2>
+      <p>{description}</p>
+      <p>{t('rfq_section.content.rfq_section.p_1')}</p>
+      <p>{t('rfq_section.content.rfq_section.p_2')}</p>
+    </div>
+    <RfqForm defaultProcess={defaultProcess} />
+  </div>
+</section>
+
+<style>
+  .rfq-layout > * { min-width: 0; }
+  .rfq-intro h2 { font-size: 36px; letter-spacing: 0; }
+  .rfq-intro p { margin-top: 24px; overflow-wrap: anywhere; }
+  @media (max-width: 700px) {
+    .rfq-intro h2 { font-size: 30px; }
+  }
+</style>

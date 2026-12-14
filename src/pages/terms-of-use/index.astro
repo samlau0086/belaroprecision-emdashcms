@@ -1,0 +1,27 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { site } from '../../config';
+import { createPageI18n } from '../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'terms-of-use');
+---
+<LegalLayout title={t('content.page.legal_layout.title_1')} description={t('content.page.legal_layout.description_1')}>
+  <h2>{t('content.page.h2_1')}</h2>
+  <p>{t('content.page.p_1')} {site.legalName} (<span lang="zh-CN">{site.legalNameZh}</span>{t('content.page.p_2')} {t('site.location')}.</p>
+  <p>{t('content.page.p_3')}</p>
+  <h2>{t('content.page.h2_2')}</h2>
+  <p>{t('content.page.p_4')}</p>
+  <p>{t('content.page.p_5')}</p>
+  <h2>{t('content.page.h2_3')}</h2>
+  <p>{t('content.page.p_6')}</p>
+  <h2>{t('content.page.h2_4')}</h2>
+  <p>{t('content.page.p_7')}</p>
+  <p>{t('content.page.p_8')} <a href={pageHref('/privacy-policy/')}>{t('content.page.a_1')}</a>.</p>
+  <h2>{t('content.page.h2_5')}</h2>
+  <p>{t('content.page.p_9')}</p>
+  <h2>{t('content.page.h2_6')}</h2>
+  <p>{t('content.page.p_10')}</p>
+  <h2>{t('content.page.h2_7')}</h2>
+  <p>{t('content.page.p_11')}</p>
+  <h2>{t('content.page.h2_8')}</h2>
+  <p>{t('content.page.p_12')} <a href={pageHref('/contact/')}>{t('content.page.a_2')}</a>{t('content.page.p_13')}</p>
+</LegalLayout>

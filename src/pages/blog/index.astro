@@ -1,0 +1,8 @@
+---
+import BlogListing from '../../components/BlogListing.astro';
+import { blogPageProps } from '../../lib/blog-routes';
+import { blogCategories } from '../../lib/blog-utils.mjs';
+export const prerender = false;
+const { posts, alternates } = await blogPageProps('en-us');
+---
+<BlogListing posts={posts} categories={blogCategories(posts)} locale="en-us" alternates={alternates} />

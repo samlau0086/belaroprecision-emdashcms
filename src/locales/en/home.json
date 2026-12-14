@@ -1,0 +1,172 @@
+{
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Precision CNC Machining for OEM Manufacturers",
+        "description_1": "Drawing-based CNC milling and turning for industrial OEM parts, low-volume production and repeat orders, with project-specific technical review and inspection."
+      },
+      "section": {
+        "aria_label_1": "Quoting and order flexibility"
+      }
+    },
+    "procurement_fit": {
+      "section_heading": {
+        "eyebrow_1": "BUILT FOR INDUSTRIAL BUYERS",
+        "title_1": "A practical fit for drawing-based procurement",
+        "text_1": "Belaro Precision supports engineering and purchasing teams that need clear technical review, responsive quoting and a repeatable path to production."
+      },
+      "image": {
+        "alt_1": "Machined bracket beside a generic drawing and CAD model"
+      },
+      "h3_1": "Build to print",
+      "p_1": "Parts are reviewed against your drawings, CAD files, material callouts and critical requirements.",
+      "h3_2": "Milling & turning",
+      "p_2": "One RFQ can include prismatic milled components and rotational turned components for the same assembly.",
+      "h3_3": "Low-volume batches",
+      "p_3": "Quantity, process route and delivery expectations are assessed for each project before commitment.",
+      "h3_4": "Repeat procurement",
+      "p_4": "Agreed drawings and inspection requirements provide a clear reference for subsequent production orders."
+    },
+    "promise_strip": {
+      "strong_1": "Quotes Within 24 Hours",
+      "span_1": "for complete drawing-based enquiries",
+      "strong_2": "No MOQ",
+      "span_2": "request the quantity your project needs",
+      "a_1": "Start an RFQ"
+    },
+    "core_services": {
+      "section_heading": {
+        "eyebrow_1": "CORE MACHINING SERVICES",
+        "title_1": "Milling and turning around your part requirements",
+        "text_1": "The correct machine configuration, workholding approach and inspection plan are determined after technical review."
+      },
+      "a_1": "View capabilities",
+      "image": {
+        "alt_1": "CNC milling equipment machining metal",
+        "alt_2": "Operator at a CNC turning machine"
+      },
+      "span_1": "01 / CNC MILLING",
+      "h3_1": "3-axis, 3+2 and simultaneous 5-axis machining",
+      "p_1": "For brackets, mounting bases, plates, housings and machined blocks with multiple faces and detailed features.",
+      "a_2": "Explore CNC Milling",
+      "span_2": "02 / CNC TURNING",
+      "h3_2": "Rotational parts and turned features",
+      "p_2": "For shafts, bushings, sleeves, connectors and other cylindrical components, subject to drawing review.",
+      "a_3": "Explore CNC Turning"
+    },
+    "representative_parts": {
+      "section_heading": {
+        "eyebrow_1": "REPRESENTATIVE PART TYPES",
+        "title_1": "Common components for industrial assemblies",
+        "text_1": "Explore illustrated component types and share your drawing for a project-specific review."
+      },
+      "a_1": "Explore machined parts",
+      "span_1": "REPRESENTATIVE PART"
+    },
+    "capability_overview": {
+      "section_heading": {
+        "eyebrow_1": "CAPABILITY OVERVIEW",
+        "title_1": "Processes matched to your requirements",
+        "text_1": "Belaro Precision reviews the complete part requirement to confirm a suitable manufacturing route."
+      },
+      "a_1": "Explore secondary process support",
+      "process_image": {
+        "alt_1": "Three-axis milling setup for a mounting plate",
+        "alt_2": "Indexed-angle drilling setup for an inclined bracket face",
+        "alt_3": "Five-axis tool access around a contoured mounting component",
+        "alt_4": "Turning tool approaching a stepped shaft shoulder"
+      },
+      "p_1": "3-axis milling",
+      "p_2": "3+2 positional milling",
+      "p_3": "Simultaneous 5-axis milling",
+      "p_4": "CNC turning",
+      "dt_1": "Machining",
+      "dd_1": "3-axis CNC milling, 3+2 positional milling, simultaneous 5-axis CNC milling and CNC turning.",
+      "dt_2": "Materials",
+      "dd_2": "Confirmed from the drawing and material specification during technical review.",
+      "dt_3": "Part size",
+      "dd_3": "Checked against geometry, machine configuration, workholding and inspection access.",
+      "dt_4": "Tolerances",
+      "dd_4": "Reviewed feature by feature with the datum scheme and measurement method considered.",
+      "dt_5": "Quantity",
+      "dd_5": "Low-volume and repeat-order requirements assessed according to the part and production plan.",
+      "dt_6": "Secondary processes",
+      "dd_6": "Grinding, heat treatment and surface finishing can be coordinated through supplier networks in Dongguan and Shenzhen."
+    },
+    "quality_inspection": {
+      "span_1": "QUALITY & INSPECTION",
+      "h2_1": "Agree the requirements.",
+      "em_1": "Inspect what matters.",
+      "p_1": "Drawings, revisions, material requirements, critical dimensions and acceptance criteria are aligned before production. Inspection follows the agreed requirements rather than a generic tolerance claim.",
+      "a_1": "Explore our quality approach",
+      "image": {
+        "alt_1": "Outside micrometer measuring a shaft diameter"
+      },
+      "div": {
+        "aria_label_1": "Inspection approach"
+      },
+      "span_2": "Review drawings and revisions",
+      "span_3": "Identify critical dimensions",
+      "span_4": "Confirm inspection criteria",
+      "span_5": "Provide agreed documentation"
+    },
+    "target_applications": {
+      "section_heading": {
+        "eyebrow_1": "TARGET APPLICATIONS",
+        "title_1": "Parts for automation and industrial machinery",
+        "text_1": "Our focus is the component-level requirement inside equipment and production assemblies, not a broad industry label alone."
+      },
+      "a_1": "View industries",
+      "image": {
+        "alt_1": "Machined workpiece held by locating blocks and a toggle clamp",
+        "alt_2": "Stepped shaft between bearing supports in a machine assembly"
+      },
+      "span_1": "01 / AUTOMATION EQUIPMENT",
+      "h3_1": "Positioning, motion and assembly hardware",
+      "p_1": "Mounting brackets, locating blocks, fixture plates, shafts, sleeves and equipment interfaces used in automated systems.",
+      "a_2": "Automation applications",
+      "span_2": "02 / INDUSTRIAL MACHINERY",
+      "h3_2": "Structural, rotating and fitted components",
+      "p_2": "Machined bases, housings, plates, shafts, bushings and custom connectors used in machinery and supporting equipment.",
+      "a_3": "Machinery applications"
+    },
+    "production_flow": {
+      "section_heading": {
+        "eyebrow_1": "HOW WE WORK",
+        "title_1": "A clear path from drawing to delivery",
+        "text_1": "Each stage creates a shared technical and commercial reference before the next step begins."
+      },
+      "h3_1": "Send your drawing",
+      "p_1": "Share CAD files, PDF drawings, quantity and relevant project details.",
+      "h3_2": "Technical review & quote",
+      "p_2": "We review the requirements, clarify open points and prepare the quotation.",
+      "h3_3": "Confirm production",
+      "p_3": "Drawing revision, scope, price and production expectations are aligned before release.",
+      "h3_4": "Inspect & deliver",
+      "p_4": "Parts are manufactured, inspected to the agreement and prepared for delivery.",
+      "image": {
+        "alt_1": "Machined brackets and shafts protected with foam inside a carton"
+      }
+    },
+    "faq_rfq": {
+      "section_heading": {
+        "eyebrow_1": "PROCUREMENT FAQ",
+        "title_1": "What to include in your first RFQ",
+        "text_1": "A complete requirement helps us review the project and respond with relevant technical questions."
+      },
+      "summary_1": "What files should I send?",
+      "p_1": "Send a 3D CAD file when available, a controlled PDF drawing, the required quantity and any material, finish or inspection requirements.",
+      "summary_2": "Can one RFQ include milled and turned parts?",
+      "p_2": "Yes. Identify the individual part numbers, revisions and quantities so each component can be reviewed with the appropriate process route.",
+      "summary_3": "How are materials, tolerances and batch size confirmed?",
+      "p_3": "They are reviewed together with part geometry, workholding, inspection access and production requirements. The quotation records the accepted scope.",
+      "summary_4": "Can Belaro Precision coordinate secondary processes?",
+      "p_4": "Grinding, heat treatment, surface finishing and other required processes may be coordinated through qualified supplier networks in Dongguan and Shenzhen, subject to project review.",
+      "span_1": "HAVE A PART TO MAKE?",
+      "h2_1": "Send the drawing.",
+      "em_1": "Start the technical review.",
+      "p_5": "Include the revision, quantity, material and critical requirements you already know. We will respond with questions and the next steps.",
+      "a_1": "Submit an RFQ"
+    }
+  }
+}

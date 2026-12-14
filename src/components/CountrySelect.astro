@@ -1,0 +1,9 @@
+---
+import SearchDropdown from './SearchDropdown.astro';
+import { countries } from '../lib/countries';
+import { createPageI18n } from '../lib/page-i18n';
+const { locale, t } = createPageI18n(Astro.url.pathname, 'common');
+const countryNames = new Intl.DisplayNames([locale === 'zh-cn' ? 'zh-CN' : 'en'], { type: 'region' });
+const localizedCountries = countries.map(country => ({ ...country, value: country.name, name: countryNames.of(country.code) ?? country.name }));
+---
+<SearchDropdown name="country" label={t('country_select.content.page.search_dropdown.label_1')} placeholder={t('country_select.content.page.search_dropdown.placeholder_1')} options={localizedCountries} required showFlags/>

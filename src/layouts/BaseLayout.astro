@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import 'flag-icons/css/flag-icons.min.css';
+import { googleTagManagerId, site } from '../config';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import LiveChat from '../components/LiveChat.astro';
+import AdAttribution from '../components/AdAttribution.astro';
+import { siteAlternates } from '../lib/site-i18n';
+import { getEmDashCollection } from 'emdash';
+import { inspectPageContent, renderCmsContent, CMS_COLLECTION, contentPagePath } from '../lib/cms-page-content.mjs';
+import cmsBindings from '../data/cms-content-bindings.json';
+const businessAlternates = siteAlternates(Astro.url.pathname);
+const { title = 'Precision CNC Machining for OEM Manufacturers', description = site.description, canonical, noindex = false, lang = Astro.url.pathname.startsWith('/zh-cn/') ? 'zh-CN' : 'en', alternates = businessAlternates } = Astro.props;
+const pageTitle = title.includes('Belaro Precision') ? title : `${title} | Belaro Precision`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.domain).toString();
+const slotHtml = await Astro.slots.render('default');
+let pageHtml = slotHtml;
+if (Object.keys(cmsBindings).length && !noindex) {
+  const inspected = inspectPageContent(slotHtml, Astro.url.pathname);
+  const { entries, error, cacheHint } = await getEmDashCollection(CMS_COLLECTION, {
+    locale: 'en',
+    where: { page_path: contentPagePath(Astro.url.pathname) },
+    limit: 100,
+  });
+  if (error) throw error;
+  if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+  pageHtml = renderCmsContent(inspected, entries, cmsBindings);
+}
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && alternates.map(item => <link rel="alternate" hreflang={item.locale === 'zh-cn' ? 'zh-CN' : 'en-US'} href={new URL(item.href, site.domain).href} />)}
+    {!noindex && alternates.find(item => item.locale === 'en-us') && <link rel="alternate" hreflang="x-default" href={new URL(alternates.find(item => item.locale === 'en-us').href, site.domain).href} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'zh-CN' ? 'zh_CN' : 'en_US'} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#101f35" />
+    <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+    {googleTagManagerId && <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    </script>}
+    {googleTagManagerId && <script async src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(googleTagManagerId)}`}></script>}
+    <link rel="icon" href="/belaroprecision-favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/webp" href="/belaroprecision-logo-favicon.webp" sizes="444x444" />
+    <link rel="apple-touch-icon" href="/belaroprecision-apple-touch-icon.png" sizes="180x180" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    {googleTagManagerId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(googleTagManagerId)}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <div data-cms-page style="display:contents"><Fragment set:html={pageHtml} /></div>
+    <BackToTop />
+    <WhatsAppFloat />
+    <LiveChat />
+    <AdAttribution />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+      const overlay = document.querySelector<HTMLButtonElement>('[data-menu-overlay]');
+      if (toggle && menu && overlay) {
+        const mobileViewport = window.matchMedia('(max-width: 1100px)');
+        const background = [...document.querySelectorAll<HTMLElement>('main, .site-footer, [data-back-to-top], [data-whatsapp-float], [data-ad-preferences]')];
+        const previousInert = new Map<HTMLElement, boolean>();
+        const setMenuOpen = (open: boolean, restoreFocus = false) => {
+          const expanded = open && mobileViewport.matches;
+          toggle.setAttribute('aria-expanded', String(expanded));
+          menu.classList.toggle('is-open', expanded);
+          overlay.hidden = !expanded;
+          document.documentElement.classList.toggle('mobile-menu-open', expanded);
+          // 保留背景原有的 inert 状态，避免关闭菜单时改变其他组件的约束。
+          for (const element of background) {
+            if (expanded) {
+              if (!previousInert.has(element)) previousInert.set(element, element.inert);
+              element.inert = true;
+            } else if (previousInert.has(element)) {
+              element.inert = previousInert.get(element)!;
+            }
+          }
+          if (!expanded) {
+            previousInert.clear();
+            menu.querySelectorAll('details').forEach(group => group.removeAttribute('open'));
+            if (restoreFocus) toggle.focus({ preventScroll: true });
+          }
+        };
+        toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+        overlay.addEventListener('click', () => setMenuOpen(false, true));
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            event.preventDefault();
+            setMenuOpen(false, true);
+          }
+        });
+        menu.addEventListener('click', event => {
+          if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
+        });
+        mobileViewport.addEventListener('change', () => {
+          if (!mobileViewport.matches) {
+            const focusInMenu = menu.contains(document.activeElement) || document.activeElement === toggle;
+            setMenuOpen(false);
+            if (focusInMenu) document.querySelector<HTMLAnchorElement>('.site-header .brand')?.focus({ preventScroll: true });
+          }
+        });
+        window.addEventListener('pageshow', () => setMenuOpen(false));
+      }
+      document.querySelectorAll('[data-year]').forEach((el) => el.textContent = String(new Date().getFullYear()));
+    </script>
+  </body>
+</html>

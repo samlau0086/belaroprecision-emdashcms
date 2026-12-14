@@ -1,0 +1,105 @@
+{
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "OEM & Low-Volume Production Support",
+        "description_1": "Production-focused CNC machining support for OEM components, low-volume batches and repeat orders. Align drawings, requirements and delivery with Belaro Precision."
+      },
+      "secondary_process_support": {
+        "image_alt_1": "Dark housing with exposed metallic bores and mating faces and yellow masking",
+        "title_1": "Coordinate the complete production route",
+        "text_1": "Repeat OEM parts may require grinding, heat treatment or surface finishing after CNC machining. Belaro Precision can coordinate these steps through its Dongguan and Shenzhen supplier network, with the route and records agreed for the order."
+      },
+      "rfq_section": {
+        "description_1": "Share the drawing revision, batch quantities, repeat demand, inspection and packing requirements."
+      }
+    },
+    "page_hero": {
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Capabilities",
+      "span_1": "OEM & Low-Volume Production",
+      "span_2": "OEM PRODUCTION / LOW VOLUME",
+      "h1_1": "From first-off parts",
+      "em_1": "to repeat orders.",
+      "p_1": "Production-minded support for OEM components where drawing control, clear communication and repeatability matter.",
+      "a_3": "Discuss your project",
+      "a_4": "Explore the process",
+      "process_image": {
+        "alt_1": "Organized batches of machined components prepared for OEM production and packing"
+      }
+    },
+    "section": {
+      "section_heading": {
+        "eyebrow_1": "A PRACTICAL PRODUCTION MODEL",
+        "title_1": "Built around the way OEM teams work",
+        "text_1": "The right production route depends on part complexity, material, quantity and the requirements in your drawing. We align those details before making a production commitment.",
+        "eyebrow_2": "WHAT TO INCLUDE",
+        "title_2": "Help us review the whole requirement",
+        "text_2": "A useful RFQ includes more than a part file. These details help define a workable production conversation.",
+        "eyebrow_3": "BEFORE YOU ENQUIRE",
+        "title_3": "Production questions"
+      },
+      "process_image": {
+        "alt_1": "Slotted metal mounting brackets arranged in separate compartments of a blue tray",
+        "alt_2": "Machined mounting bracket beside its generic drawing and a CAD model on a monitor",
+        "alt_3": "Small batch of slotted metal mounting brackets separated in a blue parts tray",
+        "alt_4": "Foam-protected mounting bracket beside wrapped parts in a carton with a blank label",
+        "alt_5": "Machined brackets and shafts protected with foam inside a carton"
+      },
+      "h3_1": "Drawing control",
+      "p_1": "Keep revision, specifications and inspection requirements clear from enquiry through repeat order.",
+      "h3_2": "Commercial clarity",
+      "p_2": "Review quantity, delivery expectations and scope so the quotation reflects the actual requirement.",
+      "h3_3": "Repeatability",
+      "p_3": "Retain the agreed part requirements and communicate changes before a repeat production run.",
+      "dt_1": "Part documentation",
+      "p_4": "Dimensioned PDF, 3D model where available, drawing revision and critical characteristics.",
+      "dt_2": "Quantity profile",
+      "p_5": "Initial batch, annual demand, expected repeat frequency and any forecast changes.",
+      "dt_3": "Quality requirements",
+      "p_6": "Material certificates, inspection records, first article needs and traceability expectations.",
+      "dt_4": "Delivery and packing",
+      "p_7": "Target delivery, destination, packaging requirements and any shipment instructions.",
+      "summary_1": "What batch sizes can you review?",
+      "p_8": "We can review low-volume and repeat OEM requirements. Quantity suitability, production arrangements and delivery depend on the component and agreed specifications.",
+      "summary_2": "Can you support repeat orders?",
+      "p_9": "Yes. Repeat work is reviewed against the agreed drawing revision, material, inspection requirements and any changes communicated before production.",
+      "summary_3": "Do you offer an automatic blanket order?",
+      "p_10": "Commercial arrangements are project-specific. Include your expected demand and delivery pattern so the appropriate approach can be discussed.",
+      "summary_4": "Can you inspect and provide records?",
+      "p_11": "List the critical characteristics and requested documents in your enquiry. Inspection scope and records are confirmed per project.",
+      "summary_5": "What if I am unsure which process is needed?",
+      "p_12": "Send the complete drawing and select “Not sure — please review” in the RFQ form. The required process route must be reviewed before quotation."
+    },
+    "production_flow": {
+      "section_heading": {
+        "eyebrow_1": "FROM RFQ TO REPEAT ORDER",
+        "title_1": "A clear path through production"
+      },
+      "h3_1": "Share the requirement",
+      "p_1": "Send drawings, models, material, quantity forecast and target delivery information.",
+      "process_image": {
+        "alt_1": "Machined mounting bracket beside a drawing and CAD model on a monitor",
+        "alt_2": "Slotted metal bracket beside a micrometer and height gauge, with more brackets in a tray behind",
+        "alt_3": "Generic component drawing and CAD model prepared for technical review",
+        "alt_4": "Two metal mounting brackets and matching outline sketches, with an extra front hole on the right bracket"
+      },
+      "h3_2": "Review feasibility",
+      "p_2": "Clarify critical features, inspection needs, finish, packaging and commercial scope.",
+      "h3_3": "Approve the order",
+      "p_3": "Confirm revision, quantity, specifications and delivery arrangements before production.",
+      "h3_4": "Manage repeats",
+      "p_4": "Reference the agreed requirements and communicate any drawing or quantity changes."
+    },
+    "cta_section": {
+      "span_1": "READY TO DISCUSS PRODUCTION?",
+      "h2_1": "Share your next",
+      "em_1": "OEM requirement.",
+      "p_1": "Send the drawing, quantity profile and delivery expectations. We will review the requirement and respond with the next steps.",
+      "a_1": "Discuss your project"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import RfqSection from '../../components/RfqSection.astro';
+import Footer from '../../components/Footer.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProcessImage from '../../components/ProcessImage.astro';
+import MediaGallery, { type MediaItem } from '../../components/MediaGallery.astro';
+import { createPageI18n } from '../../lib/page-i18n';
+const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'quality');
+
+const inspectionMedia: MediaItem[] = [
+  { name: 'quality-inspection-tools', alt: t('data.inspection_media.0.alt.alt_1'), title: t('data.inspection_media.0.title.title_1'), caption: t('data.inspection_media.0.caption.caption_1') },
+  { name: 'quality-critical-dimension-check', alt: t('data.inspection_media.1.alt.alt_1'), title: t('data.inspection_media.1.title.title_1'), caption: t('data.inspection_media.1.caption.caption_1') },
+];
+const packingMedia: MediaItem[] = [
+  { name: 'quality-protective-packaging', alt: t('data.packing_media.0.alt.alt_1'), title: t('data.packing_media.0.title.title_1'), caption: t('data.packing_media.0.caption.caption_1') },
+  { name: 'quality-batch-identification', alt: t('data.packing_media.1.alt.alt_1'), title: t('data.packing_media.1.title.title_1'), caption: t('data.packing_media.1.caption.caption_1') },
+];
+
+const topicMedia: Partial<Record<string, Pick<MediaItem, 'name' | 'alt'>>> = {
+  requirements: { name: 'home-drawing-led-component-review', alt: t('data.topic_media.requirements.alt.alt_1') },
+  feasibility: { name: 'quality-bore-measurement-access', alt: t('data.topic_media.feasibility.alt.alt_1') },
+  'inspection-plan': { name: 'quality-inspection-coverage-selection', alt: t('data.topic_media.inspection_plan.alt.alt_1') },
+  deviations: { name: 'quality-held-parts-separate-review-tray', alt: t('data.topic_media.deviations.alt.alt_1') },
+};
+
+const topics = [
+  { id: 'requirements', label: t('data.topics.0.label.label_1'), title: t('data.topics.0.title.title_1'), intro: t('data.topics.0.intro.intro_1'), cards: [
+    [t('data.topics.0.cards.0.0.text_1'), t('data.topics.0.cards.0.1.text_1')],
+    [t('data.topics.0.cards.1.0.text_1'), t('data.topics.0.cards.1.1.text_1')],
+    [t('data.topics.0.cards.2.0.text_1'), t('data.topics.0.cards.2.1.text_1')],
+  ] },
+  { id: 'feasibility', label: t('data.topics.1.label.label_1'), title: t('data.topics.1.title.title_1'), intro: t('data.topics.1.intro.intro_1'), cards: [
+    [t('data.topics.1.cards.0.0.text_1'), t('data.topics.1.cards.0.1.text_1')],
+    [t('data.topics.1.cards.1.0.text_1'), t('data.topics.1.cards.1.1.text_1')],
+    [t('data.topics.1.cards.2.0.text_1'), t('data.topics.1.cards.2.1.text_1')],
+  ] },
+  { id: 'inspection', label: t('data.topics.2.label.label_1'), title: t('data.topics.2.title.title_1'), intro: t('data.topics.2.intro.intro_1'), cards: [
+    [t('data.topics.2.cards.0.0.text_1'), t('data.topics.2.cards.0.1.text_1')],
+    [t('data.topics.2.cards.1.0.text_1'), t('data.topics.2.cards.1.1.text_1')],
+    [t('data.topics.2.cards.2.0.text_1'), t('data.topics.2.cards.2.1.text_1')],
+  ] },
+  { id: 'documents', label: t('data.topics.3.label.label_1'), title: t('data.topics.3.title.title_1'), intro: t('data.topics.3.intro.intro_1'), cards: [
+    [t('data.topics.3.cards.0.0.text_1'), t('data.topics.3.cards.0.1.text_1')],
+    [t('data.topics.3.cards.1.0.text_1'), t('data.topics.3.cards.1.1.text_1')],
+    [t('data.topics.3.cards.2.0.text_1'), t('data.topics.3.cards.2.1.text_1')],
+  ] },
+  { id: 'inspection-plan', label: t('data.topics.4.label.label_1'), title: t('data.topics.4.title.title_1'), intro: t('data.topics.4.intro.intro_1'), cards: [
+    [t('data.topics.4.cards.0.0.text_1'), t('data.topics.4.cards.0.1.text_1')],
+    [t('data.topics.4.cards.1.0.text_1'), t('data.topics.4.cards.1.1.text_1')],
+    [t('data.topics.4.cards.2.0.text_1'), t('data.topics.4.cards.2.1.text_1')],
+  ] },
+  { id: 'deviations', label: t('data.topics.5.label.label_1'), title: t('data.topics.5.title.title_1'), intro: t('data.topics.5.intro.intro_1'), cards: [
+    [t('data.topics.5.cards.0.0.text_1'), t('data.topics.5.cards.0.1.text_1')],
+    [t('data.topics.5.cards.1.0.text_1'), t('data.topics.5.cards.1.1.text_1')],
+    [t('data.topics.5.cards.2.0.text_1'), t('data.topics.5.cards.2.1.text_1')],
+  ] },
+  { id: 'packing', label: t('data.topics.6.label.label_1'), title: t('data.topics.6.title.title_1'), intro: t('data.topics.6.intro.intro_1'), cards: [
+    [t('data.topics.6.cards.0.0.text_1'), t('data.topics.6.cards.0.1.text_1')],
+    [t('data.topics.6.cards.1.0.text_1'), t('data.topics.6.cards.1.1.text_1')],
+    [t('data.topics.6.cards.2.0.text_1'), t('data.topics.6.cards.2.1.text_1')],
+  ] },
+];
+---
+
+<BaseLayout title={t('content.page.base_layout.title_1')} description={t('content.page.base_layout.description_1')}>
+  <Header quoteHref="#rfq-form" />
+  <main>
+    <section class="page-hero quality-hero"><div class="container">
+      <div class="quality-media-grid"><div><span class="eyebrow eyebrow-light">{t('content.page_hero.span_1')}</span><h1>{t('content.page_hero.h1_1')}<br/><em>{t('content.page_hero.em_1')}</em></h1><p>{t('content.page_hero.p_1')}</p><div class="hero-actions"><a class="button button-orange" href="#rfq-form">{t('content.page_hero.a_1')} <span aria-hidden="true">↗</span></a></div></div><ProcessImage loading="eager" name="quality-inspection" alt={t('content.page_hero.process_image.alt_1')} width={1585} height={992} /></div>
+    </div></section>
+    <nav class="quality-nav" aria-label={t('content.page.nav.aria_label_1')}><div class="container">{topics.map((topic, index) => <a href={`#${topic.id}`}><span>0{index + 1}</span> {topic.label}</a>)}</div></nav>
+    {topics.map((topic, index) => <section class:list={['section', { 'section-soft': index % 2 === 1 }]} id={topic.id}><div class="container">
+      <div class:list={['quality-topic-intro', { 'quality-topic-with-image': !!topicMedia[topic.id] }]}>
+        <SectionHeading eyebrow={`0${index + 1} / ${topic.label.toUpperCase()}`} title={topic.title} text={topic.intro}/>
+        {topicMedia[topic.id] && <div class:list={['quality-topic-media', { 'requirements-media': topic.id === 'requirements' }]}><ProcessImage name={topicMedia[topic.id]!.name} alt={topicMedia[topic.id]!.alt} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) 45vw, 550px" /></div>}
+      </div>
+      <div class="quality-cards">{topic.cards.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
+      {topic.id === 'inspection' && <MediaGallery items={inspectionMedia} />}
+      {topic.id === 'packing' && <MediaGallery items={packingMedia} />}
+      {topic.id === 'inspection' && <p class="related-link"><a class="text-link" href={pageHref('/services/secondary-processes/')}>{t('content.section.a_1')} <span aria-hidden="true">→</span></a></p>}
+      {topic.id === 'documents' && <p class="quality-footnote">{t('content.section.p_1')}</p>}
+    </div></section>)}
+    <section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow eyebrow-light">{t('content.cta_section.span_1')}</span><h2>{t('content.cta_section.h2_1')}<br/><em>{t('content.cta_section.em_1')}</em></h2><p>{t('content.cta_section.p_1')}</p></div><a class="button button-orange button-large" href="#rfq-form">{t('content.cta_section.a_1')} <span aria-hidden="true">↗</span></a></div></section>
+    <RfqSection description={t('content.page.rfq_section.description_1')} />
+  </main>
+  <Footer quoteHref="#rfq-form" />
+</BaseLayout>
+
+<style>
+  .quality-topic-with-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:32px}.quality-topic-with-image :global(.section-heading){margin-bottom:0}.quality-topic-media{min-width:0}.quality-topic-media :global(img){width:100%;height:auto;object-fit:contain}
+  .quality-media-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:48px;align-items:center}.quality-media-grid h1{font-size:clamp(38px,4.6vw,62px)}.quality-media-grid>div>p{max-width:620px;color:#c7d1dd}.quality-media-grid :global(.process-image){border:1px solid #40516a;background:#14263e}.quality-hero .hero-actions{flex-wrap:wrap}
+  .quality-nav{background:var(--soft);border-bottom:1px solid var(--line)}.quality-nav .container{display:flex;flex-wrap:wrap;gap:12px 25px;padding-block:24px}.quality-nav a{font-size:16px;font-weight:600}.quality-nav a span{color:#a74b19;margin-right:5px}.quality-nav a:hover{color:#a74b19}
+  section[id]{scroll-margin-top:24px}.quality-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.quality-cards article{min-width:0;background:white;border:1px solid var(--line);border-top:3px solid var(--orange);padding:28px}.quality-cards h3{font-size:23px;line-height:1.35;letter-spacing:-.6px;margin:0 0 14px}.quality-cards p{color:var(--muted);margin:0}.quality-footnote{color:var(--muted);margin:26px 0 0}.related-link{margin:26px 0 0}main a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+  @media(max-width:900px){.quality-media-grid,.quality-cards,.quality-topic-with-image{grid-template-columns:minmax(0,1fr)}.quality-media-grid{gap:36px}.quality-topic-with-image{gap:24px}.quality-cards article{padding:24px}}
+  @media(max-width:600px){.quality-hero .button{width:100%;gap:12px}.quality-nav .container{gap:12px 20px}.quality-cards h3{font-size:22px}}
+</style>

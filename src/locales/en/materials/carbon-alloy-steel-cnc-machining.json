@@ -1,0 +1,304 @@
+{
+  "data": {
+    "parts": {
+      "0": {
+        "alt": {
+          "alt_1": "Machined steel stepped shaft and locating sleeve"
+        }
+      },
+      "1": {
+        "alt": {
+          "alt_1": "CNC-machined steel mounting plate with slots and counterbores"
+        }
+      },
+      "2": {
+        "alt": {
+          "alt_1": "Steel actuator interface housing with an open bore and mounting flange"
+        }
+      }
+    },
+    "processes": {
+      "0": {
+        "title": {
+          "title_1": "3-Axis Milling"
+        },
+        "alt": {
+          "alt_1": "Three-axis milling a slot in a steel mounting plate"
+        }
+      },
+      "1": {
+        "title": {
+          "title_1": "CNC Turning"
+        },
+        "alt": {
+          "alt_1": "CNC turning a steel shaft supported by a tailstock"
+        }
+      },
+      "2": {
+        "title": {
+          "title_1": "3+2-Axis Milling"
+        },
+        "alt": {
+          "alt_1": "Indexed-angle milling setup for a steel equipment mount"
+        }
+      },
+      "3": {
+        "title": {
+          "title_1": "Simultaneous 5-Axis"
+        },
+        "alt": {
+          "alt_1": "Five-axis tool access for a contoured steel housing"
+        }
+      },
+      "4": {
+        "title": {
+          "title_1": "Heat-treatment sequence"
+        },
+        "alt": {
+          "alt_1": "Rough-machined steel shaft prepared for process planning"
+        }
+      }
+    }
+  },
+  "content": {
+    "material_hero": {
+      "image": {
+        "alt_1": "A steel stepped shaft and CNC-machined equipment mount"
+      },
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Materials",
+      "span_1": "Carbon & Alloy Steel CNC Machining",
+      "span_2": "CARBON & ALLOY STEEL CNC MACHINING",
+      "a_3": "Request a Quote"
+    },
+    "page": {
+      "nav": {
+        "aria_label_1": "Page sections"
+      },
+      "a_1": "FAQ",
+      "a_2": "Request a Quote"
+    },
+    "capabilities": {
+      "span_1": "01 / CAPABILITIES",
+      "a_1": "Explore CNC capabilities",
+      "image": {
+        "alt_1": "Steel bearing mount with machined bore and mounting features"
+      }
+    },
+    "grades": {
+      "span_1": "02 / MATERIAL SELECTION",
+      "span_2": "CARBON & ALLOY STEEL"
+    },
+    "components": {
+      "span_1": "03 / COMPONENT TYPES"
+    },
+    "processes": {
+      "span_1": "04 / MACHINING ROUTES",
+      "p_1": "Images illustrate machining routes. Discuss heat-treatment order, remaining stock, distortion limits and any finish machining or grinding for your part."
+    },
+    "quality": {
+      "span_1": "05 / INSPECTION",
+      "p_1": "Images illustrate inspection methods. Test methods, locations and records are agreed per order."
+    },
+    "finishing": {
+      "span_1": "06 / FINISHING REQUIREMENTS",
+      "image": {
+        "alt_1": "Appearance concept of a dark-finished steel collar with a masked bore",
+        "alt_2": "Steel shafts separated and protected for shipping"
+      },
+      "p_1": "Specify the required treatment, corrosion protection, prohibited residues and packing materials for your order."
+    },
+    "production": {
+      "span_1": "07 / ORDER PLANNING",
+      "image": {
+        "alt_1": "Small batch of machined steel mounting parts in a tray"
+      }
+    },
+    "faq": {
+      "span_1": "08 / BEFORE YOU ENQUIRE",
+      "h2_1": "Frequently Asked Questions"
+    },
+    "quote": {
+      "span_1": "09 / REQUEST A QUOTE",
+      "h2_1": "Your drawing.",
+      "h2_2": "Our technical review.",
+      "p_1": "Upload your drawing for a carbon and alloy steel machining review and quotation.",
+      "p_2": "One file up to 20 MB; use a ZIP for multiple drawings and models. Material availability, process scope, documents, price and estimated lead time are confirmed during quotation.",
+      "a_1": "Contact Belaro Precision"
+    }
+  },
+  "material": {
+    "name": "Carbon & Alloy Steel",
+    "title": "Precision Carbon & Alloy Steel CNC Machining for OEM Components",
+    "description": "Custom CNC-machined carbon and alloy steel shafts, blocks and plates. Review 1018, 1045, 4140, material condition, heat treatment, hardness and corrosion protection.",
+    "intro": "Drawing-based steel shafts, blocks and structural components. Align the grade, supplied condition and final hardness before defining the machining route.",
+    "rfq": "Include steel grade and condition, supplied and final hardness, treatment sequence, final fits, corrosion protection, quantities and inspection requirements.",
+    "sections": {
+      "capabilities": {
+        "title": "Carbon & Alloy Steel Machining Capabilities",
+        "intro": "CNC milling and turning for drawing-based steel components, with the supplied condition, final hardness and treatment sequence reviewed together.",
+        "items": [
+          {
+            "title": "Milling & turning",
+            "text": "Faces, pockets, slots, stepped shafts, bores, grooves and threads for industrial OEM assemblies."
+          },
+          {
+            "title": "Precision features",
+            "text": "Locating holes, bearing fits, shoulders and mating faces reviewed against datum, runout and surface requirements."
+          },
+          {
+            "title": "Complex & treated parts",
+            "text": "Multi-side geometry and critical features reviewed for rigidity, tool access, hardness, machining allowance and potential treatment distortion."
+          }
+        ],
+        "link_label": "Explore CNC capabilities"
+      },
+      "grades": {
+        "title": "Carbon & Alloy Steel Grades",
+        "intro": "1018, 1045 and 4140 are existing enquiry options, not interchangeable specifications or guarantees of stock. State the governing standard, supply condition and final requirements.",
+        "items": [
+          {
+            "title": "Carbon Steel 1018",
+            "text": "Submit the required product form and supplied condition, together with the drawing features and service requirements for review."
+          },
+          {
+            "title": "Carbon Steel 1045",
+            "text": "Identify required hardness and any heat-treatment specification. Do not assume the same processing route or acceptance criteria as 1018."
+          },
+          {
+            "title": "Alloy Steel 4140",
+            "text": "Distinguish annealed, prehardened or other specified conditions. Include hardness range, test locations and any required material records."
+          }
+        ]
+      },
+      "components": {
+        "title": "Typical Carbon & Alloy Steel Components",
+        "intro": "Explore illustrated component families for equipment and machinery, quoted to your drawing.",
+        "items": [
+          {
+            "title": "Shafts, pins & sleeves",
+            "text": "Turned diameters, shoulders, bores and grooves reviewed for fit, runout, hardness and final surface requirements."
+          },
+          {
+            "title": "Blocks, plates & mounting parts",
+            "text": "Milled faces, pockets, slots and hole patterns reviewed for flatness, locating datums and machining access."
+          },
+          {
+            "title": "Custom housings & bodies",
+            "text": "Multi-face features, bores and threaded interfaces reviewed against material condition and critical load-bearing requirements."
+          }
+        ],
+        "link_label": "Explore machining capabilities"
+      },
+      "processes": {
+        "title": "CNC Machining Processes",
+        "intro": "Select the machining route around the steel condition, tool access and final requirements. Plan machining around heat treatment, with supplier scope confirmed per order.",
+        "items": [
+          {
+            "title": "CNC Milling / 3-Axis",
+            "text": "Accessible faces, pockets, slots and hole patterns on blocks, plates and mounting components."
+          },
+          {
+            "title": "CNC Turning",
+            "text": "Diameters, shoulders, bores, grooves and threads for shafts, pins and sleeves."
+          },
+          {
+            "title": "3+2-Axis Milling",
+            "text": "Fixed-angle positioning for inclined faces and multi-side features; rotary axes remain stationary during cutting."
+          },
+          {
+            "title": "Simultaneous 5-Axis",
+            "text": "Coordinated linear and rotary motion for complex surfaces and multi-directional tool access where suitable."
+          },
+          {
+            "title": "Heat-treatment sequence",
+            "text": "Agree rough-machining stages, remaining stock and protected surfaces before treatment. Review final fits, distortion acceptance and finish machining or grinding after treatment; feasibility depends on hardness and geometry."
+          }
+        ],
+        "link_label": "Review heat treatment coordination"
+      },
+      "quality": {
+        "title": "Tolerances & Quality Control",
+        "intro": "Define acceptance at the final delivered condition rather than treating material, machining and heat treatment as unrelated requirements.",
+        "items": [
+          {
+            "title": "Critical interfaces",
+            "text": "Mark datum systems, fits, hole positions, runout and surface requirements. Identify which dimensions apply after heat treatment and coating."
+          },
+          {
+            "title": "Inspection records",
+            "text": "Request dimensional reports, hardness records and material certificates with the RFQ. Their availability, measurement methods and batch coverage must be confirmed."
+          },
+          {
+            "title": "Hardness verification",
+            "text": "Specify hardness test method, locations, acceptable range and documentation. Any destructive testing or special metallurgical verification requires separate agreement."
+          }
+        ],
+        "link_label": "Discuss inspection scope"
+      },
+      "finishing": {
+        "title": "Surface Finishing",
+        "intro": "State the storage, shipping and service environment, together with any oil-free or cleanliness requirements. Protection and treatment methods are agreed per project.",
+        "items": [
+          {
+            "title": "Surface treatment",
+            "text": "Submit any black oxide, plating or coating specification for supplier review. Define coating thickness, masking and post-treatment dimensional acceptance."
+          },
+          {
+            "title": "Shipping protection",
+            "text": "Agree temporary corrosion protection, separated packing, identification and protected precision faces. Identify surfaces where oils or residues are prohibited."
+          }
+        ],
+        "link_label": "Discuss coordinated finishing"
+      },
+      "production": {
+        "title": "Production & Orders",
+        "intro": "Initial parts, low-volume batches and repeat production are reviewed against your drawing. There is no fixed MOQ; order suitability, price and estimated lead time are confirmed after technical review.",
+        "items": [
+          {
+            "title": "First order",
+            "text": "Share the controlled drawing revision, quantity, material specification, critical features and required documents. Agree the first-part approval and inspection scope before production."
+          },
+          {
+            "title": "Repeat production",
+            "text": "Identify drawing changes, annual demand and batch quantities. Material availability and delivery timing are reviewed for each order, not assumed from a previous quotation."
+          }
+        ],
+        "link_label": "Explore OEM production"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Can I substitute 1018, 1045 or 4140?",
+        "answer": "No substitution is assumed. The exact grade, standard, supplied condition, hardness and service requirements must be specified and approved before production."
+      },
+      {
+        "question": "Can you machine heat-treated steel?",
+        "answer": "Provide the grade, actual or required hardness, geometry and final tolerances. Machining and any grinding route are reviewed before a commitment is made; not every hardened feature is suitable for the same process."
+      },
+      {
+        "question": "When should dimensions be inspected?",
+        "answer": "Identify which requirements apply after heat treatment, finish machining and coating. Agree inspection stages, hardness checks and final acceptance during technical review."
+      },
+      {
+        "question": "What files should I send?",
+        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models."
+      },
+      {
+        "question": "Can you guarantee a standard tolerance or delivery time?",
+        "answer": "Tolerance feasibility, inspection methods, price and estimated lead time are confirmed for the specific drawing, material, quantity and processing route. No blanket machining tolerance or fixed delivery time applies to every part."
+      },
+      {
+        "question": "How are surface finishing, price and lead time confirmed?",
+        "answer": "Include the required finish, appearance, masking and after-finishing dimensions in the RFQ. Any finishing route is reviewed for the specific material and supplier availability. Price and estimated lead time depend on material procurement, geometry, quantity, machining, inspection and finishing scope, and are confirmed after technical review."
+      },
+      {
+        "question": "Are small quantities and material documents available?",
+        "answer": "There is no fixed MOQ. Request material records, dimensional reports or other documents in the RFQ. Availability, traceability, inspection coverage and cost must be agreed before order acceptance; documents are not automatically included."
+      }
+    ]
+  }
+}

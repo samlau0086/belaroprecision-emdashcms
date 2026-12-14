@@ -1,0 +1,14 @@
+---
+const { comment, labels, locale, closed, depth = 0 } = Astro.props;
+---
+<li class="bc-comment" id={`comment-${comment.id}`} data-comment-id={comment.id} style={`--depth:${depth}`}>
+  <header><strong>{comment.authorName}</strong><time datetime={comment.createdAt}>{new Intl.DateTimeFormat(locale === 'zh-cn' ? 'zh-CN' : 'en-US', { dateStyle: 'medium' }).format(new Date(comment.createdAt))}</time></header>
+  {comment.parentId && <a class="bc-parent" href={`#comment-${comment.parentId}`}>{locale === 'zh-cn' ? '查看上级评论' : 'View parent comment'}</a>}
+  <p class="bc-body">{comment.body}</p>
+  <div class="bc-actions">
+    <button type="button" data-vote="up" aria-label={labels.up} title={labels.up} aria-pressed="false" disabled><span aria-hidden="true">↑</span> <span data-count>{comment.up}</span></button>
+    <button type="button" data-vote="down" aria-label={labels.down} title={labels.down} aria-pressed="false" disabled><span aria-hidden="true">↓</span> <span data-count>{comment.down}</span></button>
+    {!closed && <button type="button" data-reply data-author={comment.authorName}>{labels.reply}</button>}
+  </div>
+</li>
+{comment.children.map(child => <Astro.self comment={child} labels={labels} locale={locale} closed={closed} depth={depth + 1} />)}

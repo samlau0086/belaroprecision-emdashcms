@@ -1,0 +1,66 @@
+{
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "CNC Machining Capabilities",
+        "description_1": "Explore Belaro Precision CNC machining and coordinated secondary process support for drawing-based OEM components."
+      },
+      "rfq_section": {
+        "description_1": "Share your drawing, material, quantity and machining or secondary process requirements."
+      }
+    },
+    "page_hero": {
+      "image": {
+        "alt_1": "Machined mounting brackets with a stepped shaft and flanged bushing"
+      },
+      "span_1": "OUR CAPABILITIES",
+      "h1_1": "Machining capability.",
+      "em_1": "Production focus.",
+      "p_1": "CNC machining and coordinated secondary process support for components manufactured to your engineering drawings."
+    },
+    "section": {
+      "h2_1": "Custom CNC Machining",
+      "p_1": "Need a complete machining route? Explore milling, turning, coordinated finishing and drawing-based quotation in one place.",
+      "a_1": "Explore CNC Machining",
+      "image": {
+        "alt_1": "CNC milling machine cutting a metal component",
+        "alt_2": "Operator at a CNC turning machine",
+        "alt_3": "Stepped shaft with contrasting journal and shoulder textures on a V-shaped support",
+        "alt_4": "Slotted metal mounting brackets arranged in separate compartments of a blue tray"
+      },
+      "span_1": "01 / CNC MILLING",
+      "h2_2": "Complex profiles.",
+      "em_1": "Controlled dimensions.",
+      "p_2": "3-axis, 3+2 positional and simultaneous 5-axis CNC milling for precision components used in industrial equipment and assemblies. Send your drawing so we can review feature access, material, tolerance and batch requirements.",
+      "li_1": "Machined plates, brackets and housings",
+      "li_2": "3-axis, 3+2 positional and simultaneous 5-axis configurations",
+      "li_3": "Drawing-based production review",
+      "li_4": "Material and finish confirmed per project",
+      "a_2": "Explore CNC Milling",
+      "a_3": "Request a Milling Quote",
+      "span_2": "02 / CNC TURNING",
+      "h2_3": "Rotational parts.",
+      "em_2": "Made to drawing.",
+      "p_3": "Turning requirements can be reviewed for shafts, sleeves, bushings and other rotational components. Feasibility depends on dimensions, material, geometry and available process capability.",
+      "li_5": "Shafts and turned components",
+      "li_6": "Sleeves, spacers and bushings",
+      "li_7": "Threads and turned features, subject to review",
+      "li_8": "Inspection criteria agreed before production",
+      "a_4": "Explore CNC Turning",
+      "a_5": "Request a Turning Quote",
+      "span_3": "03 / SECONDARY PROCESSES",
+      "h2_4": "Beyond machining.",
+      "em_3": "One coordinated requirement.",
+      "p_4": "The manufacturing ecosystem across Dongguan and Shenzhen gives Belaro Precision access to flexible supplier support for grinding, heat treatment, surface finishing and other secondary processes required by your drawing.",
+      "span_4": "Grinding",
+      "span_5": "Heat Treatment",
+      "span_6": "Surface Finishing",
+      "a_6": "Explore Secondary Processes",
+      "span_7": "04 / PRODUCTION SUPPORT",
+      "h2_5": "Low-volume batches.",
+      "em_4": "Repeat-order mindset.",
+      "p_5": "Belaro Precision is positioned for OEM component requirements where communication, drawing control and repeatability matter. Indicative batch quantities are around 20–500 pieces, subject to part complexity and production review.",
+      "a_7": "Explore OEM production"
+    }
+  }
+}

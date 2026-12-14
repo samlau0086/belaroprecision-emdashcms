@@ -1,0 +1,169 @@
+{
+  "material": {
+    "name": "Titanium",
+    "title": "Precision Titanium CNC Machining for OEM Components",
+    "description": "Drawing-based titanium CNC milling and turning. Review Grade 2 and Grade 5 specifications, thin walls, critical interfaces, traceability and inspection requirements.",
+    "intro": "Drawing-based titanium components for industrial OEM assemblies. Technical review starts with the exact grade, material condition and critical interfaces.",
+    "rfq": "Include the titanium grade, standard and condition, traceability requirements, critical walls and interfaces, surface acceptance, quantities and application-specific approvals.",
+    "sections": {
+      "capabilities": {
+        "title": "Titanium Machining Capabilities",
+        "intro": "Drawing-based CNC milling and turning for titanium OEM components. Review tool access, heat management, rigidity and critical interfaces before confirming feasibility.",
+        "items": [
+          {
+            "title": "Milled & turned features",
+            "text": "Pockets, profiles, stepped diameters, bores, grooves and threads reviewed against the exact titanium grade and condition."
+          },
+          {
+            "title": "Precision interfaces",
+            "text": "Locating holes, mating faces and concentric features reviewed together with datum systems and inspection access."
+          },
+          {
+            "title": "Thin walls & deep features",
+            "text": "Identify minimum wall sections, deep pockets and long tool reaches early. Agree workholding, feature sequence and any design changes before production."
+          }
+        ],
+        "link_label": "Explore machining capabilities"
+      },
+      "grades": {
+        "title": "Titanium Grades",
+        "intro": "Titanium Grade 2 and Grade 5 are enquiry options. Procurement, product form, condition and documentation are confirmed per project; the grades are not assumed to be interchangeable.",
+        "items": [
+          {
+            "title": "Titanium Grade 2",
+            "text": "Specify the required standard, product form and condition. Share the operating environment and design requirements rather than relying on the grade name alone."
+          },
+          {
+            "title": "Titanium Grade 5",
+            "text": "State the exact material specification and condition, including any additional acceptance requirements. Grade 5 does not automatically imply an ELI or implant specification."
+          },
+          {
+            "title": "Material records",
+            "text": "Request the required certificates and batch traceability before quotation. Documentation availability and the chain of identification must be agreed before material procurement."
+          }
+        ]
+      },
+      "components": {
+        "title": "Typical Titanium Components",
+        "intro": "Explore illustrated component geometries. Include any required supplier approvals, qualifications and documentation with your enquiry.",
+        "items": [
+          {
+            "title": "Brackets & mounting parts",
+            "text": "Profiles, pockets and locating holes with controlled wall thickness and interface geometry."
+          },
+          {
+            "title": "Shafts, sleeves & connectors",
+            "text": "Rotational features and mating surfaces reviewed for fit, runout, thread details and assembly requirements."
+          },
+          {
+            "title": "Custom housings & bodies",
+            "text": "Multi-face features, internal access and edge requirements reviewed together with inspection feasibility."
+          }
+        ],
+        "link_label": "Browse component geometry examples"
+      },
+      "processes": {
+        "title": "CNC Machining Processes",
+        "intro": "Select the route around tool access, rigidity, heat management and feature stability for the specified titanium grade.",
+        "items": [
+          {
+            "title": "CNC Milling / 3-Axis",
+            "text": "Accessible faces, pockets, profiles and hole patterns, with cutting sequence and workholding reviewed for the geometry."
+          },
+          {
+            "title": "CNC Turning",
+            "text": "Bores, shoulders, grooves and threads reviewed together with locating datums and final surface condition."
+          },
+          {
+            "title": "3+2-Axis Milling",
+            "text": "Fixed-angle positioning for inclined holes and multi-side features; rotary axes remain stationary during cutting."
+          },
+          {
+            "title": "Simultaneous 5-Axis",
+            "text": "Coordinated linear and rotary motion for complex surfaces and multi-directional access where appropriate to the drawing."
+          }
+        ],
+        "link_label": "Explore machining capabilities"
+      },
+      "quality": {
+        "title": "Tolerances & Quality Control",
+        "intro": "Mark the dimensions and surfaces that determine function. Inspection scope is agreed per feature, without a universal tolerance claim.",
+        "items": [
+          {
+            "title": "Dimensions & datums",
+            "text": "Define fits, hole positions, runout, thin-wall acceptance and measurement access. Request dimensional reports with the quotation."
+          },
+          {
+            "title": "Edges & contact surfaces",
+            "text": "Specify burr limits, edge breaks, surface roughness, thread condition and cleanliness requirements. Additional surface-integrity tests require separate review."
+          },
+          {
+            "title": "Application qualification",
+            "text": "State all required supplier approvals, process qualifications and documents. This page does not claim aerospace certification, medical qualification or implant-grade production."
+          }
+        ],
+        "link_label": "Review quality requirements"
+      },
+      "finishing": {
+        "title": "Surface Finishing",
+        "intro": "Do not assume an aluminum or steel finishing route applies to titanium. Any treatment is reviewed for the specified titanium grade and application.",
+        "items": [
+          {
+            "title": "Specified treatment only",
+            "text": "Submit anodizing, blasting, polishing or other treatment specifications for supplier review. Availability, compatibility, masking and final dimensions require agreement."
+          },
+          {
+            "title": "Surface protection",
+            "text": "Define acceptable handling marks, cleaning requirements, contact-face protection and individual packing where needed. Special cleaning validation is not automatic."
+          }
+        ],
+        "link_label": "Discuss finishing requirements"
+      },
+      "production": {
+        "title": "Production & Orders",
+        "intro": "Initial parts, low-volume batches and repeat production are reviewed against your drawing. There is no fixed MOQ; order suitability, price and estimated lead time are confirmed after technical review.",
+        "items": [
+          {
+            "title": "First order",
+            "text": "Share the controlled drawing revision, quantity, material specification, critical features and required documents. Agree the first-part approval and inspection scope before production."
+          },
+          {
+            "title": "Repeat production",
+            "text": "Identify drawing changes, annual demand and batch quantities. Material availability and delivery timing are reviewed for each order, not assumed from a previous quotation."
+          }
+        ],
+        "link_label": "Explore OEM production"
+      }
+    },
+    "faqs": [
+      {
+        "question": "Are Grade 2 and Grade 5 interchangeable?",
+        "answer": "No. Specify the exact grade, standard, product form and condition required by the design. Any material change needs explicit approval."
+      },
+      {
+        "question": "Do you offer certified aerospace or implant parts?",
+        "answer": "No such qualification is implied by this page. Provide all required approvals, material specifications, process qualifications and traceability requirements for a separate capability review before placing an order."
+      },
+      {
+        "question": "Can thin walls and complex features be machined?",
+        "answer": "Send the model and drawing with wall thickness, deep features, critical surfaces and tolerances identified. Workholding, access, inspection and feature stability are reviewed before feasibility is confirmed."
+      },
+      {
+        "question": "What files should I send?",
+        "answer": "Send a dimensioned PDF drawing and a STEP model where available. Include revision, material specification, quantity, critical tolerances and acceptance requirements. Upload one file up to 20 MB, or use a ZIP for related drawings and models."
+      },
+      {
+        "question": "Can you guarantee a standard tolerance or delivery time?",
+        "answer": "Tolerance feasibility, inspection methods, price and estimated lead time are confirmed for the specific drawing, material, quantity and processing route. No blanket machining tolerance or fixed delivery time applies to every part."
+      },
+      {
+        "question": "How are surface finishing, price and lead time confirmed?",
+        "answer": "Include the required finish, appearance, masking and after-finishing dimensions in the RFQ. Any finishing route is reviewed for the specific material and supplier availability. Price and estimated lead time depend on material procurement, geometry, quantity, machining, inspection and finishing scope, and are confirmed after technical review."
+      },
+      {
+        "question": "Are small quantities and material documents available?",
+        "answer": "There is no fixed MOQ. Request material records, dimensional reports or other documents in the RFQ. Availability, traceability, inspection coverage and cost must be agreed before order acceptance; documents are not automatically included."
+      }
+    ]
+  }
+}

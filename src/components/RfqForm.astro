@@ -1,0 +1,372 @@
+---
+import CountrySelect from './CountrySelect.astro';
+import PhoneField from './PhoneField.astro';
+import MaterialSelect from './MaterialSelect.astro';
+import { turnstileSiteKey } from '../config';
+import { createPageI18n } from '../lib/page-i18n';
+import { getEmDashCollection } from 'emdash';
+import { parseRfqLayout, parseRfqSettings } from '../lib/rfq-config.mjs';
+const { locale, t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
+const { defaultProcess = '' } = Astro.props;
+let rfqRecords = [];
+try {
+  const result = await getEmDashCollection('rfq_settings', { locale: 'en', limit: 10 });
+  rfqRecords = result.entries ?? [];
+} catch {
+  // 尚未导入 rfq_settings 时保持现有双语默认文案。
+}
+const rfqSettings = parseRfqSettings(rfqRecords, locale);
+const rfqEntry = rfqRecords.find(record => record.data.language === locale);
+const formLayout = parseRfqLayout(rfqSettings.formLayout);
+const fallbackCopy = Object.fromEntries([
+  'part_details', 'one_file', 'unsupported_file', 'request_too_large', 'unavailable', 'submit', 'changed', 'submitting', 'check_field', 'check_fields', 'success', 'submitted', 'failure',
+].map(key => [key, t(`rfq_form.script.${key}`)]));
+fallbackCopy.process_placeholder = t('rfq_form.content.page.option_1');
+fallbackCopy.quantity_placeholder = t('rfq_form.content.page.option_5');
+const scriptCopy = { ...fallbackCopy, ...(rfqSettings.dynamicCopy ?? {}) };
+const optionsJson = value => {
+  if (!Array.isArray(value)) return [];
+  return value.filter(item => item && typeof item.value === 'string' && typeof (item.label ?? item.name) === 'string')
+    .map(item => ({ value: item.value.slice(0, 200), label: (item.label ?? item.name).slice(0, 200) }));
+};
+const formOptions = {
+  process: optionsJson(rfqSettings.processOptions),
+  material: optionsJson(rfqSettings.materialOptions),
+  quantity: optionsJson(rfqSettings.quantityOptions),
+  documents: optionsJson(rfqSettings.documentOptions),
+};
+const validDefaultProcess = formOptions.process.some(option => option.value === defaultProcess) ? defaultProcess : '';
+---
+<form class="rfq-form" id="rfq-form" data-rfq-copy={JSON.stringify(scriptCopy)} data-rfq-options={JSON.stringify(formOptions)} data-rfq-layout={JSON.stringify(formLayout)} data-rfq-upload-help={rfqSettings.uploadHelp ?? ''} data-locale={locale} method="POST" action="/_emdash/api/plugins/belaro-rfq/submit" enctype="multipart/form-data">
+  <input type="hidden" name="gclid" value=""/>
+  <input type="hidden" name="gbraid" value=""/>
+  <input type="hidden" name="wbraid" value=""/><input type="hidden" name="locale" value={locale}/>
+  <input type="hidden" name="_subject" value="New RFQ — Belaro Precision"/><div class="form-heading"><h3 {...rfqEntry?.edit.heading}>{rfqSettings.heading || t('rfq_form.content.page.h3_1')}</h3><span {...rfqEntry?.edit.intro}>{rfqSettings.intro || t('rfq_form.content.page.span_1')}</span></div>
+  <div class="form-grid"><label>{t('rfq_form.content.page.label_1')}<input name="name" autocomplete="name" required placeholder={t('rfq_form.content.page.input.placeholder_1')}/></label><label>{t('rfq_form.content.page.label_2')}<input type="email" name="email" autocomplete="email" required placeholder={t('rfq_form.content.page.input.placeholder_2')}/></label><label>{t('rfq_form.content.page.label_3')}<input name="company" autocomplete="organization" required placeholder={t('rfq_form.content.page.input.placeholder_3')}/></label><CountrySelect/><PhoneField/><div class="full-field file-upload">
+    <label class="file-upload-label" for="drawing-file">{t('rfq_form.content.page.label_4')}</label>
+    <div class="file-drop" data-file-drop>
+      <svg class="file-drop-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <span class="file-drop-title">{t('rfq_form.content.page.span_2')}</span>
+      <span class="file-drop-browse">{t('rfq_form.content.page.span_3')} <span>{t('rfq_form.content.page.span_4')}</span></span>
+      <input class="file-drop-input" id="drawing-file" type="file" name="attachment" accept=".pdf,.step,.stp,.iges,.igs,.x_t,.dwg,.dxf,.zip" aria-describedby="drawing-confidentiality drawing-help drawing-status drawing-error"/>
+    </div>
+    <p class="file-confidentiality" id="drawing-confidentiality"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>{t('rfq_form.content.page.span_5')} <a href={pageHref('/privacy-policy/')}>{t('rfq_form.content.page.a_1')}</a></span></p>
+    <small id="drawing-help" {...rfqEntry?.edit.upload_help}>{rfqSettings.uploadHelp || t('rfq_form.content.page.small_1')}</small>
+    <div class="file-selection" data-file-selection hidden>
+      <span id="drawing-status" role="status"></span>
+      <button class="file-remove" type="button" data-file-remove aria-label={t('rfq_form.content.page.button.aria_label_1')}>{t('rfq_form.content.page.button_1')}</button>
+    </div>
+    <p class="file-error" id="drawing-error" role="alert" hidden></p>
+  </div><details class="rfq-optional full-field">
+    <summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span>{t('rfq_form.content.page.span_6')}<small>{t('rfq_form.content.page.small_2')}</small></span></summary>
+    <div class="form-grid optional-fields"><label>{t('rfq_form.content.page.label_5')}<select name="process"><option value="">{fallbackCopy.process_placeholder}</option>{formOptions.process.map(option => <option value={option.value} selected={option.value === validDefaultProcess}>{option.label}</option>)}</select></label><MaterialSelect options={formOptions.material}/><label>{t('rfq_form.content.page.label_6')}<select name="quantity"><option value="">{fallbackCopy.quantity_placeholder}</option>{formOptions.quantity.map(option => <option value={option.value}>{option.label}</option>)}</select></label><label class="full-field">{t('rfq_form.content.page.label_7')}<textarea name="tolerance" rows="3" placeholder={t('rfq_form.content.page.textarea.placeholder_1')}></textarea></label><fieldset class="document-options full-field" aria-describedby="documents-help">
+      <legend>{t('rfq_form.content.page.legend_1')}</legend>
+      <div class="document-choices">{formOptions.documents.map(option => <label><input type="checkbox" name="documents" value={option.value}/>{option.label}</label>)}</div>
+      <p id="documents-help">{t('rfq_form.content.page.p_1')}</p>
+    </fieldset><label class="full-field">{t('rfq_form.content.page.label_11')}<textarea name="details" rows="4" placeholder={t('rfq_form.content.page.textarea.placeholder_2')}></textarea></label></div>
+  </details><label class="consent full-field"><input type="checkbox" name="consent" checked required aria-describedby="enquiry-privacy"/> {t('rfq_form.content.page.label_12')}</label><p class="full-field enquiry-privacy" id="enquiry-privacy">{t('rfq_form.content.page.p_2')} <a href={pageHref('/privacy-policy/')}>{t('rfq_form.content.page.a_2')}</a> {t('rfq_form.content.page.p_3')} <a href={pageHref('/terms-of-use/')}>{t('rfq_form.content.page.a_3')}</a>.</p></div>
+  <div class="turnstile-wrap full-field"><div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="rfq" data-theme="light"></div></div><button class="button button-orange button-large" type="submit" disabled>{t('rfq_form.content.page.button_2')} <span>↗</span></button><noscript><p>{t('rfq_form.content.page.p_4')}</p></noscript><p class="form-status" id="form-status" aria-live="polite">{t('rfq_form.content.page.p_5')}</p>
+</form>
+<script>
+  import { turnstileSiteKey } from '../config';
+  import { syncAttributionFields } from '../lib/ad-attribution.mjs';
+  import { readRfqContact, writeRfqContact } from '../lib/rfq-contact-storage.mjs';
+  import { applyRfqLayout } from '../lib/rfq-config.mjs';
+  import { machinedParts } from '../data/machined-parts';
+  declare global { interface Window { turnstile?: { render: (target: HTMLElement, options: Record<string, unknown>) => string; reset: () => void } } }
+  const form = document.querySelector<HTMLFormElement>('#rfq-form');
+  const copy = JSON.parse(form?.dataset.rfqCopy || '{}') as Record<string, string>;
+  const formOptions = JSON.parse(form?.dataset.rfqOptions || '{}') as Record<string, { value: string; label: string }[]>;
+  const formLayout = JSON.parse(form?.dataset.rfqLayout || '{}') as { main?: string[]; optional?: string[] };
+  const updateSelect = (name: string, options: { value: string; label: string }[] | undefined, placeholder: string) => {
+    const select = form?.querySelector<HTMLSelectElement>(`select[name="${name}"]`);
+    if (!select || !options?.length) return;
+    const previous = select.value;
+    select.replaceChildren(new Option(placeholder, ''));
+    for (const option of options) select.add(new Option(option.label, option.value));
+    if (options.some(option => option.value === previous)) select.value = previous;
+  };
+  updateSelect('process', formOptions.process, copy.process_placeholder || 'Select an option');
+  updateSelect('quantity', formOptions.quantity, copy.quantity_placeholder || 'Select an option');
+  const documentChoices = form?.querySelector<HTMLElement>('.document-choices');
+  if (documentChoices && formOptions.documents?.length) {
+    documentChoices.replaceChildren(...formOptions.documents.map(option => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'documents';
+      input.value = option.value;
+      label.append(input, document.createTextNode(option.label));
+      return label;
+    }));
+  }
+  applyRfqLayout(form, formLayout);
+  // 仅接受已定义的零件标识；不将任意 URL 文本写入表单，也不覆盖已有输入。
+  const query = new URLSearchParams(location.search);
+  const requestedPart = machinedParts.find(part => part.id === query.get('part'));
+  if (requestedPart && form) {
+    const process = form.querySelector<HTMLSelectElement>('[name="process"]');
+    const details = form.querySelector<HTMLTextAreaElement>('[name="details"]');
+    if (process && !process.value) process.value = requestedPart.process;
+    if (details && !details.value) details.value = copy.part_details.replace('{part}', requestedPart.title);
+  }
+  // 工艺入口采用固定白名单；零件分类入口优先，不覆盖已填写字段。
+  if (query.get('process') === 'milling' && form) {
+    const process = form.querySelector<HTMLSelectElement>('[name="process"]');
+    if (process && !process.value) process.value = 'CNC Milling';
+  }
+  if (query.get('process') === 'turning' && form) {
+    const process = form.querySelector<HTMLSelectElement>('[name="process"]');
+    if (process && !process.value) process.value = 'CNC Turning';
+  }
+  const status = document.querySelector('#form-status');
+  const fileInput = document.querySelector<HTMLInputElement>('#drawing-file');
+  const dropZone = document.querySelector<HTMLElement>('[data-file-drop]');
+  const selection = document.querySelector<HTMLElement>('[data-file-selection]');
+  const fileStatus = document.querySelector<HTMLElement>('#drawing-status');
+  const fileError = document.querySelector<HTMLElement>('#drawing-error');
+  const removeFile = document.querySelector<HTMLButtonElement>('[data-file-remove]');
+
+  const contactInputs = ['name', 'email', 'company', 'country', 'phoneCountryCode', 'phone']
+    .map(name => form?.querySelector<HTMLInputElement>(`[name="${name}"]`))
+    .filter((input): input is HTMLInputElement => Boolean(input));
+  const restoreContactDetails = () => {
+    const saved = readRfqContact(window.localStorage);
+    for (const input of contactInputs) {
+      if (!saved[input.name] || input.value) continue;
+      input.value = saved[input.name];
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (saved.phoneCountryCode) {
+      form?.dispatchEvent(new CustomEvent('rfq:restore-phone-country', { detail: saved.phoneCountryCode }));
+    }
+  };
+  const persistContactDetails = () => writeRfqContact(window.localStorage, Object.fromEntries(contactInputs.map(input => [input.name, input.dataset.value || input.value])));
+  // 子组件脚本也在页面加载阶段初始化，延后一轮确保恢复值不会被其默认值覆盖。
+  window.setTimeout(restoreContactDetails, 0);
+  form?.addEventListener('input', persistContactDetails);
+  form?.addEventListener('change', persistContactDetails);
+
+  if (fileInput && dropZone && selection && fileStatus && fileError && removeFile) {
+    let dragDepth = 0;
+    const updateSelection = () => {
+      const file = fileInput.files?.[0];
+      selection.hidden = !file;
+      dropZone.classList.toggle('has-file', Boolean(file));
+      fileStatus.textContent = file ? `${file.name} (${file.size < 1024 * 1024 ? (file.size / 1024).toFixed(1) + ' KB' : (file.size / (1024 * 1024)).toFixed(1) + ' MB'})` : '';
+    };
+    const validateFiles = (files: FileList | null) => {
+      const file = files?.[0];
+      const message = files && files.length > 1
+        ? copy.one_file
+        : file && !/\.(pdf|step|stp|iges|igs|x_t|dwg|dxf|zip)$/i.test(file.name)
+          ? copy.unsupported_file
+          : '';
+      fileError.textContent = message;
+      fileError.hidden = !message;
+      fileInput.setAttribute('aria-invalid', String(Boolean(message)));
+      return !message;
+    };
+    fileInput.addEventListener('change', () => {
+      if (!validateFiles(fileInput.files)) fileInput.value = '';
+      updateSelection();
+    });
+    dropZone.addEventListener('dragenter', (event) => {
+      event.preventDefault();
+      dragDepth++;
+      dropZone.classList.add('is-dragging');
+    });
+    dropZone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+    });
+    dropZone.addEventListener('dragleave', (event) => {
+      event.preventDefault();
+      if (--dragDepth <= 0) {
+        dragDepth = 0;
+        dropZone.classList.remove('is-dragging');
+      }
+    });
+    dropZone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      dragDepth = 0;
+      dropZone.classList.remove('is-dragging');
+      const files = event.dataTransfer?.files;
+      if (files?.length && validateFiles(files)) {
+        fileInput.files = files;
+        updateSelection();
+      }
+    });
+    removeFile.addEventListener('click', () => {
+      fileInput.value = '';
+      validateFiles(null);
+      updateSelection();
+      fileInput.focus();
+    });
+    form?.addEventListener('reset', () => {
+      fileInput.value = '';
+      validateFiles(null);
+      updateSelection();
+    });
+  }
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const turnstileWidget = form?.querySelector<HTMLElement>('.cf-turnstile');
+  let turnstileToken = '';
+  let resettingTurnstile = false;
+  const turnstileEnabled = Boolean(turnstileSiteKey);
+  if (!turnstileEnabled) {
+    turnstileWidget?.parentElement?.setAttribute('hidden', '');
+    if (submitButton) submitButton.disabled = false;
+  } else if (!turnstileWidget) {
+    if (status) status.textContent = copy.unavailable;
+  } else {
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', () => {
+      const api = window.turnstile;
+      if (!api || !turnstileWidget) return;
+      api.render(turnstileWidget, {
+        sitekey: turnstileSiteKey,
+        action: 'rfq',
+        language: form?.dataset.locale === 'zh-cn' ? 'zh-CN' : 'en',
+        callback: (token: string) => {
+          if (resettingTurnstile) return;
+          turnstileToken = token;
+          if (submitButton && !submitted) submitButton.disabled = false;
+        },
+        'expired-callback': () => { turnstileToken = ''; if (submitButton) submitButton.disabled = true; },
+        'error-callback': () => { turnstileToken = ''; if (submitButton) submitButton.disabled = true; },
+      });
+    });
+    document.head.append(script);
+  }
+  let submitting = false;
+  let submitted = false;
+  const markFormChanged = () => {
+    if (!submitted || submitting) return;
+    submitted = false;
+    submitButton!.textContent = copy.submit;
+    status!.dataset.state = 'idle';
+    status!.textContent = copy.changed;
+    if (turnstileEnabled) {
+      turnstileToken = '';
+      submitButton!.disabled = true;
+      resettingTurnstile = true;
+      window.turnstile?.reset();
+      queueMicrotask(() => { resettingTurnstile = false; });
+    } else {
+      submitButton!.disabled = false;
+    }
+  };
+  form?.addEventListener('input', markFormChanged);
+  form?.addEventListener('change', markFormChanged);
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submitting || submitted || !submitButton || !status) return;
+    form.querySelectorAll('[data-rfq-error]').forEach(error => error.remove());
+    form.querySelectorAll('[data-rfq-invalid]').forEach(input => {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('data-rfq-invalid');
+      const ids = input.getAttribute('aria-describedby')?.split(' ').filter(id => !id.startsWith('rfq-error-'));
+      if (ids?.length) input.setAttribute('aria-describedby', ids.join(' '));
+      else input.removeAttribute('aria-describedby');
+    });
+    if (!form.reportValidity()) return;
+    let requestBody;
+    try {
+      syncAttributionFields(form);
+      requestBody = new FormData(form);
+      if (turnstileToken) requestBody.set('turnstileToken', turnstileToken);
+    } catch {
+      status.textContent = copy.unavailable;
+      status.dataset.state = 'error';
+      return;
+    }
+    submitting = true;
+    submitButton.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.dataset.state = 'pending';
+    status.textContent = copy.submitting;
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: requestBody, credentials: 'omit' });
+      const result = await response.json();
+      if (response.ok && result?.ok === true) {
+        submitted = true;
+        window.dataLayer?.push({
+          event: 'generate_lead',
+          lead_source: 'rfq_form',
+          livechat_event_id: '',
+          livechat_channel_id: '',
+        });
+        status.textContent = copy.success;
+        status.dataset.state = 'success';
+        submitButton.textContent = copy.submitted;
+      } else {
+        status.textContent = response.status === 413 ? (copy.request_too_large || copy.check_fields) : copy.check_fields;
+        status.dataset.state = 'error';
+        return;
+      }
+    } catch {
+      status.textContent = copy.failure;
+      status.dataset.state = 'error';
+    } finally {
+      turnstileToken = '';
+      window.turnstile?.reset();
+      submitting = false;
+      submitButton.disabled = submitted || (turnstileEnabled && !turnstileToken);
+      form.removeAttribute('aria-busy');
+    }
+  });
+</script>
+<style>
+  .rfq-optional{min-width:0;border:1px solid #d6dfea;border-radius:6px;background:#fff}
+  .rfq-optional summary{display:flex;align-items:center;gap:10px;padding:16px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;line-height:1.5}
+  .rfq-optional summary::-webkit-details-marker{display:none}
+  .rfq-optional summary svg{flex:none;color:var(--navy);transition:transform .2s}
+  .rfq-optional[open] summary svg{transform:rotate(90deg)}
+  .rfq-optional summary small{display:block;font-size:16px;font-weight:400;color:var(--muted);margin-top:3px}
+  .rfq-optional summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+  .optional-fields{padding:0 16px 18px;min-width:0}
+  .optional-fields>label{min-width:0}
+  .document-options{min-width:0;margin:0;padding:0;border:0}
+  .document-options legend{font-size:16px;font-weight:700;color:#344256;margin-bottom:10px;padding:0}
+  .document-choices{display:flex;flex-wrap:wrap;gap:12px 20px}
+  .document-choices label{flex-direction:row;align-items:center;gap:8px;font-size:16px;font-weight:400}
+  .document-choices input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--orange)}
+  .document-options p{margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.6}
+  @media(max-width:700px){.rfq-optional summary{padding:14px 12px}.optional-fields{padding:0 12px 16px}.document-choices{flex-direction:column;gap:10px}}
+
+  .rfq-form :global(.rfq-field-error){display:block;color:#ae3023;font-size:16px;font-weight:400;margin-top:5px}
+  .rfq-form :global([aria-invalid=true]){border-color:#ae3023}
+  .form-status[data-state=error]{color:#ae3023}
+  .form-status[data-state=success]{color:#267344}
+  .rfq-form>.button:disabled{opacity:.7;cursor:default;transform:none}
+  .enquiry-privacy{font-size:16px;color:var(--muted);margin:0}.enquiry-privacy a{text-decoration:underline;text-underline-offset:3px;color:#a74b19}.enquiry-privacy a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  .rfq-form :global(.consent){align-items:center!important}
+  .rfq-form :global(.consent input){margin:0 4px 0 0}
+  .file-upload{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .file-upload-label{font-size:16px;font-weight:700;color:#344256}
+  .file-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:195px;padding:28px 20px;border:2px dashed #cbd3dc;background:var(--soft);text-align:center;transition:border-color .2s,background-color .2s}
+  .file-drop:hover,.file-drop:focus-within,.file-drop.is-dragging{border-color:var(--orange);background:#fff5ed}
+  .file-drop:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+  .file-drop.has-file{border-color:var(--orange)}
+  .file-drop-icon{color:var(--orange);margin-bottom:4px;flex-shrink:0}
+  .file-drop-title{font-size:16px;font-weight:700;color:var(--ink)}
+  .file-drop-browse{font-size:16px;color:var(--muted)}
+  .file-drop-browse span{color:var(--orange2);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .file-upload .file-drop-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px}
+  .file-upload small{font-size:16px;color:var(--muted);line-height:1.6}
+  .file-confidentiality{display:flex;align-items:flex-start;gap:9px;margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+  .file-confidentiality svg{flex-shrink:0;margin-top:2px;color:var(--orange2)}
+  .file-confidentiality a{color:var(--orange2);text-decoration:underline;text-underline-offset:3px}
+  .file-confidentiality a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  .file-selection{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 15px;background:var(--soft);border:1px solid var(--line);font-size:16px}
+  .file-selection[hidden],.file-error[hidden]{display:none}
+  .file-selection>span{min-width:0;overflow-wrap:anywhere}
+  .file-remove{flex-shrink:0;border:0;background:transparent;color:var(--orange2);font:600 16px var(--font);cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:3px}
+  .file-remove:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .file-error{font-size:16px;color:#ae3023;margin:0}
+</style>

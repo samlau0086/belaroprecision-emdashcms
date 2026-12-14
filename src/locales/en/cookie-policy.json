@@ -1,0 +1,33 @@
+{
+  "content": {
+    "page": {
+      "legal_layout": {
+        "title_1": "Cookie Policy",
+        "description_1": "Information about browser storage, external website services, and the current use of analytics and advertising technologies on the Belaro Precision website."
+      },
+      "h2_1": "1. Cookies and similar technologies",
+      "p_1": "Cookies are small pieces of information stored by a browser. Similar technologies include local storage and session storage. These are distinct from ordinary requests used to load a page, font or image, which can still disclose technical information such as an IP address to a service provider.",
+      "h2_2": "2. Current website functionality",
+      "p_2": "The enquiry form saves the basic contact details you enter (name, business email, company, country or region, and phone / WhatsApp calling code and number) in this browser's local storage so they can be restored on another page. The saved values remain on this device until the browser site data is cleared or replaced by later form input; project descriptions, consent choices and drawings are not stored there. The form sends information to our form service only when you submit it. If browser storage is unavailable, the form still works without cross-page prefill. Optional advertising attribution storage is described below.",
+      "p_3": "After a comment is submitted, its name and email are saved in this browser's local storage for future comments. The comment text is not stored there. You can remove these details by clearing this website's browser data; commenting still works if browser storage is unavailable.",
+      "p_4": "The live chat script from wsdesk.geekmt.com loads on each page. It uses this website’s local storage for a visitor session identifier, conversation status, read status and pending messages so the conversation can continue across pages and pending messages can be retried. These entries use a relaydesk.livechat prefix. The browser contacts the chat service when the script loads, even before you open the chat. Clearing this storage may prevent you from resuming an earlier conversation; it does not delete messages already sent to us.",
+      "p_5": "Hosting and security services may process technical request information and may use necessary security technologies depending on their configuration. When enabled on the enquiry and comment forms, Cloudflare Turnstile processes browser signals to help detect automated abuse. Its behaviour may vary with the security configuration. See",
+      "a_1": "Cloudflare’s Privacy Policy",
+      "h2_3": "3. Fonts and images",
+      "p_6": "Page images are served from this website. Google Fonts are loaded from external servers, which causes your browser to contact Google; an external font request is not itself evidence of an advertising cookie. For more information, see",
+      "a_2": "Google’s Privacy Policy",
+      "h2_4": "4. Analytics and advertising",
+      "p_7": "When a page address contains a valid Google Ads click identifier, we ask before saving it. If you allow this, belaro.ad-attribution in local storage holds the available gclid, gbraid or wbraid identifiers and a capture timestamp for up to 30 days, and these identifiers accompany your next enquiry. A new advertising click replaces the earlier record; ordinary visits do not extend its expiry. Expired records are removed on the next website visit or enquiry submission.",
+      "p_8": "belaro.ad-attribution-consent remembers your allow or decline choice for up to 180 days. Use Advertising preferences in the footer to change it. Declining or withdrawing clears the browser attribution record and prevents these identifiers from accompanying future enquiries. Already submitted enquiries are not deleted. If browser storage is unavailable, the form still works without these identifiers.",
+      "p_9": "When enabled, Google Tag Manager may load tags for analytics or advertising. The Advertising preferences control described here applies only to our click-identifier storage and its inclusion with an enquiry; it does not control Google Analytics, Google Ads tags, remarketing or live chat. Saving identifiers with an enquiry does not itself send a conversion to Google Ads.",
+      "h2_5": "5. Your browser controls",
+      "p_10": "You can use your browser’s privacy settings to inspect, block or delete cookies and site data. The steps depend on the browser. Blocking security features or external resources may affect live chat, the enquiry form or page appearance. Deleting browser data does not delete an enquiry already sent to us.",
+      "h2_6": "6. Further information",
+      "p_11": "Read our",
+      "a_3": "Privacy Policy",
+      "p_12": "for enquiry data, technical files and information requests. If you have questions about a browser request or stored item associated with this website,",
+      "a_4": "contact us",
+      "p_13": "with the page and service involved."
+    }
+  }
+}

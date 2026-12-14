@@ -1,0 +1,116 @@
+{
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Secondary Processes for CNC Machined Parts",
+        "description_1": "Grinding, heat treatment, surface finishing and other secondary process support coordinated through Belaro Precision's Dongguan and Shenzhen supplier network."
+      },
+      "rfq_section": {
+        "description_1": "Include the material condition, required treatments, protected surfaces and final acceptance criteria."
+      }
+    },
+    "page_hero": {
+      "nav": {
+        "aria_label_1": "Breadcrumb"
+      },
+      "a_1": "Home",
+      "a_2": "Capabilities",
+      "span_1": "Secondary Processes",
+      "span_2": "SECONDARY PROCESS SUPPORT / DONGGUAN & SHENZHEN",
+      "h1_1": "Beyond machining.",
+      "em_1": "Coordinated around your part.",
+      "p_1": "Belaro Precision can coordinate grinding, heat treatment, surface finishing and other required secondary processes through the manufacturing ecosystems and supplier networks in Dongguan and Shenzhen.",
+      "a_3": "Discuss your requirements",
+      "a_4": "Explore processes",
+      "process_image": {
+        "alt_1": "Grinding, anodizing, coating, heat treatment, blasting and polishing process examples"
+      }
+    },
+    "section": {
+      "span_1": "ONE COORDINATED REQUIREMENT",
+      "h2_1": "Machining is often only",
+      "em_1": "one step in the route.",
+      "process_image": {
+        "alt_1": "Protected machined part beside a carton with a blank batch label",
+        "alt_2": "Metal bracket with blue protective plugs and yellow masking on a flat mounting face",
+        "alt_3": "Micrometer positioned across a short cylindrical boss on a supported housing"
+      },
+      "p_1": "A finished component may need additional processing before it is ready for assembly or service.",
+      "p_2": "Based in Shenzhen, we draw on the manufacturing ecosystems and supplier networks in Dongguan and Shenzhen. This enables flexible support beyond CNC machining while keeping the drawing, process requirements and commercial scope aligned around one part.",
+      "p_3": "Secondary processes are reviewed and coordinated per project. Specific suppliers, process standards, certificates, inspection methods and lead times are confirmed during quotation rather than assumed from this page.",
+      "span_2": "OTHER SECONDARY PROCESSES",
+      "h2_2": "Share the complete drawing,",
+      "em_2": "not just the machining model.",
+      "p_4": "Other post-machining operations may also be reviewed through the local manufacturing network. Availability is not presented as a fixed catalogue because the appropriate supplier and route depend on the part, material, specification, quantity and quality requirements.",
+      "p_5": "Include every required process in your RFQ. Belaro Precision will clarify what can be coordinated, what documentation is available and which responsibilities form part of the quotation.",
+      "a_1": "Explore machined part families",
+      "section_heading": {
+        "eyebrow_1": "RFQ CHECKLIST",
+        "title_1": "Define the final part condition",
+        "text_1": "Clear requirements help determine the process route and the checks needed after each operation.",
+        "eyebrow_2": "BEFORE YOU ENQUIRE",
+        "title_2": "Secondary process questions"
+      },
+      "dt_1": "Material & starting condition",
+      "dd_1": "Exact grade, temper or condition, plus any material documentation required.",
+      "dt_2": "Process specification",
+      "dd_2": "The named treatment, finish or standard, including hardness, coating or surface requirements where applicable.",
+      "dt_3": "Final dimensions",
+      "dd_3": "Dimensions and tolerances that apply after grinding, heat treatment or surface finishing.",
+      "dt_4": "Quantity & delivery",
+      "dd_4": "Batch quantity, repeat demand and target delivery so the complete route can be reviewed.",
+      "dt_5": "Protected areas",
+      "p_6": "Masking, threads, sealing faces, electrical contact areas or surfaces that must remain untreated.",
+      "dt_6": "Inspection & records",
+      "p_7": "Critical checks, hardness or finish evidence, certificates and reporting expectations.",
+      "summary_1": "Are all secondary processes completed in-house?",
+      "p_8": "No. Belaro Precision's core offering is CNC machining. Grinding, heat treatment, surface finishing and other secondary processes may be coordinated through suitable suppliers in the Dongguan and Shenzhen manufacturing network, with scope confirmed per project.",
+      "summary_2": "Can you manage machining and finishing as one requirement?",
+      "p_9": "Yes, the complete process route can be reviewed from one drawing and RFQ. The quotation will clarify the included operations, specifications, inspection and delivery scope.",
+      "summary_3": "What information should I add to the drawing?",
+      "p_10": "State the process specification, final dimensions, surface or hardness requirements, masking areas, acceptance criteria and any documents needed with the order.",
+      "summary_4": "Can you provide certificates or test records?",
+      "p_11": "List the exact records required in your enquiry. Availability and format depend on the selected process, supplier and agreed project scope."
+    },
+    "processes": {
+      "section_heading": {
+        "eyebrow_1": "PROCESS OPTIONS",
+        "title_1": "Support for the route your drawing requires",
+        "text_1": "The exact route depends on material, geometry, dimensional requirements and the applicable process specification."
+      },
+      "process_image": {
+        "alt_1": "Stepped shaft with contrasting journal and shoulder textures on a V-shaped support",
+        "alt_2": "Metal shafts and sleeves spaced in a process tray near a furnace",
+        "alt_3": "Dark housing with exposed metallic bores and mating faces and yellow masking"
+      },
+      "span_1": "01 / PROCESS",
+      "h3_1": "Grinding",
+      "p_1": "Grinding requirements can be coordinated where a drawing calls for an additional finishing step after machining.",
+      "li_1": "Identify the surfaces to be ground",
+      "li_2": "State the final dimensions and tolerances",
+      "li_3": "Define surface finish and datum requirements",
+      "li_4": "Confirm inspection after grinding",
+      "span_2": "02 / PROCESS",
+      "h3_2": "Heat Treatment",
+      "p_2": "Heat treatment can be reviewed against the specified material condition, hardness requirement and applicable standard.",
+      "li_5": "Provide the material grade and condition",
+      "li_6": "State the treatment and hardness requirement",
+      "li_7": "Identify distortion-sensitive features",
+      "li_8": "List any required records or test evidence",
+      "span_3": "03 / PROCESS",
+      "h3_3": "Surface Finishing",
+      "p_3": "Surface finishing is coordinated according to the drawing callout and the functional or cosmetic needs of the component.",
+      "li_9": "Provide the finish or coating specification",
+      "li_10": "Mark masking and contact areas",
+      "li_11": "Identify dimensions affected by coating thickness",
+      "li_12": "Define appearance or acceptance criteria"
+    },
+    "cta_section": {
+      "span_1": "COMPLETE PROCESS REQUIREMENT",
+      "h2_1": "Let’s review the route",
+      "em_1": "for your finished part.",
+      "p_1": "Send the drawing, process specifications, quantity and requested records for a project-specific review.",
+      "a_1": "Request a Quote"
+    }
+  }
+}

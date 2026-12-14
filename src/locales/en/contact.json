@@ -1,0 +1,63 @@
+{
+  "data": {
+    "contact_details": {
+      "0": {
+        "label": {
+          "label_1": "COMPANY"
+        }
+      },
+      "1": {
+        "label": {
+          "label_1": "Shenzhen Office"
+        }
+      },
+      "2": {
+        "label": {
+          "label_1": "Dongguan CNC Factory"
+        }
+      },
+      "3": {
+        "label": {
+          "label_1": "EMAIL"
+        }
+      },
+      "4": {
+        "label": {
+          "label_1": "WHATSAPP"
+        }
+      },
+      "5": {
+        "label": {
+          "label_1": "WHAT TO PREPARE"
+        },
+        "text": {
+          "text_1": "2D drawing, 3D CAD file, material specification, quantity and critical requirements."
+        }
+      }
+    }
+  },
+  "content": {
+    "page": {
+      "base_layout": {
+        "title_1": "Request a CNC Machining Quote",
+        "description_1": "Submit your CNC machining drawings, material, quantity and project requirements to Belaro Precision for review."
+      }
+    },
+    "page_hero": {
+      "span_1": "REQUEST FOR QUOTATION",
+      "h1_1": "Tell us about",
+      "em_1": "your project.",
+      "p_1": "Share your drawing and key requirements. The more detail you provide, the more effectively we can review your enquiry."
+    },
+    "section": {
+      "span_1": "START AN ENQUIRY",
+      "h2_1": "Let’s review your",
+      "em_1": "machining needs.",
+      "p_1": "Use the form to tell us what you need manufactured. We may follow up to clarify dimensions, tolerances or material. We will provide an estimated lead time after reviewing your requirements.",
+      "process_image": {
+        "alt_1": "Technical and commercial review of a machining drawing and CAD model"
+      },
+      "div_1": "Your drawings may contain confidential technical information. Avoid uploading sensitive files until suitable confidentiality arrangements have been agreed."
+    }
+  }
+}
