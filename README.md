@@ -320,7 +320,7 @@ npm run preview
 4. 配置通知收件人和邮件 provider，以测试询盘验证保存和真实邮件投递。
 5. 同步实际数据并检查文章、媒体、多语言关联和隐私政策；仅部署代码不会迁移数据库。
 
-Google 标签使用可选的 `PUBLIC_GTM_ID`；广告归因经同意后保存 `gclid`、`gbraid`、`wbraid` 并随询盘提交 EmDash。标签上线前需审核同意管理和政策，不向分析服务发送询盘内容或图纸。
+Google 服务使用 `@moorage/plugin-analytics` 0.4.4 与本地 `belaro-google-services` 原生插件，在 EmDash 后台配置 GA4、GTM、Google Ads 和 Search Console 验证。统计标签受分类 Cookie 同意控制（上线前在 Banner 选择 Everyone）；RFQ 后台成功保存才发送询盘转化，广告归因仅在 Marketing 获准后保存并提交。未填写 Google ID 时不加载标签；真实账户验证和线上统计尚需配置与验收。旧 GTM 构建参数已从 Docker 和部署工作流移除。完整步骤、去重选择和测试命令见 [Google 服务接入](docs/GOOGLE-SERVICES.md)。
 
 ## 7. 环境变量、配置与外部服务
 
@@ -336,7 +336,7 @@ Google 标签使用可选的 `PUBLIC_GTM_ID`；广告归因经同意后保存 `g
 | `PUBLIC_TURNSTILE_SITE_KEY` | 可选的公开 Turnstile Site Key |
 | `BELARO_TURNSTILE_SECRET_KEY`、`BELARO_TURNSTILE_HOSTNAME` | RFQ 服务端验证，配置 Secret 时需配对 hostname |
 | `EMDASH_TURNSTILE_SECRET_KEY` | 评论服务端 Turnstile 验证 |
-| `PUBLIC_GTM_ID` | 可选 GTM 容器标识 |
+| `PUBLIC_GTM_ID` | 已停用；GTM 容器标识改在 EmDash 的 Analytics & Cookies 配置 |
 | `PUBLIC_LIVECHAT_ENABLED`、`PUBLIC_LIVECHAT_SCRIPT_URL`、`PUBLIC_LIVECHAT_CHANNEL_ID` | 客服加载与频道配置 |
 | `BELARO_IMAGE`、`HTTP_BIND_ADDRESS`、`HTTP_PORT` | Docker Compose 镜像与宿主机监听 |
 
@@ -401,7 +401,7 @@ About 和 Quality 复用 `MediaGallery.astro`，桌面双列、手机单列；�
 
 About 页面位于 `src/pages/about/index.astro`，以海外 OEM 按图加工需求为主线，展示 3 轴与联动五轴铣削、车削、小批量及重复订单定位，复用 `SecondaryProcessSupport.astro` 说明东莞及深圳供应商网络支持。合作流程和质量内容用于介绍评审方式；未添加未经确认的成立年份、设备数量、认证或客户案例。页面提供能力、行业、质量和 RFQ 入口，未新增依赖、后端字段或环境变量。
 
-政策页共用 `src/layouts/LegalLayout.astro`，正文在 `src/pages/privacy-policy/`、`cookie-policy/`、`terms-of-use/` 维护；日期需随实际内容变化更新。Cookie 页按当前源码披露未接入 GA4、GTM、Google Ads 标签，未添加无实际控制作用的 Cookie 弹窗。未来接入统计、广告、托管注入脚本或新服务时，必须重新核查请求与存储、更新政策，并按投放地区实现真实的同意、撤回和标签控制机制；询价联系同意不等于广告个性化同意。本次没有新增依赖、配置变量或后端字段。
+政策页共用 `src/layouts/LegalLayout.astro`，公开正文由 EmDash 网站区块覆盖源码初始内容；日期需随实际内容变化更新。已安装 GA4、GTM、Google Ads 统计及分类 Cookie 同意插件，但未替用户启用真实标签。填写 ID 前，必须在 EmDash 后台同步审核已发布 Cookie / Privacy Policy，披露实际工具、Cookie、期限与撤回入口。询价联系同意不等于 Analytics 或 Marketing 同意，统计插件不控制独立 LiveChat 等其他外部服务。操作步骤见 [Google 服务接入](docs/GOOGLE-SERVICES.md)。
 
 企业信息统一在 `src/config.ts` 的 `site.legalName`、`site.legalNameZh`、`site.location` 维护。Belaro Precision 保留为网站品牌，英文运营主体名称用于 About、Contact、隐私政策和使用条款，公共页脚不再展示运营主体说明；地址 `Shajing, Bao'an District, Shenzhen, Guangdong, China` 通过共享配置用于相关页面和页脚；中文法定名称仅在 Terms of Use 正文显示，不在全站页脚或其他页面展示。WhatsApp 显示号码及直达链接分别由 `site.whatsapp` 和 `site.whatsappUrl` 维护，并显示于 Contact 页面及公共页脚；该渠道不等同于 `site.phone` 普通联系电话。公司所在地与东莞及深圳供应商网络分开表述；未提供的街道地址不作补写。本次未新增环境变量、依赖或后端字段。
 

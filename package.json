@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/node": "^10.1.4",
     "@astrojs/react": "^6.0.6",
+    "@moorage/plugin-analytics": "0.4.4",
     "astro": "^6.4.8",
     "emdash": "1.7.1",
     "emdash-resend-email": "0.1.0",

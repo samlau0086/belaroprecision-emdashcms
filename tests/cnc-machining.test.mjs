@@ -61,11 +61,15 @@ test('CNC 综合加工落地页：SEO、询价路径、广告偏好、图片、�
     assert.equal(await contactLabels.locator('svg[aria-hidden="true"][focusable="false"]').count(), 3);
 
     // 广告访问不应在同意前保存点击标识；页内询价不改变来源参数。
-    await page.locator('[data-ad-preferences]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('[name="gclid"]').inputValue(), '');
     assert.equal(await page.evaluate(() => localStorage.getItem('belaro.ad-attribution')), null);
-    await page.locator('[data-ad-allow]').click();
-    await page.waitForFunction(() => document.querySelector('[name="gclid"]').value === 'Machining_Test_Click');
+    const configuredAnalytics = await page.locator('#belaro-google-tools').count() > 0;
+    if (configuredAnalytics) {
+      await page.locator('#cookie-consent [data-k="a"]').first().click();
+      await page.waitForFunction(() => document.querySelector('[name="gclid"]').value === 'Machining_Test_Click');
+    } else {
+      assert.equal(await page.locator('[data-ad-preferences-open]').isHidden(), true);
+    }
     await page.locator('.machining-hero a[href="#rfq-form"]').click();
     assert.equal(new URL(page.url()).hash, '#rfq-form');
     assert.equal(new URL(page.url()).searchParams.get('gclid'), 'Machining_Test_Click');
@@ -75,8 +79,10 @@ test('CNC 综合加工落地页：SEO、询价路径、广告偏好、图片、�
     assert.equal(await page.locator('#drawing-file').getAttribute('required'), null);
     assert.deepEqual(await page.locator('.rfq-form [required][name]').evaluateAll(nodes => nodes.map(node => node.name).sort()), ['company', 'consent', 'country', 'email', 'name']);
     assert.equal(await page.evaluate(() => window.dataLayer.filter(item => item.event === 'generate_lead').length), 0);
-    await page.locator('[data-ad-preferences-open]').click();
-    await page.locator('[data-ad-deny]').click();
+    if (configuredAnalytics) {
+      await page.locator('[data-ad-preferences-open]').click();
+      await page.locator('#cookie-consent dialog [data-k="r"]').click();
+    }
     await page.waitForFunction(() => document.querySelector('[name="gclid"]').value === '');
     await page.goto(`${base}${pathname}`);
     // 模拟图片未携带页面作用域标记，仍应等比显示并维持背景层。

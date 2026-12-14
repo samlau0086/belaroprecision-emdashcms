@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import 'flag-icons/css/flag-icons.min.css';
-import { googleTagManagerId, site } from '../config';
+import { site } from '../config';
+import CmsPluginHead from '../components/CmsPluginHead.astro';
 import BackToTop from '../components/BackToTop.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import LiveChat from '../components/LiveChat.astro';
@@ -46,11 +47,7 @@ if (Object.keys(cmsBindings).length && !noindex) {
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#101f35" />
     <script is:inline>window.dataLayer = window.dataLayer || [];</script>
-    {googleTagManagerId && <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    </script>}
-    {googleTagManagerId && <script async src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(googleTagManagerId)}`}></script>}
+    <CmsPluginHead title={pageTitle} description={description} />
     <link rel="icon" href="/belaroprecision-favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/webp" href="/belaroprecision-logo-favicon.webp" sizes="444x444" />
     <link rel="apple-touch-icon" href="/belaroprecision-apple-touch-icon.png" sizes="180x180" />
@@ -59,7 +56,6 @@ if (Object.keys(cmsBindings).length && !noindex) {
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    {googleTagManagerId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(googleTagManagerId)}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <div data-cms-page style="display:contents"><Fragment set:html={pageHtml} /></div>
     <BackToTop />
     <WhatsAppFloat />

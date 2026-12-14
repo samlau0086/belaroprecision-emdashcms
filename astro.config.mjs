@@ -4,6 +4,8 @@ import react from '@astrojs/react';
 import emdash, { local } from 'emdash/astro';
 import { sqlite } from 'emdash/db';
 import resend from 'emdash-resend-email';
+import { analyticsPlugin } from '@moorage/plugin-analytics';
+import { googleSettingsSchema } from './src/plugins/google-services.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { buildMarkdown } from './scripts/agent-markdown.mjs';
@@ -109,6 +111,16 @@ export default defineConfig({
         baseUrl: '/_emdash/api/media/file',
       }),
       plugins: [resend, {
+        ...analyticsPlugin(),
+        entrypoint: fileURLToPath(new URL('./src/plugins/analytics.mjs', import.meta.url)).replaceAll('\\', '/'),
+      }, {
+        id: 'belaro-google-services',
+        displayName: 'Belaro Google 服务',
+        description: 'Search Console 站点验证与 RFQ Google Ads 转化配置。',
+        version: '1.0.0',
+        entrypoint: fileURLToPath(new URL('./src/plugins/google-services.mjs', import.meta.url)).replaceAll('\\', '/'),
+        settingsSchema: googleSettingsSchema,
+      }, {
         id: 'belaro-rfq',
         displayName: 'Belaro 询价表单',
         description: '接收 RFQ 表单并在 EmDash 中保存询盘及私有附件。',

@@ -15,7 +15,6 @@ export const site = {
   description: 'Precision CNC machining for OEM manufacturers. Drawing-based components for industrial machinery and automation applications.',
 };
 
-export const googleTagManagerId = (import.meta.env.PUBLIC_GTM_ID || '').trim();
 export const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '').trim();
 
 // 公开配置在构建时读取，修改平台变量后需重新构建部署。

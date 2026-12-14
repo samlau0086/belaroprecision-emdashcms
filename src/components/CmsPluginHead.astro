@@ -1,0 +1,13 @@
+---
+import { createPublicPageContext, getPageRuntime, renderFragments, renderPageMetadata, resolvePageMetadata } from 'emdash/page';
+const { title, description } = Astro.props;
+const page = createPublicPageContext({ Astro, kind: 'custom', title, description });
+const runtime = getPageRuntime(Astro.locals);
+// 只渲染插件贡献，保留现有页面与 Blog 自己维护的 SEO 元数据。
+const [metadata, fragments] = runtime ? await Promise.all([
+  runtime.collectPageMetadata(page),
+  runtime.collectPageFragments(page),
+]) : [[], []];
+---
+<Fragment set:html={renderPageMetadata(resolvePageMetadata(metadata))} />
+<Fragment set:html={renderFragments(fragments, 'head')} />

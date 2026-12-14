@@ -42,6 +42,9 @@ export function adsConsent(storage, now = Date.now()) {
 }
 
 export function savedAttribution(storage, now = Date.now()) {
+  // Cookie 面板尚未决定时不暴露旧归因，但保留记录，等待本次页面恢复有效同意。
+  if (typeof window !== 'undefined' && document.getElementById('belaro-google-tools')
+    && window.cookieConsent?.marketing !== true) return {};
   if (adsConsent(storage, now) !== true) {
     remove(storage, attributionKey);
     return {};

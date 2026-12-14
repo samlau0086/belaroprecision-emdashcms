@@ -295,12 +295,7 @@ const validDefaultProcess = formOptions.process.some(option => option.value === 
       const result = await response.json();
       if (response.ok && result?.ok === true) {
         submitted = true;
-        window.dataLayer?.push({
-          event: 'generate_lead',
-          lead_source: 'rfq_form',
-          livechat_event_id: '',
-          livechat_channel_id: '',
-        });
+          document.dispatchEvent(new CustomEvent('belaro:rfq-success'));
         status.textContent = copy.success;
         status.dataset.state = 'success';
         submitButton.textContent = copy.submitted;

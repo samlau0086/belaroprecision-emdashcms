@@ -1,59 +1,31 @@
----
-import { createPageI18n } from '../lib/page-i18n';
-const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
----
-<section class="ad-attribution" data-ad-preferences hidden aria-labelledby="ad-preferences-heading">
-  <div class="ad-attribution-copy">
-    <h2 id="ad-preferences-heading">{t('ad_attribution.content.ad_attribution.h2_1')}</h2>
-    <p>{t('ad_attribution.content.ad_attribution.p_1')} <a href={pageHref('/cookie-policy/')}>{t('ad_attribution.content.ad_attribution.a_1')}</a></p>
-  </div>
-  <div class="ad-attribution-actions">
-    <button type="button" class="button button-outline" data-ad-deny>{t('ad_attribution.content.ad_attribution.button_1')}</button>
-    <button type="button" class="button button-orange" data-ad-allow>{t('ad_attribution.content.ad_attribution.button_2')}</button>
-  </div>
-</section>
 <script>
-  import { adsConsent, browserAdStorage, captureAttribution, clickIdsFromSearch, consentKey, setAdsConsent, syncAttributionFields } from '../lib/ad-attribution.mjs';
+  import { browserAdStorage, consentKey, syncAttributionFields } from '../lib/ad-attribution.mjs';
+  import { reportGoogleLead, syncGoogleAttribution } from '../lib/google-events.mjs';
 
-  const panel = document.querySelector<HTMLElement>('[data-ad-preferences]');
   const opener = document.querySelector<HTMLButtonElement>('[data-ad-preferences-open]');
   const form = document.querySelector<HTMLFormElement>('#rfq-form');
-  let restoreFocus = false;
-  const refresh = () => {
-    const storage = browserAdStorage();
-    captureAttribution(storage, location.search);
-    syncAttributionFields(form);
-    if (panel) panel.hidden = !(adsConsent(storage) === null && Object.keys(clickIdsFromSearch(location.search)).length);
+  const hasAnalytics = Boolean(document.getElementById('belaro-google-tools'));
+  const readConfig = (id: string) => {
+    try { return JSON.parse(document.getElementById(id)?.textContent || '{}'); } catch { return {}; }
   };
+  const refresh = () => {
+    syncGoogleAttribution(window, browserAdStorage(), hasAnalytics);
+    syncAttributionFields(form);
+  };
+  document.addEventListener('cookie-consent:change', refresh);
+  document.addEventListener('belaro:rfq-success', () => {
+    reportGoogleLead(window, readConfig('belaro-google-tools'), readConfig('belaro-google-services').destination || '');
+  });
+  // 新同意系统不继承旧广告偏好，防止把广告授权当作 Analytics 授权。
   refresh();
   if (opener) {
-    opener.hidden = false;
-    opener.addEventListener('click', () => {
-      if (!panel) return;
-      panel.hidden = false;
-      restoreFocus = true;
-      panel.querySelector<HTMLButtonElement>('[data-ad-deny]')?.focus();
-    });
+    opener.hidden = !hasAnalytics;
+    opener.setAttribute('data-cookie-settings', '');
   }
-  const choose = (allowed: boolean) => {
-    setAdsConsent(browserAdStorage(), allowed, location.search);
-    syncAttributionFields(form);
-    if (panel) panel.hidden = true;
-    if (restoreFocus) opener?.focus();
-    restoreFocus = false;
-  };
-  panel?.querySelector('[data-ad-allow]')?.addEventListener('click', () => choose(true));
-  panel?.querySelector('[data-ad-deny]')?.addEventListener('click', () => choose(false));
-  // 其他标签页撤回同意时立即清空当前表单；不重新采集旧 URL 的标识。
+  // 跨标签页重新读取同意 Cookie；避免在 storage 回调里写入而相互循环。
   window.addEventListener('storage', event => {
     syncAttributionFields(form);
-    if (panel && (event.key === consentKey || event.key === null)) panel.hidden = true;
+    if (hasAnalytics && (event.key === consentKey || event.key === null) && event.oldValue !== event.newValue) location.reload();
   });
   window.addEventListener('pageshow', refresh);
 </script>
-<style>
-  .ad-attribution{position:fixed;inset:auto 0 0;z-index:120;background:#fff;border-top:2px solid var(--line);padding:20px 32px max(20px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:24px;box-shadow:0 -4px 20px #00000014;max-height:70dvh;overflow:auto}
-  .ad-attribution[hidden]{display:none}
-  .ad-attribution-copy{flex:1;min-width:0}.ad-attribution h2{font-size:18px;line-height:1.4;margin:0 0 6px}.ad-attribution p{font-size:16px;line-height:1.5;margin:0}.ad-attribution a{text-decoration:underline}.ad-attribution-actions{display:flex;gap:12px;flex-shrink:0}.ad-attribution-actions .button{min-width:100px;justify-content:center;font-size:16px}
-  @media(max-width:700px){.ad-attribution{padding:16px 20px max(16px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:14px}.ad-attribution-actions .button{flex:1}}
-</style>
