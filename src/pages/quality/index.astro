@@ -74,7 +74,7 @@ const topics = [
     {topics.map((topic, index) => <section class:list={['section', { 'section-soft': index % 2 === 1 }]} id={topic.id}><div class="container">
       <div class:list={['quality-topic-intro', { 'quality-topic-with-image': !!topicMedia[topic.id] }]}>
         <SectionHeading eyebrow={`0${index + 1} / ${topic.label.toUpperCase()}`} title={topic.title} text={topic.intro}/>
-        {topicMedia[topic.id] && <div class:list={['quality-topic-media', { 'requirements-media': topic.id === 'requirements' }]}><ProcessImage name={topicMedia[topic.id]!.name} alt={topicMedia[topic.id]!.alt} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) 45vw, 550px" /></div>}
+        {topicMedia[topic.id] && <div class:list={['quality-topic-media', { 'requirements-media': topic.id === 'requirements' }]}><ProcessImage loading={index === 0 ? 'eager' : 'lazy'} name={topicMedia[topic.id]!.name} alt={topicMedia[topic.id]!.alt} sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) 45vw, 550px" /></div>}
       </div>
       <div class="quality-cards">{topic.cards.map(([title, text]) => <article><h3>{title}</h3><p>{text}</p></article>)}</div>
       {topic.id === 'inspection' && <MediaGallery items={inspectionMedia} />}

@@ -60,7 +60,7 @@ const faqs = [
       <div class="container">
         <div class="section-intro"><span class="eyebrow">{t('content.section.span_1')}</span><h2 id="capabilities-title">{t('content.section.h2_1')}<br/>{t('content.section.h2_2')}</h2><p>{t('content.section.p_1')}</p></div>
         <div class="machining-processes">{processes.map(process => <article>
-          <Image src={images[process.image]} alt={process.alt} widths={[400, 640, 800]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1000px) 45vw, 370px" loading="lazy" decoding="async" />
+          <Image src={images[process.image]} alt={process.alt} widths={[400, 640, 800]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1000px) 45vw, 370px" loading="eager" decoding="async" />
           <div class="process-copy"><span class="process-label">{process.label}</span><h3>{process.title}</h3><p>{process.text}</p><a class="text-link" href={pageHref(process.href)}>{t('content.section.a_1')} {process.title} <span aria-hidden="true">&#8594;</span></a></div>
         </article>)}</div>
       </div>

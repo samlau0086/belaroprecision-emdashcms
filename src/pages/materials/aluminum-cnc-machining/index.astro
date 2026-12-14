@@ -78,7 +78,7 @@ const faqs = [
 
     <section class="section" id="capabilities" aria-labelledby="capabilities-title"><div class="container two-column">
       <div><span class="eyebrow">{t('content.capabilities.span_1')}</span><h2 id="capabilities-title">{t('content.capabilities.h2_1')}</h2><p>{t('content.capabilities.p_1')}</p><ul class="check-list"><li>{t('content.capabilities.li_1')}</li><li>{t('content.capabilities.li_2')}</li><li>{t('content.capabilities.li_3')}</li><li>{t('content.capabilities.li_4')}</li></ul><a class="text-link" href={pageHref('/services/cnc-machining/')}>{t('content.capabilities.a_1')} <span aria-hidden="true">&#8594;</span></a></div>
-      <figure class="section-visual"><Image src={capabilities} alt={t('content.capabilities.image.alt_1')} widths={[480, 800, 1200]} sizes="(max-width: 700px) calc(100vw - 36px), 45vw" loading="lazy" /></figure>
+      <figure class="section-visual"><Image src={capabilities} alt={t('content.capabilities.image.alt_1')} widths={[480, 800, 1200]} sizes="(max-width: 700px) calc(100vw - 36px), 45vw" loading="eager" fetchpriority="high" /></figure>
     </div></section>
 
     <section class="section section-soft" id="aluminum-grades" aria-labelledby="grades-title"><div class="container">

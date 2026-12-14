@@ -38,7 +38,7 @@ const breadcrumbCategory = articleBreadcrumbCategory(post?.categories?.nodes);
       </header>
       <div class="article-shell article-body">
         <BlogTableOfContents locale={locale}>
-          <div class="article-featured" {...(post?.edit.featured_image)}>{image && <Image image={image} />}</div>
+          <div class="article-featured" {...(post?.edit.featured_image)}>{image && <Image image={image} priority />}</div>
           <div class="article-content" data-article-content {...(post?.edit.content)}>
             {Array.isArray(blocks) && blocks.length > 0 ? <PortableText value={blocks} /> : null}
           </div>

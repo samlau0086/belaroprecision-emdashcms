@@ -36,7 +36,7 @@ const heroIllustration = illustrations.hero;
     <nav class="section-index" aria-label={t('material_page.page_sections')}><div class="container">{material.sections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}<a href="#faq">{t('material_page.faq')}</a><a href="#rfq-form">{t('material_page.request_quote')}</a></div></nav>
     {material.sections.map((section, index) => <section class:list={['section', { 'section-soft': index % 2 === 1 }]} id={section.id} aria-labelledby={`${section.id}-title`}><div class="container">
       <div class:list={['section-intro', { 'illustrated-intro': illustrations[section.id] }]} ><div class="section-heading"><span class="eyebrow">{String(index + 1).padStart(2, '0')} / {material.name}</span><h2 id={`${section.id}-title`}>{section.title}</h2><p>{section.intro}</p></div>
-        {illustrations[section.id] && <figure class="material-illustration"><Image src={illustrations[section.id].src} alt={illustrations[section.id].alt} widths={[480, 800, 1160, 1448]} sizes="(max-width: 700px) calc(100vw - 36px), 550px" loading="lazy" decoding="async" /></figure>}
+        {illustrations[section.id] && <figure class="material-illustration"><Image src={illustrations[section.id].src} alt={illustrations[section.id].alt} widths={[480, 800, 1160, 1448]} sizes="(max-width: 700px) calc(100vw - 36px), 550px" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" /></figure>}
       </div>
       <div class="review-list">{section.items.map(([title, text], itemIndex) => {
         const sourceTitle = sourceMaterial.sections[index]?.items[itemIndex]?.[0] ?? title;
