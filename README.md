@@ -83,7 +83,7 @@ EmDash 提供站点内容管理后台、SSR 集成和 SQLite 数据库；业务�
 └── node_modules/             # 本地依赖，Git 忽略
 ```
 
-`.github/workflows/deploy.yml`、`Dockerfile`、`compose.yaml` 与 `deploy/` 提供通过 GitHub Actions 部署 Node SSR Docker 容器的流程。VPS 细节见 [部署指南](docs/DEPLOYMENT.md)，EmDash 内容编辑和运行见 [迁移文档](docs/EMDASH-MIGRATION.md)。旧静态 Pages 发布工具已移除。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
+目标部署平台为 Cloudflare，当前项目仍为 Node SSR、本地 SQLite 与文件存储，尚未完成 Workers、D1、R2 适配。按要求已移除 GitHub Actions 自动发布与专用部署脚本；当前没有自动部署入口。`Dockerfile` 与 `compose.yaml` 仅保留为手动 Node 容器运行工具，不用于自动发布。现状与后续适配条件见 [部署说明](docs/DEPLOYMENT.md)，EmDash 内容编辑和运行见 [迁移文档](docs/EMDASH-MIGRATION.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
 
 Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-env.d.ts`、合并种子 `seed/site.json` 与 `seed/rfq.json`、运行数据、迁移和翻译备份、SQLite 文件及其 WAL/SHM 文件、根目录 `.tmp*` 临时产物、日志和测试报告。基础种子、网站区块种子及绑定、`.agents/` skills、`.mcp.json` 和 `.env.example` 继续版本管理。忽略规则不会自动移除已暂存文件；清理索引时仅移除生成文件的跟踪，保留本机文件及其他暂存内容。
 
@@ -93,7 +93,7 @@ Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-
 
 网站品牌名称统一使用 **Belaro Precision**，不得简称为 Belaro；全大写场景使用 **BELARO PRECISION**。该约定适用于页面正文、导航链接、栏目标题、SEO 描述、无障碍文案及装饰水印；页头和页脚可保留上下两行组成的完整品牌标志。域名、邮箱、资源路径、接口名称和已有浏览器存储键保持原值，不属于品牌展示简称。Blog 文章内容由 EmDash 后台维护，发布时也应遵循此命名约定。构建后执行 `node --test tests/brand-name.test.mjs`，检查源码和所有 HTML 页面的品牌展示。
 
-页眉和页脚品牌图标统一使用 `public/belaroprecision-logo.webp`，桌面端以 80×56px、700px 及以下以 64×48px 显示；使用 `object-fit: cover` 等比放大并裁去原图上下留白，保留完整图案和右侧 BELARO / PRECISION 文字。页脚图标使用白底承托，以保持深色背景下的辨识度。
+页眉和页脚品牌图标统一使用 `src/assets/images/belaroprecision-logo.webp`，通过 Astro `Image` 输出优化资源；桌面端以 80×56px、700px 及以下以 64×48px 显示，使用 `object-fit: cover` 等比放大并裁去原图上下留白，保留完整图案和右侧 BELARO / PRECISION 文字。页脚图标使用白底承托，以保持深色背景下的辨识度。
 
 | 路由 | 当前实现 |
 | --- | --- |
@@ -415,13 +415,13 @@ Google 官方参考（上线前核对当前要求）：[数据收集和使用政
 
 全站公共布局通过 `src/components/LiveChat.astro` 异步加载客服脚本，使用 `is:inline` 保留原始外部地址和 `data-channel`，不参与 Astro 脚本打包。`src/config.ts` 读取第 7.1 节的三个 `PUBLIC_LIVECHAT_*` 构建变量，`src/lib/livechat-config.mjs` 统一处理默认值及校验，不新增依赖。变量未设置或仅含空白时保留当前已启用客服；删除变量不会停用，必须明确设置 `PUBLIC_LIVECHAT_ENABLED=false`，此时不加载脚本并忽略地址及频道校验。
 
-后续更换同一 `script src + data-channel` 协议的客服，只需修改脚本地址及 UUID 频道变量后重新构建发布，无需改源码。本地使用 `.env`；VPS 发布使用 GitHub `production` Environment 或仓库 Variables；Cloudflare Pages 使用该项目的生产/预览构建变量，二者不会自动同步。具体操作见 [部署说明](docs/DEPLOYMENT.md#在线客服配置与更换)。静态页面不支持通过 VPS 容器或 Pages Functions 的运行时变量即时修改客服。更换完全不同的嵌入协议仍需改组件；更换服务商后必须人工复核隐私政策与 Cookie 文案中的域名和存储行为。
+后续更换同一 `script src + data-channel` 协议的客服，只需修改脚本地址及 UUID 频道变量后重新构建，无需改源码。本地使用 `.env`；手动容器构建需显式传入对应公开构建参数。具体操作见 [部署说明](docs/DEPLOYMENT.md#在线客服配置与更换)。客服配置在构建时注入，不能通过容器运行时变量即时修改。更换完全不同的嵌入协议仍需改组件；更换服务商后必须人工复核隐私政策与 Cookie 文案中的域名和存储行为。
 
 客服启用时返回顶部按钮距离底部 104px，为右下角收起的聊天入口留出空间；停用后恢复原位置。隐私政策和 Cookie 说明已补充客服请求、会话及待发消息本地存储披露。当前脚本在页面加载时直接执行，不提供客服同意或撤回控制；上线前须按目标地区及实际服务配置确认同意要求，如需事先同意应先停用并实现真实控制。不要将客服脚本的存储行为视为 GA4 或广告追踪，也不要承诺未验证的数据位置或保留期限。
 
 验证命令：先运行 `npm run build`，再执行 `node --test tests/livechat.test.mjs tests/site-navigation.test.mjs tests/legal-pages.test.mjs`。自动化回归使用本地产物和模拟客服脚本，不发送真实聊天消息；生产渠道、跨域配置、客服收件和服务端保留策略仍需上线验收。
 
-配置单元及部署链检查：`node --test tests/livechat-config.test.mjs tests/deployment.test.mjs`。旧双平台静态构建矩阵已移除。
+配置单元及手动容器配置检查：`node --test tests/livechat-config.test.mjs tests/deployment-config.test.mjs`。旧自动发布工作流及其专用测试已移除。
 
 本次本地验证：`npm run build` 通过，生成 14 页；新增客服测试 3 项、公共导航 1 项、政策页 1 项和 RFQ 提交 2 项均通过，客服桌面与手机截图已复核。`git diff --check` 通过；项目未配置独立类型检查与 ESLint，未执行这两项。未部署或发送真实客服消息。
 
@@ -449,7 +449,7 @@ Production 补图与布局调整（2026 年 11 月 24 日）：Approve the order
 ```bash
 node --test tests/blog-utils.test.mjs tests/blog-checklist.test.mjs tests/blog-toc.test.mjs tests/comments.test.mjs
 node --test tests/rfq-emdash.test.mjs tests/rfq-contact-storage.test.mjs tests/resend-email.test.mjs tests/ad-attribution.test.mjs
-node --test tests/deployment.test.mjs tests/cms-page-content.test.mjs
+node --test tests/deployment-config.test.mjs tests/cms-page-content.test.mjs
 npm run build
 ```
 
@@ -469,9 +469,9 @@ npm run build
 node ./dist/server/entry.mjs
 ```
 
-当前应用为 Node standalone SSR，默认生产端口 3000；Docker Compose 默认映射至宿主机 `127.0.0.1:8080`。GitHub Actions 构建镜像、验证健康与页面后通过 SSH 发布 VPS。发布不再要求旧后台地址或 PHP 插件。
+当前应用为 Node standalone SSR，默认端口 3000；手动 Docker Compose 默认映射至宿主机 `127.0.0.1:8080`。目标部署平台是 Cloudflare，但当前尚未完成对应适配；GitHub Actions 自动发布和专用远程部署脚本已移除。推送代码不会由本仓库工作流触发部署。
 
-生产需持久化 EmDash 数据库、媒体和私有附件。自动发布尚未安全注入 EmDash 加密密钥及通知收件人，必须由部署环境提供，不能把本机配置当作生产已生效。详见 [部署指南](docs/DEPLOYMENT.md)。
+Cloudflare 上线需要适配 Workers、D1、R2 和 RFQ 私有附件存储，并迁移现有内容、媒体及原加密密钥。当前本机数据和功能保持原有 Node 运行方式，不能把已有 `dist/` 当成静态 Pages 站点上传后视为完整上线。适配条件、手动运行与数据保护说明见 [部署指南](docs/DEPLOYMENT.md)。
 
 旧静态 Pages 和 Nginx 发布文件已移除；HTML 正文转换工具继续保留，当前 SSR 不以旧静态 Markdown 测试作为发布门槛，见 [Agent 内容说明](docs/AGENT-MARKDOWN.md)。
 

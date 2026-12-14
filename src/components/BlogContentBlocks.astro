@@ -1,5 +1,6 @@
 ---
 import { sanitizeBlogHtml } from '../lib/blog-html.mjs';
+import { Image } from 'emdash/ui';
 import FixedBackground from './FixedBackground.astro';
 import BlogHero from './BlogHero.astro';
 
@@ -22,6 +23,13 @@ for (const block of blocks) {
   const type = block?.__typename;
   const image = block?.image?.node;
   const imageUrl = safeUrl(image?.sourceUrl, true);
+  const imageValue = imageUrl ? {
+    id: String(image.id || imageUrl),
+    src: imageUrl,
+    alt: image.altText || '',
+    width: image.mediaDetails?.width || image.width,
+    height: image.mediaDetails?.height || image.height,
+  } : undefined;
   const linkUrl = safeUrl(block?.link?.url);
   const headingLevel = option(block?.level) === 'h3' ? 'h3' : 'h2';
   const Heading = headingLevel;
@@ -35,13 +43,13 @@ for (const block of blocks) {
       {type === 'ArticleContentContentBlocksHeadingLayout' && <Heading class:list={['article-block', widthClass]}>{block.text}</Heading>}
       {type === 'ArticleContentContentBlocksImageLayout' && imageUrl && (
         <figure class:list={['article-image', { wide: option(block.width) === 'wide', 'article-image--full-width': option(block.width) === 'full_width' }]}>
-          <img src={imageUrl} alt={image?.altText || ''} loading="lazy" />
+          <Image image={imageValue} loading="lazy" decoding="async" />
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       )}
       {type === 'ArticleContentContentBlocksMediaTextLayout' && (
         <section class:list={['media-text', 'article-block', widthClass, { reverse: option(block.imagePosition) === 'right' }]}>
-          {imageUrl && <img src={imageUrl} alt={image?.altText || ''} loading="lazy" />}
+          {imageValue && <Image image={imageValue} loading="lazy" decoding="async" />}
           <div>{block.heading && <h2>{block.heading}</h2>}<div set:html={sanitizeBlogHtml(block.content)} /></div>
         </section>
       )}

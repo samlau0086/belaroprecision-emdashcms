@@ -118,7 +118,7 @@ npx emdash seed seed/rfq.json --database ./data/emdash.db --uploads-dir ./data/u
 5. 打开 Settings → Email，在提供商下拉框中选择 `resend` 并保存，使用 Send test email 发往自己的邮箱完成真实投递验证。仅填写插件设置不会自动替换当前 SMTP 或 console 提供商。
 6. 在运行环境中设置 `BELARO_RFQ_NOTIFICATION_TO=接收询盘的邮箱` 并重启服务。RFQ 通知和 EmDash 系统邮件共用选中的提供商；RFQ 的 Reply-To 保持为客户邮箱，发件人使用上述 Resend 配置。
 
-本机 `.env` 的变量由开发服务加载。Docker Compose 已透传 `EMDASH_ENCRYPTION_KEY` 和 `BELARO_RFQ_NOTIFICATION_TO`；在部署主机实际供 Compose 读取的环境文件或受限运行环境中设置它们，再重新创建服务。GitHub 自动发布目前会生成独立的环境文件，尚未自动注入这些私密变量，不能把本机 `.env` 配置视作生产已生效。
+本机 `.env` 的变量由开发服务加载。手动 Docker Compose 已透传 `EMDASH_ENCRYPTION_KEY` 和 `BELARO_RFQ_NOTIFICATION_TO`；在实际供 Compose 读取的环境文件或受限运行环境中设置它们，再重新创建服务。当前自动部署已移除，Cloudflare 适配尚未完成，不能把本机 `.env` 配置视作生产已生效。
 
 测试邮件提示 `Resend is not configured` 时检查插件设置；401/403 时检查 Key 权限和域名验证；429 时检查 Resend 配额。插件会向 EmDash 返回 API 错误，发送记录仅记录 Resend message ID 与来源。请求被接受不等于最终送达，需结合收件箱和 Resend 投递记录核验。不要使用 `emdash-console-email` 验收真实发信，它仅供开发调试。
 
@@ -143,7 +143,7 @@ npm run build
 
 ## 部署与密钥
 
-GitHub Actions 的 VPS 部署仍使用 Docker，但容器现在运行 Node SSR 服务的 3000 端口，不再运行 Nginx 静态站点。VPS 反向代理继续指向宿主机映射端口（默认 `127.0.0.1:8080`）。当前发布流程仅支持 Node SSR。
+目标部署平台为 Cloudflare。当前项目依赖 Node SSR、本地 SQLite、媒体目录和 RFQ 私有附件文件，尚未完成 Workers、D1 与 R2 适配。按要求已移除自动发布工作流和专用远程部署脚本；Docker 工具仅供手动 Node 容器运行。具体边界和适配条件见 [部署说明](DEPLOYMENT.md)。
 
 复制 `.env.example` 后设置站点地址、SQLite 地址和原有公开前端配置。`EMDASH_ENCRYPTION_KEY` 用于需要加密存储的插件凭证；生成命令为：
 
@@ -151,7 +151,7 @@ GitHub Actions 的 VPS 部署仍使用 Docker，但容器现在运行 Node SSR �
 npx emdash secrets generate
 ```
 
-生成的真实密钥只能放在受限的运行环境配置/Secret Store 中，不能提交到 Git、镜像或公开构建参数。更换该密钥可能导致已加密凭证无法解密，必须随数据库备份一并安全保存。部署脚本目前不会自动将 GitHub Secret 转存至 VPS；若启用需加密保存的插件配置，应先由运维人员在 VPS 配置并持久保管该密钥。
+生成的真实密钥只能放在受限的运行环境配置/Secret Store 中，不能提交到 Git、镜像或公开构建参数。更换该密钥可能导致已加密凭证无法解密，必须与数据库备份分开安全保存。后续迁移到 Cloudflare 时需使用原密钥和平台 Secret，不能重新生成密钥替代已有数据库依赖的值。
 
 ## Agent 工具
 

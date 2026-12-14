@@ -1,4 +1,6 @@
 ---
+import { Image } from 'emdash/ui';
+
 interface HeroLink { url?: string; title?: string; target?: string }
 interface Props {
   block: {
@@ -6,7 +8,7 @@ interface Props {
     heading?: string;
     text?: string;
     description?: string;
-    backgroundImage?: { node?: { sourceUrl?: string; altText?: string } };
+    backgroundImage?: { node?: { id?: string; sourceUrl?: string; altText?: string; width?: number; height?: number; mediaDetails?: { width?: number; height?: number } } };
     link?: HeroLink;
     secondaryLink?: HeroLink;
     minHeight?: number | string;
@@ -26,13 +28,21 @@ const safeUrl = (value: string | undefined, image = false) => {
 const height = Number(block.minHeight);
 const minHeight = Number.isFinite(height) && height >= 100 && height <= 2000 ? height : 560;
 const imageUrl = safeUrl(block.backgroundImage?.node?.sourceUrl, true);
+const backgroundImage = block.backgroundImage?.node;
+const imageValue = imageUrl ? {
+  id: String(backgroundImage?.id || imageUrl),
+  src: imageUrl,
+  alt: backgroundImage?.altText || '',
+  width: backgroundImage?.mediaDetails?.width || backgroundImage?.width,
+  height: backgroundImage?.mediaDetails?.height || backgroundImage?.height,
+} : undefined;
 const actions = [block.link, block.secondaryLink].map((link, index) => ({
   url: safeUrl(link?.url), title: link?.title?.trim(), newTab: link?.target === '_blank', secondary: index === 1,
 }));
 ---
 
 <section class:list={['blog-hero', { 'blog-hero--full-width': option(block.width) === 'full_width' }]} style={{ minHeight: `${minHeight}px` }}>
-  {imageUrl && <img class="blog-hero__background" src={imageUrl} alt="" aria-hidden="true" decoding="async" />}
+  {imageValue && <Image image={imageValue} class="blog-hero__background" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />}
   <div class="blog-hero__inner">
     <div class="blog-hero__content">
       {block.label && <p class="blog-hero__label">{block.label}</p>}

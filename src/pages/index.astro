@@ -9,6 +9,7 @@ import { localizeMachinedParts } from '../data/machined-parts';
 import { Image } from 'astro:assets';
 import { images } from '../data/images';
 import drawingReview from '../assets/images/pages/home/home-drawing-led-component-review.webp';
+import { machinedPartImages } from '../data/machined-part-images';
 import { createPageI18n } from '../lib/page-i18n';
 import { getEmDashEntry } from 'emdash';
 const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'home');
@@ -27,7 +28,7 @@ const representativeParts = [machinedParts[0], machinedParts[1], machinedParts[2
     <section id="procurement-fit" class="section procurement-section" data-home-module="procurement-fit">
       <div class="container">
         <SectionHeading eyebrow={t('content.procurement_fit.section_heading.eyebrow_1')} title={t('content.procurement_fit.section_heading.title_1')} text={t('content.procurement_fit.section_heading.text_1')} />
-        <div class="procurement-image"><Image src={drawingReview} alt={t('content.procurement_fit.image.alt_1')} widths={[480, 800, 1160, 1672]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1208px) calc(100vw - 48px), 1160px" loading="lazy" decoding="async" /></div>
+        <div class="procurement-image"><Image src={drawingReview} alt={t('content.procurement_fit.image.alt_1')} widths={[480, 800, 1160, 1672]} sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1208px) calc(100vw - 48px), 1160px" loading="eager" fetchpriority="high" decoding="async" /></div>
         <div class="requirement-grid">
           <article><b>01</b><h3>{t('content.procurement_fit.h3_1')}</h3><p>{t('content.procurement_fit.p_1')}</p></article>
           <article><b>02</b><h3>{t('content.procurement_fit.h3_2')}</h3><p>{t('content.procurement_fit.p_2')}</p></article>
@@ -71,7 +72,7 @@ const representativeParts = [machinedParts[0], machinedParts[1], machinedParts[2
           <a class="button button-outline" href={pageHref('/machined-parts/')}>{t('content.representative_parts.a_1')} <span aria-hidden="true">↗</span></a>
         </div>
         <div class="parts-preview-grid">
-          {representativeParts.map(part => <a class="parts-preview-card" href={pageHref(`/machined-parts/#${part.id}`)}><div><img src={`/images/machined-parts/${part.image}`} alt={`Representative ${part.title.toLowerCase()} CNC machined part`} loading="lazy" decoding="async"/><span>{t('content.representative_parts.span_1')}</span></div><p>{part.processLabel} · {part.application}</p><h3>{part.title} <span aria-hidden="true">↗</span></h3></a>)}
+          {representativeParts.map(part => <a class="parts-preview-card" href={pageHref(`/machined-parts/#${part.id}`)}><div><Image src={machinedPartImages[part.image]} alt={`Representative ${part.title.toLowerCase()} CNC machined part`} widths={[320, 480, 640]} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 900px) calc((100vw - 60px) / 2), 276px" loading="lazy" decoding="async" /><span>{t('content.representative_parts.span_1')}</span></div><p>{part.processLabel} · {part.application}</p><h3>{part.title} <span aria-hidden="true">↗</span></h3></a>)}
         </div>
       </div>
     </section>

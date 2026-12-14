@@ -2,6 +2,8 @@
 import { localizeMaterialLinks } from '../data/material-pages';
 import { siteAlternates } from '../lib/site-i18n';
 import { createPageI18n } from '../lib/page-i18n';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/belaroprecision-logo.webp';
 const { t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
 const materialLinks = localizeMaterialLinks(t);
 const { quoteHref = '/contact/', alternates = [] } = Astro.props;
@@ -11,7 +13,7 @@ const languages = [{ code: 'en-us', label: 'English', flag: 'gb' }, { code: 'zh-
 ---
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href={pageHref('/')} aria-label={t('header.content.page.a.aria_label_1')}><img class="brand-logo" src="/belaroprecision-logo.webp" width="80" height="56" alt="" /><span class="brand-copy"><strong>{t('header.content.page.strong_1')}</strong><small>{t('header.content.page.small_1')}</small></span></a>
+    <a class="brand" href={pageHref('/')} aria-label={t('header.content.page.a.aria_label_1')}><Image class="brand-logo" src={logo} width={80} height={56} alt="" loading="eager" fetchpriority="high" decoding="async" /><span class="brand-copy"><strong>{t('header.content.page.strong_1')}</strong><small>{t('header.content.page.small_1')}</small></span></a>
     <nav class="desktop-nav" aria-label={t('header.content.page.nav.aria_label_1')}>
       <div class="nav-dropdown">
         <a class="nav-dropdown-trigger" href={pageHref('/services/')} aria-haspopup="true">{t('header.content.page.a_1')} <svg class="nav-chevron" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1h8L5 5Z" fill="currentColor" stroke="none" /></svg></a>

@@ -8,10 +8,14 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 3000
-      EMDASH_SITE_URL: ${EMDASH_SITE_URL:-https://belaroprecision.com}
+      EMDASH_SITE_URL: ${EMDASH_SITE_URL:-}
       EMDASH_DATABASE_URL: file:/app/data/emdash.db
       EMDASH_ENCRYPTION_KEY: ${EMDASH_ENCRYPTION_KEY:-}
       BELARO_RFQ_NOTIFICATION_TO: ${BELARO_RFQ_NOTIFICATION_TO:-}
+      BELARO_TURNSTILE_SECRET_KEY: ${BELARO_TURNSTILE_SECRET_KEY:-}
+      BELARO_TURNSTILE_HOSTNAME: ${BELARO_TURNSTILE_HOSTNAME:-}
+      EMDASH_TURNSTILE_SECRET_KEY: ${EMDASH_TURNSTILE_SECRET_KEY:-}
+      RFQ_PRIVATE_UPLOAD_DIR: /app/data/private-rfq
     volumes:
       - emdash-data:/app/data
     logging:

@@ -6,6 +6,9 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { articlePath, categoryPath, plainText } from '../lib/blog-utils.mjs';
 import '../styles/blog-heading.css';
+import { Image as EmDashImage } from 'emdash/ui';
+import { Image } from 'astro:assets';
+import machinedBlockImage from '../assets/images/machined-parts/machined-block-main.webp';
 
 const { posts, categories, category, locale = 'en-us', alternates = [] } = Astro.props;
 const copy = blogCopy[locale];
@@ -40,13 +43,21 @@ const imageUrl = post => {
       </div>}
       <p class="blog-status" data-blog-status role="status" aria-live="polite">{displayedPosts.length ? '' : copy.empty}</p>
       <div class="blog-grid" data-blog-grid>
-        {displayedPosts.map(post => {
+        {displayedPosts.map((post, index) => {
           const image = imageUrl(post);
+          const featuredImage = post.featuredImage?.node;
+          const imageValue = image ? {
+            id: String(featuredImage.id || image),
+            src: image,
+            alt: featuredImage.altText || '',
+            width: featuredImage.mediaDetails?.width || featuredImage.width,
+            height: featuredImage.mediaDetails?.height || featuredImage.height,
+          } : undefined;
           const title = plainText(post.title) || copy.article;
           const validSlug = Boolean(normalizeBlogSlug(post.slug));
           const validDate = post.date && !Number.isNaN(Date.parse(post.date));
           return <article class="blog-card" data-blog-card data-categories={(post.categories?.nodes || []).map(category => category.slug).join(',')}>
-            {validSlug && <a class:list={['blog-card-media', { 'is-fallback': !image }]} href={articlePath(post.slug, locale)} tabindex="-1" aria-hidden="true"><img src={image || '/images/machined-parts/machined-block-main.webp'} alt={image ? post.featuredImage.node.altText || '' : ''} loading="lazy" /></a>}
+            {validSlug && <div class:list={['blog-card-media', { 'is-fallback': !image }]} aria-hidden="true">{imageValue && <EmDashImage image={imageValue} alt="" width={640} height={380} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />}{!image && <Image src={machinedBlockImage} alt="" widths={[320, 480, 640]} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) 45vw, 360px" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />}</div>}
             <div class="blog-card-body">
               <p class="blog-card-category">{(post.categories?.nodes || []).map(category => category.name).join(' · ')}</p>
               <h2>{validSlug ? <a href={articlePath(post.slug, locale)}>{title}</a> : title}</h2>

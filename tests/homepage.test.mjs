@@ -78,7 +78,12 @@ test('首页九个模块：内容顺序、能力边界、链接、FAQ 与响应�
       assert.ok(await img.getAttribute('srcset'), filename);
       assert.ok(await img.getAttribute('sizes'), filename);
       assert.ok((await img.getAttribute('alt')).length > 20, filename);
-      assert.equal(await img.getAttribute('loading'), 'lazy');
+      if (selector === '#procurement-fit') {
+        assert.equal(await img.getAttribute('loading'), 'eager');
+        assert.equal(await img.getAttribute('fetchpriority'), 'high');
+      } else {
+        assert.equal(await img.getAttribute('loading'), 'lazy');
+      }
     }
     assert.equal(await page.locator('main img').count(), 19);
     assert.equal(await page.locator('#capability-overview img').count(), 4, '已交付的能力图应在概览中复用');

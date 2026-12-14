@@ -6,6 +6,7 @@ import Footer from '../../../components/Footer.astro';
 import RfqForm from '../../../components/RfqForm.astro';
 import { images } from '../../../data/images';
 import { localizeMachinedParts } from '../../../data/machined-parts';
+import { machinedPartImages } from '../../../data/machined-part-images';
 import { site } from '../../../config';
 import machiningHero from '../../../assets/images/pages/services/services-cnc-part-families-hero.webp';
 import { createPageI18n } from '../../../lib/page-i18n';
@@ -75,7 +76,7 @@ const faqs = [
     <section class="section section-soft" aria-labelledby="parts-title">
       <div class="container">
         <div class="section-intro"><span class="eyebrow">{t('content.section.span_2')}</span><h2 id="parts-title">{t('content.section.h2_3')}</h2><p>{t('content.section.p_2')}</p></div>
-        <div class="machining-parts">{machinedParts.map(part => <article><img src={`/images/machined-parts/${part.image}`} alt={`Representative ${part.title.toLowerCase()} for drawing-based CNC machining`} width="600" height="400" loading="lazy" decoding="async"/><h3>{part.title}</h3><p>{part.application}</p></article>)}</div>
+        <div class="machining-parts">{machinedParts.map(part => <article><Image src={machinedPartImages[part.image]} alt={`Representative ${part.title.toLowerCase()} for drawing-based CNC machining`} widths={[320, 480, 640]} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1100px) 45vw, 360px" loading="lazy" decoding="async"/><h3>{part.title}</h3><p>{part.application}</p></article>)}</div>
       </div>
     </section>
 

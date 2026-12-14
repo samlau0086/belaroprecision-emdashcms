@@ -2,13 +2,15 @@
 import { site } from '../config';
 import { localizeMaterialLinks } from '../data/material-pages';
 import { createPageI18n } from '../lib/page-i18n';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/belaroprecision-logo.webp';
 const { locale: pageLocale, t, href: pageHref } = createPageI18n(Astro.url.pathname, 'common');
 const materialLinks = localizeMaterialLinks(t);
 const { quoteHref = '/contact/', locale = pageLocale } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div class="footer-brand"><a class="brand brand-light" href={pageHref('/')} aria-label={t('footer.content.page.a.aria_label_1')}><img class="brand-logo" src="/belaroprecision-logo.webp" width="80" height="56" alt="" /><span class="brand-copy"><strong>{t('footer.content.page.strong_1')}</strong><small>{t('footer.content.page.small_1')}</small></span></a><p>{t('footer.content.page.p_1')}</p><p class="muted">{t('footer.content.page.p_2')}</p></div>
+    <div class="footer-brand"><a class="brand brand-light" href={pageHref('/')} aria-label={t('footer.content.page.a.aria_label_1')}><Image class="brand-logo" src={logo} width={80} height={56} alt="" loading="lazy" decoding="async" /><span class="brand-copy"><strong>{t('footer.content.page.strong_1')}</strong><small>{t('footer.content.page.small_1')}</small></span></a><p>{t('footer.content.page.p_1')}</p><p class="muted">{t('footer.content.page.p_2')}</p></div>
     <div><h4>{t('footer.content.page.h4_1')}</h4><a href={pageHref('/services/')}>{t('footer.content.page.a_1')}</a><a href={pageHref('/services/cnc-machining/')}>{t('footer.content.page.a_2')}</a><a href={pageHref('/services/cnc-milling/')}>{t('footer.content.page.a_3')}</a><a href={pageHref('/services/cnc-turning/')}>{t('footer.content.page.a_4')}</a><a href={pageHref('/services/secondary-processes/')}>{t('footer.content.page.a_5')}</a><a href={pageHref('/services/production/')}>{t('footer.content.page.a_6')}</a>{materialLinks.map(item => <a href={pageHref(item.href)}>{item.label}</a>)}<a href={pageHref('/machined-parts/')}>{t('footer.content.page.a_7')}</a><a href={pageHref('/industries/')}>{t('footer.content.page.a_8')}</a><a href={pageHref('/quality/')}>{t('footer.content.page.a_9')}</a><a href={pageHref('/about/')}>{t('footer.content.page.a_10')}</a><a href={locale === 'zh-cn' ? '/zh-cn/blog/' : '/blog/'}>{locale === 'zh-cn' ? '博客' : 'Blog'}</a></div>
     <div><h4>{t('footer.content.page.h4_2')}</h4><a href={pageHref(quoteHref)}>{t('footer.content.page.a_11')}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{t('footer.content.page.a_12')} {site.whatsapp}</a><span class="muted"><strong>{t('footer.content.page.strong_2')}</strong><br/>{t('site.location')}</span><span class="muted"><strong>{t('footer.content.page.strong_3')}</strong><br/>{t('site.factory_location')}</span><span class="muted">{t('footer.content.page.span_1')}</span></div>
   </div>
