@@ -1,6 +1,6 @@
 # Belaro Precision — Astro 企业网站
 
-> **当前架构状态（2026-12-15）**：本地默认使用 Astro 6 SSR + Node standalone、SQLite 和文件存储；Cloudflare Worker `belaro-precision` 使用 D1、R2、Session KV，正式域名为 `belaroprecision.com`。网站内容已导入，D1 已只读核实有 7 篇文章和 1,537 条网站区块。新增公开 HTML 快照构建与管理员动态分流，部署命令会先完成快照生成；线上生效状态以部署验收为准。RFQ 私有 R2、真实发信、外部媒体迁移和完整验收仍需完成。后台为 `/_emdash/admin`，RFQ 完整请求体上限 8 MiB。
+> **当前架构状态（2026-12-15）**：本地默认使用 Astro 6 SSR + Node standalone、SQLite 和文件存储；Cloudflare Worker `belaro-precision` 使用 D1、R2、Session KV，正式域名为 `belaroprecision.com`。网站内容已导入，D1 已只读核实有 7 篇文章和 1,537 条网站区块。新增公开 HTML 快照构建与管理员动态分流，部署命令会先完成快照生成；线上生效状态以部署验收为准。RFQ 已增加 PRIVATE_FILES 私有 R2 适配；历史附件迁移、真实发信、外部媒体迁移和完整验收仍需完成。后台为 `/_emdash/admin`，RFQ 完整请求体上限 8 MiB。
 
 
 ## 1. 项目简介与当前状态
@@ -50,7 +50,7 @@ EmDash 已固定为 1.7.1，安装、启动及构建会自动应用多层回复�
 | 内容后台 | EmDash 管理站点、Blog 正文及语言关联、RFQ 配置与询盘 |
 | 测试 | Node.js 内置 `node:test`、`node:assert/strict`；浏览器测试使用 Playwright 和 Chromium |
 
-EmDash 提供站点内容管理后台、SSR 集成和 SQLite 数据库；业务页面通过 `BaseLayout` 将模板中的文案和图片绑定真实 CMS 字段。RFQ 由 EmDash 原生插件接收并存入插件私有存储，附件放在私有文件目录；Blog 正文及媒体已迁入本机 EmDash，生产部署与备份边界见迁移文档。
+EmDash 提供站点内容管理后台、SSR 集成和 SQLite 数据库；业务页面通过 `BaseLayout` 将模板中的文案和图片绑定真实 CMS 字段。RFQ 由 EmDash 原生插件接收并存入插件私有存储，附件在 Cloudflare 使用 PRIVATE_FILES 私有 R2，在 Node 使用私有目录；Blog 正文及媒体已迁入本机 EmDash，生产部署与备份边界见迁移文档。
 
 邮件支持 `emdash-resend-email` 0.1.0，通过 Resend HTTPS API 发送 RFQ 通知和系统邮件。在 EmDash 后台 Plugins 中打开 `resend` 设置，填写 API Key、已验证域名下的发件邮箱及可选发件人名称，然后在 Settings → Email 选择 `resend` 并发送测试邮件。运行环境必须设置 `EMDASH_ENCRYPTION_KEY`；RFQ 接收地址仍由 `BELARO_RFQ_NOTIFICATION_TO` 指定。完整配置、密钥备份和部署说明见 [Resend 邮件配置](docs/EMDASH-MIGRATION.md#resend-api-邮件配置)。
 
@@ -86,7 +86,7 @@ Git 提交边界：`wrangler.jsonc` 保留在版本管理中，用于记录 Clou
 └── node_modules/             # 本地依赖，Git 忽略
 ```
 
-目标部署平台为 Cloudflare。Worker 使用名称带 staging 的 D1/R2 资源，网站内容已经导入，正式站点地址已配置；RFQ 私有附件仍需改用 R2。仓库没有 GitHub Actions 自动发布，推送代码不会触发本仓库自动部署；本地 `npm run deploy:cloudflare` 会先构建并生成公开快照，成功后再部署。`Dockerfile` 与 `compose.yaml` 仅供手动 Node 运行。详见 [部署说明](docs/DEPLOYMENT.md) 与 [公开快照操作指南](docs/PUBLIC-SNAPSHOTS.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
+目标部署平台为 Cloudflare。Worker 使用名称带 staging 的 D1/R2 资源，网站内容已经导入，正式站点地址已配置；RFQ 新附件通过 PRIVATE_FILES 写入私有 R2。仓库没有 GitHub Actions 自动发布，推送代码不会触发本仓库自动部署；本地 `npm run deploy:cloudflare` 会先构建并生成公开快照，成功后再部署。`Dockerfile` 与 `compose.yaml` 仅供手动 Node 运行。详见 [部署说明](docs/DEPLOYMENT.md) 与 [公开快照操作指南](docs/PUBLIC-SNAPSHOTS.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
 
 Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-env.d.ts`、合并种子 `seed/site.json` 与 `seed/rfq.json`、运行数据、迁移和翻译备份、SQLite 文件及其 WAL/SHM 文件、根目录 `.tmp*` 临时产物、日志和测试报告。基础种子、网站区块种子及绑定、`.agents/` skills、`.mcp.json` 和 `.env.example` 继续版本管理。忽略规则不会自动移除已暂存文件；清理索引时仅移除生成文件的跟踪，保留本机文件及其他暂存内容。
 
@@ -472,11 +472,13 @@ npm run build
 node ./dist/server/entry.mjs
 ```
 
-本地默认应用为 Node standalone SSR，默认端口 3000；手动 Docker Compose 映射至 `127.0.0.1:8080`。Cloudflare 使用 D1/R2 与 Wrangler：`npm run build:cloudflare` 只构建动态 Worker，`npm run build:cloudflare:public` 另外生成公开快照，`npm run deploy:cloudflare` 完成两者后部署。网站内容已导入，RFQ 私有附件仍依赖本地文件系统。推送代码不会由本仓库工作流触发部署。
+本地默认应用为 Node standalone SSR，默认端口 3000；手动 Docker Compose 映射至 `127.0.0.1:8080`。Cloudflare 使用 D1/R2 与 Wrangler：`npm run build:cloudflare` 只构建动态 Worker，`npm run build:cloudflare:public` 另外生成公开快照，`npm run deploy:cloudflare` 完成两者后部署。RFQ 新附件通过原生 PRIVATE_FILES 绑定存入私有 R2，不需要额外的 R2 API Token。绑定缺失或写入失败时返回错误，不回退到公开媒体；Node 本地目录与旧附件记录保留，历史文件需另行迁移。修复详情与发布验收见 [RFQ 私有附件](docs/DEPLOYMENT.md#rfq-私有附件与-attachment_save_failed)。推送代码不会由本仓库工作流触发部署。
 
 公开页面采用“提前生成 HTML、管理员继续 SSR”的方式；构建时先导出线上 D1 普通数据表的临时副本，再在本机执行生产 Worker，不使用本机旧数据库，也不抓取线上前端页面。2026-12-15 已部署并在线核验 58 个公开页面均返回快照，会话请求继续动态渲染。后台发布、撤稿、导航和表单配置变更后，必须重新执行 `npm run deploy:cloudflare`，成功前公开站继续显示上一版。评论列表和提交 API 保持动态。`www.belaroprecision.com` 当前缺少 DNS 解析，需另行配置。详见 [公开快照操作指南](docs/PUBLIC-SNAPSHOTS.md)。媒体、原加密密钥、RFQ 私有 R2、邮件和备份恢复的剩余验收见 [部署指南](docs/DEPLOYMENT.md)。
 
 旧静态 Pages 和 Nginx 发布文件已移除；HTML 正文转换工具继续保留，当前 SSR 不以旧静态 Markdown 测试作为发布门槛，见 [Agent 内容说明](docs/AGENT-MARKDOWN.md)。
+
+www 统一跳转到根域名的 DNS 占位记录、301 Redirect Rule、证书要求及 PowerShell 验证命令，见 [www 跳转根域名配置](docs/DEPLOYMENT.md#www-跳转根域名)。该节是待配置操作指南，不代表线上设置已完成；仅调整 DNS 和跳转规则无需重新构建部署。
 
 ## 12. 常见问题与待确认事项
 

@@ -147,7 +147,7 @@ export default defineConfig({
         displayName: 'Belaro 询价表单',
         description: '接收 RFQ 表单并在 EmDash 中保存询盘及私有附件。',
         version: '1.0.0',
-        entrypoint: fileURLToPath(new URL('./src/plugins/rfq.mjs', import.meta.url)).replaceAll('\\', '/'),
+        entrypoint: fileURLToPath(new URL(isCloudflareTarget ? './src/plugins/rfq-cloudflare.mjs' : './src/plugins/rfq.mjs', import.meta.url)).replaceAll('\\', '/'),
         adminEntry: fileURLToPath(new URL('./src/plugins/rfq-admin.jsx', import.meta.url)).replaceAll('\\', '/'),
         adminPages: [{ path: '/inquiries', label: 'RFQ 询盘', icon: 'inbox', group: 'RFQ' }],
       }],

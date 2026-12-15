@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
-import { handleRfqSubmission } from '../src/plugins/rfq.mjs';
+import { createPlugin, handleRfqSubmission } from '../src/plugins/rfq.mjs';
+import { r2RfqAttachments } from '../src/lib/rfq-attachments.mjs';
 import {
   applyRfqLayout,
   isAllowedRfqOption,
@@ -23,7 +24,7 @@ const settingsRecord = {
   },
 };
 
-async function submit(fields, { bodyBytes, email, failEmail = false } = {}) {
+async function submit(fields, { bodyBytes, email, failEmail = false, attachments, failSave = false } = {}) {
   const form = new FormData();
   for (const [key, value] of Object.entries(fields)) {
     for (const item of Array.isArray(value) ? value : [value]) form.append(key, item);
@@ -39,7 +40,10 @@ async function submit(fields, { bodyBytes, email, failEmail = false } = {}) {
   const result = await handleRfqSubmission({ request, input: bytes,
     content: { list: async () => ({ items: [settingsRecord] }) },
     storage: { submissions: {
-      put: async (id, value) => { records.set(id, value); },
+      put: async (id, value) => {
+        if (failSave) throw new Error('database unavailable');
+        records.set(id, value);
+      },
       get: async id => records.get(id) || null,
     } },
     email: email ? { send: async message => {
@@ -48,7 +52,7 @@ async function submit(fields, { bodyBytes, email, failEmail = false } = {}) {
     } } : undefined,
     log: { error: (...args) => logMessages.push(args) },
     url: path => `https://belaroprecision.com${path}`,
-  });
+  }, attachments);
   return { result, stored: [...records.values()][0], records, logMessages };
 }
 
@@ -63,6 +67,94 @@ const validFields = {
   quantity: '1–19 pieces',
   documents: ['FAI report'],
 };
+
+function bucketFixture() {
+  const objects = new Map();
+  return {
+    objects,
+    async put(key, bytes, options) { objects.set(key, { bytes, options }); },
+    async get(key) {
+      const item = objects.get(key);
+      return item ? { arrayBuffer: async () => item.bytes.buffer } : null;
+    },
+    async delete(key) { objects.delete(key); },
+  };
+}
+
+test('RFQ 中文附件写入私有 R2，可通过私有下载处理器按原字节读取', async () => {
+  const bucket = bucketFixture();
+  const attachments = r2RfqAttachments(bucket);
+  const bytes = new Uint8Array([0, 255, 128, 37, 80, 68, 70]);
+  const file = new File([bytes], 'Obsidian Copilot 教程.pdf', { type: 'application/pdf' });
+  const accepted = await submit({ ...validFields, attachment: file }, { attachments });
+  assert.equal(accepted.result.status, 201);
+  assert.equal(accepted.stored.attachment.storage, 'r2');
+  assert.equal(accepted.stored.attachment.originalName, file.name);
+  const [key, object] = [...bucket.objects][0];
+  assert.match(key, /^rfq\/[0-9a-f-]{36}\.pdf$/);
+  assert.equal(object.options.httpMetadata.cacheControl, 'private, no-store');
+  assert.deepEqual(object.bytes, bytes);
+  const plugin = createPlugin(attachments);
+  assert.equal(plugin.routes.attachment.public, undefined);
+  assert.equal(plugin.routes.attachment.permission, 'plugins:manage');
+  const response = await plugin.routes.attachment.handler({
+    request: new Request(`https://example.com/attachment?id=${JSON.parse(accepted.result.body.value).id}`),
+    storage: { submissions: { get: async () => accepted.stored } },
+  });
+  assert.equal(response.status, 200);
+  const headers = new Headers(response.headers);
+  assert.equal(headers.get('cache-control'), 'private, no-store');
+  assert.equal(headers.get('content-type'), 'application/octet-stream');
+  assert.match(headers.get('content-disposition'), /%E6%95%99%E7%A8%8B/);
+  assert.deepEqual(response.body.value, bytes);
+});
+
+test('RFQ R2 缺少绑定或写入失败时不保存询盘、不暴露错误细节', async () => {
+  for (const bucket of [undefined, {
+    ...bucketFixture(), put: async () => { throw new Error('private sensitive error'); },
+  }]) {
+    const result = await submit({
+      ...validFields, attachment: new File(['drawing'], 'part.step'),
+    }, { attachments: r2RfqAttachments(bucket) });
+    assert.equal(result.result.status, 500);
+    assert.equal(JSON.parse(result.result.body.value).error, 'ATTACHMENT_SAVE_FAILED');
+    assert.equal(result.records.size, 0);
+    assert.equal(result.logMessages.length, 1);
+    assert.doesNotMatch(JSON.stringify(result), /private sensitive error/);
+  }
+});
+
+test('RFQ 询盘保存失败时删除刚上传的 R2 附件，清理失败留下可追踪日志', async () => {
+  for (const failDelete of [false, true]) {
+    const bucket = bucketFixture();
+    if (failDelete) bucket.delete = async () => { throw new Error('delete unavailable'); };
+    const result = await submit({
+      ...validFields, attachment: new File(['drawing'], 'part.step'),
+    }, { attachments: r2RfqAttachments(bucket), failSave: true });
+    assert.equal(result.result.status, 500);
+    assert.match(result.result.body.value, /SUBMISSION_SAVE_FAILED/);
+    assert.equal(result.records.size, 0);
+    assert.equal(bucket.objects.size, failDelete ? 1 : 0);
+    assert.equal(result.logMessages.length, failDelete ? 1 : 0);
+  }
+});
+
+test('RFQ 私有下载拒绝不存在、跨存储和路径穿越附件', async () => {
+  const bucket = bucketFixture();
+  const plugin = createPlugin(r2RfqAttachments(bucket));
+  for (const attachment of [
+    undefined,
+    { storedName: '../secret.pdf', storage: 'r2' },
+    { storedName: '00000000-0000-0000-0000-000000000000.pdf' },
+    { storedName: '00000000-0000-0000-0000-000000000000.pdf', storage: 'r2' },
+  ]) {
+    const result = await plugin.routes.attachment.handler({
+      request: new Request('https://example.com/attachment?id=00000000-0000-0000-0000-000000000000'),
+      storage: { submissions: { get: async () => ({ attachment }) } },
+    });
+    assert.equal(result.status, 404);
+  }
+});
 
 test('RFQ 只限制完整请求体为 8 MiB，附件仅校验扩展名', () => {
   assert.equal(RFQ_REQUEST_LIMIT, 8 * 1024 * 1024);

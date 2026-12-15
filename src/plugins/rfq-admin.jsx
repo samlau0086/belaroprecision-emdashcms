@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { fetchRfqAttachment } from '../lib/rfq-download.mjs';
 
 const apiBase = '/_emdash/api/plugins/belaro-rfq';
 const statuses = [
@@ -38,6 +39,27 @@ function RfqAdminPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState('');
+  const [downloading, setDownloading] = useState(false);
+
+  const downloadAttachment = async item => {
+    setDownloading(true);
+    setError('');
+    try {
+      const blob = await fetchRfqAttachment(item.id);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = item.data.attachment.originalName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setError('附件下载失败，请检查登录状态、权限或附件是否已迁移。');
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const load = useCallback(async (next = '') => {
     setLoading(true);
@@ -144,7 +166,7 @@ function RfqAdminPage() {
                 ['邮件通知', ({ sent: '已发送', failed: '发送失败', not_configured: '未配置收件人或邮件服务', pending: '处理中' })[selected.data.notificationStatus] || '-'],
               ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || '-'}</dd></div>)}
             </dl>
-            {selected.data.attachment && <a className="rfq-download" href={`${apiBase}/attachment?id=${encodeURIComponent(selected.id)}`}>下载图纸：{selected.data.attachment.originalName}（{Math.ceil(selected.data.attachment.size / 1024)} KB）</a>}
+            {selected.data.attachment && <button type="button" className="rfq-download" disabled={downloading} onClick={() => downloadAttachment(selected)}>{downloading ? '正在下载…' : `下载图纸：${selected.data.attachment.originalName}（${Math.ceil(selected.data.attachment.size / 1024)} KB）`}</button>}
             <label className="rfq-status-control">处理状态
               <select value={selected.data.status} disabled={savingId === selected.id} onChange={event => updateStatus(selected, event.target.value)}>
                 {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}

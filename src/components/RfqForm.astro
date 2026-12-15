@@ -306,7 +306,9 @@ const validDefaultProcess = formOptions.process.some(option => option.value === 
           ? (copy.file_too_large || copy.check_fields)
           : response.status === 413
             ? (copy.request_too_large || copy.check_fields)
-            : copy.check_fields;
+            : response.status >= 500
+              ? copy.unavailable
+              : copy.check_fields;
         status.dataset.state = 'error';
         return;
       }

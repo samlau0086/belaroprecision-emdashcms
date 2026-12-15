@@ -1,6 +1,6 @@
 # Cloudflare 部署状态与本地运行
 
-> 2026-12-15 更新：网站内容已导入线上 D1，已只读核实 7 篇文章与 1,537 条网站区块；正式站点为 `belaroprecision.com`。新增公开 HTML 快照与管理员动态分流，构建和发布操作见 [公开快照指南](PUBLIC-SNAPSHOTS.md)。下文旧 staging 验收记录仅代表迁移当时状态；RFQ 私有 R2、真实发信和完整验收仍待完成。
+> 2026-12-15 更新：网站内容已导入线上 D1，已只读核实 7 篇文章与 1,537 条网站区块；正式站点为 `belaroprecision.com`。新增公开 HTML 快照与管理员动态分流，构建和发布操作见 [公开快照指南](PUBLIC-SNAPSHOTS.md)。下文旧 staging 验收记录仅代表迁移当时状态；RFQ 私有 R2 适配已实现，修复版本的发布、线上验收、历史附件迁移及真实发信仍待完成。
 
 ## 当前状态
 
@@ -18,7 +18,7 @@ Cloudflare 构建模式可通过 `npm run build:cloudflare` 验证，Wrangler �
 
 1. 验证已导入 D1 的业务内容、文章、语言关联和可视化编辑。
 2. 验证已导入媒体在 R2 的读取、上传和图片处理，另行处理导入报告中的外部媒体引用。
-3. 将 `src/plugins/rfq.mjs` 对 `node:fs/promises` 的附件读写改为私有 R2；附件下载必须继续检查后台身份和权限，不能直接作为公开媒体存放。保留完整请求体 8 MiB 上限及现有表单校验。
+3. RFQ 已增加私有 R2 适配：Cloudflare 构建使用 `src/plugins/rfq-cloudflare.mjs`，新附件写入 `PRIVATE_FILES` 的 `rfq/<UUID>.<扩展名>`；Node 构建继续使用私有目录。仍需完成线上提交和管理员下载验收，保留完整请求体 8 MiB 上限及现有表单校验。
 4. 将历史 RFQ 私有附件迁入私有 staging R2，并验证原有权限边界。
 5. 正式站点地址已配置，仍需核对原加密密钥、邮件通知和 Turnstile，完成真实集成验收及备份恢复验证。
 
@@ -29,6 +29,108 @@ Cloudflare 构建模式可通过 `npm run build:cloudflare` 验证，Wrangler �
 现有站点已经完成管理员初始化，无需重新初始化。仅全新空数据库才需要通过 setup 注册首个管理员与 Passkey。不要把密码、Passkey 恢复信息或密钥发送到聊天中，也不要对现有 D1 重复执行覆盖导入。
 
 适配依据：[EmDash 官方文档](https://docs.emdashcms.com/)。具体接口以项目所用版本及官方 Cloudflare 配置说明为准。
+
+## RFQ 私有附件与 ATTACHMENT_SAVE_FAILED
+
+Cloudflare 的 RFQ 插件已改为通过现有 `PRIVATE_FILES` 绑定使用 `belaro-precision-private-staging` 私有 R2 桶。公开媒体继续使用 `MEDIA`，不混用两个桶，不为私有桶启用公开访问或绑定公开域名。Worker 使用原生绑定，无需配置 R2 S3 API Key，也无需重建桶。
+
+此前 RFQ 仍尝试写入本地 `data/private-rfq/`，会在 Worker 上出现 `ATTACHMENT_SAVE_FAILED`。修复后的 Cloudflare 构建选择专用插件入口，附件写入 R2 后才保存询盘；询盘保存失败时尝试删除刚上传的附件，清理失败仅记录附件 ID 日志，需后续核查孤立对象。R2 绑定缺失或写入失败时返回 500，不回退到本地目录或公开媒体。前端对 5xx 显示服务暂不可用，保留已填内容，不再提示检查字段。
+
+附件记录带有 `storage: "r2"`，下载仅通过要求 `plugins:manage` 的 EmDash 私有路由返回，使用 `application/octet-stream` 和附件响应头。后台下载按钮携带同源会话及 `X-EmDash-Request: 1`，不会提供公开直链。无 `storage` 的历史记录视为本地附件，不能直接从 R2 下载；历史文件和记录需要单独迁移，本次不会自动覆盖或迁移旧数据。
+
+本地 Node 继续使用 `RFQ_PRIVATE_UPLOAD_DIR` 或默认 `data/private-rfq/`。Cloudflare 不读取此目录。数据库与对应的附件存储应配套备份。
+
+验证与发布：
+
+```powershell
+node --test tests/rfq-emdash.test.mjs tests/rfq-attachments.test.mjs tests/rfq-r2-worker.test.mjs tests/rfq-contact-storage.test.mjs tests/deployment-config.test.mjs
+npm run deploy:cloudflare
+```
+
+单元测试覆盖 R2 上传、中文文件名、二进制下载、绑定缺失、保存失败清理及本地存储；workerd 测试只使用本机隔离 R2，不能代替线上集成验收。发布前必须完成公开快照生成，不能只部署动态构建丢失公开页面快照。
+
+2026-12-15 本次修复验证：上方测试命令 21 项全部通过，无跳过；`npm run build:cloudflare` 和 `npm run build -- --outDir data/.rfq-node-build` 均通过。后者将 Node 验证产物放在已忽略的目录，保留 Cloudflare 构建产物。
+
+本次尝试 `npm run snapshots:build` 时，线上 D1 内容副本准备因 Wrangler 认证失败而中止；首次提示 OAuth Token 过期且无法连接认证服务器，使用本机系统代理重试后提示缺少可用 API Token。因此未部署此次修复，也未通过生产表单创建测试询盘。已有线上版本不受本机构建失败影响。
+
+遇到上述登录问题时，在项目目录的本机 PowerShell 重新授权 Cloudflare：
+
+```powershell
+npx wrangler login
+# 浏览器授权完成后，返回同一个终端执行：
+npm run deploy:cloudflare
+```
+
+这里需要的是 Wrangler 的 Cloudflare 授权，与 `npx emdash login` 的 CMS 授权不同。若终端无法连接认证服务器，按本机实际代理配置 `HTTP_PROXY` / `HTTPS_PROXY` 后重试；本机代理地址不应写入线上 Worker 配置。也可使用具有所需 D1、R2、Worker 部署权限的 `CLOUDFLARE_API_TOKEN`，真实 Token 仅留在受限环境，不写入文档或聊天。
+
+线上验收时提交一条明确标注的测试询盘及小附件，在后台确认记录、附件字节和下载结果，并验证匿名访问附件接口被拒绝。有效提交可能触发真实邮件，不作为自动只读探测。此次修改的上线及真实发信状态应以实际验收记录为准。
+
+## www 跳转根域名
+
+本站统一使用 `https://belaroprecision.com`。以下是控制台配置指引，不代表 DNS、证书或跳转规则已经配置并通过线上验收。只修改这些控制台设置无需重新构建或部署项目。
+
+### 1. 配置 www 的 DNS 记录
+
+进入 Cloudflare，选择 `belaroprecision.com`，打开 **DNS → Records → Add record**，填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Type | `A` |
+| Name | `www` |
+| IPv4 address | `192.0.2.0` |
+| Proxy status | **Proxied**，橙色云朵 |
+| TTL | Auto |
+
+`192.0.2.0` 是纯跳转使用的占位地址，不是网站服务器。必须开启代理，请求才能进入 Cloudflare 执行跳转；不要切换为 DNS only。已有同名 A、AAAA 或 CNAME 记录时，先核对用途，再调整为这套配置，避免记录冲突。
+
+保留根域名现有的 Worker Custom Domain 绑定和 DNS 记录。`www` 只负责跳转，无需再绑定到 Worker，也无需添加 `www` 的应用路由。
+
+### 2. 创建 Redirect Rule
+
+进入该域名的 **Rules → Redirect Rules**，创建 **Single Redirect**。如果界面从 **Rules → Overview → Create rule** 进入，选择 Redirect Rule。规则名称可填写 `www-to-root`。
+
+选择自定义筛选表达式（Custom filter expression），填写：
+
+```text
+(http.host eq "www.belaroprecision.com")
+```
+
+目标 URL 类型选择 **Dynamic**，表达式填写：
+
+```text
+concat("https://belaroprecision.com", http.request.uri.path)
+```
+
+状态码选择 **301**，开启 **Preserve query string**（保留查询字符串），然后部署规则。将此规则放在可能重叠的通用跳转规则之前；检查已有规则，避免根域名又跳回 `www`，造成循环。
+
+预期 `http://www.belaroprecision.com/about/?utm_source=test` 和 HTTPS 版本都会跳到 `https://belaroprecision.com/about/?utm_source=test`，保留页面路径及广告归因参数。已有 HTTP → HTTPS 规则可能增加一次跳转，需用下方命令检查实际跳转链。
+
+### 3. 检查证书与站点地址
+
+在 **SSL/TLS → Edge Certificates** 确认有效的边缘证书覆盖 `www.belaroprecision.com`，或者覆盖 `*.belaroprecision.com`。HTTPS 请求会先进行 TLS 握手，再收到跳转响应，因此 `www` 即使只做跳转也必须有有效证书。
+
+Cloudflare 构建使用的 `wrangler.jsonc` 中，`vars.EMDASH_SITE_URL` 保持 `https://belaroprecision.com`。日常后台登录也统一使用根域名的 `/_emdash/admin`；Passkey 与注册域名绑定，www 跳转不会迁移其他域名下的凭据。
+
+### 4. 使用 PowerShell 验证
+
+保存 DNS 和规则后执行：
+
+```powershell
+Resolve-DnsName www.belaroprecision.com
+curl.exe -I "http://www.belaroprecision.com/about/?utm_source=test"
+curl.exe -I "https://www.belaroprecision.com/about/?utm_source=test"
+curl.exe -I "https://belaroprecision.com/about/?utm_source=test"
+```
+
+开启代理后，DNS 应返回 Cloudflare 边缘地址，不应直接返回占位地址。www 请求应返回 `301`，`Location` 应为 `https://belaroprecision.com/about/?utm_source=test`；根域名页面应正常返回 `200`，且不再跳回 www。需要查看完整跳转链时执行：
+
+```powershell
+curl.exe -I -L --max-redirs 5 "https://www.belaroprecision.com/about/?utm_source=test"
+```
+
+若不能解析，检查记录名称、域名的 Cloudflare Nameservers 和 DNS 生效情况；若 TLS 失败，检查边缘证书状态；若出现占位地址连接错误，检查橙云代理及 Redirect Rule 是否启用、匹配。浏览器可能缓存 301，调整后优先用 `curl.exe` 复核。
+
+官方参考：[www 跳转根域名](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)、[控制台创建 Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/)。
 
 ## 本地运行
 

@@ -1,0 +1,13 @@
+{
+  "name": "belaro-rfq-local-test",
+  "main": "./rfq-r2-worker.mjs",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_FILES",
+      "bucket_name": "rfq-local-test",
+      "remote": false
+    }
+  ]
+}

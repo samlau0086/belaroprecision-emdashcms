@@ -1,10 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import path from 'node:path';
 import { definePlugin, pluginResponse } from 'emdash';
 import { parseRfqSettings, RFQ_REQUEST_LIMIT, safeRfqSubmission, validateRfqAttachment, validateRfqOptions } from '../lib/rfq-config.mjs';
+import { localRfqAttachments } from '../lib/rfq-attachments.mjs';
 
-const uploadDirectory = () => path.resolve(process.env.RFQ_PRIVATE_UPLOAD_DIR || './data/private-rfq');
 const submissionStatuses = new Set(['new', 'in_progress', 'quoted', 'closed']);
 const json = (status, value) => pluginResponse({
   status,
@@ -107,7 +105,7 @@ async function verifyTurnstile(form, route) {
   }
 }
 
-export async function handleRfqSubmission(route) {
+export async function handleRfqSubmission(route, attachmentStorage = localRfqAttachments()) {
   const ctx = route;
   if (route.request.method !== 'POST') return json(405, { ok: false, error: 'METHOD_NOT_ALLOWED' });
   const bytes = route.input instanceof Uint8Array ? route.input : new Uint8Array();
@@ -145,22 +143,22 @@ export async function handleRfqSubmission(route) {
 
   const file = form.get('attachment');
   let attachment;
-  let attachmentPath;
   if (file instanceof File && file.name) {
     const attachmentValidation = validateRfqAttachment(file);
     if (!attachmentValidation.ok) return json(400, { ok: false, error: attachmentValidation.error });
     const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
-    const directory = uploadDirectory();
     const id = randomUUID();
     const storedName = `${id}.${extension}`;
-    attachmentPath = path.join(directory, storedName);
     try {
-      await mkdir(directory, { recursive: true, mode: 0o700 });
-      await writeFile(attachmentPath, new Uint8Array(await file.arrayBuffer()), { flag: 'wx', mode: 0o600 });
-    } catch {
+      await attachmentStorage.put(storedName, new Uint8Array(await file.arrayBuffer()));
+    } catch (error) {
+      ctx.log?.error?.('RFQ attachment save failed', {
+        storage: attachmentStorage.kind,
+        reason: error instanceof Error ? error.name : 'UnknownError',
+      });
       return json(500, { ok: false, error: 'ATTACHMENT_SAVE_FAILED' });
     }
-    attachment = { id, storedName, originalName: file.name.slice(0, 255), mimeType: file.type || 'application/octet-stream', size: file.size };
+    attachment = { id, storedName, storage: attachmentStorage.kind, originalName: file.name.slice(0, 255), mimeType: 'application/octet-stream', size: file.size };
   }
 
   const id = randomUUID();
@@ -173,14 +171,18 @@ export async function handleRfqSubmission(route) {
       ...(attachment ? { attachment } : {}),
     });
   } catch {
-    if (attachmentPath) await rm(attachmentPath, { force: true }).catch(() => {});
+    if (attachment) {
+      await attachmentStorage.delete(attachment.storedName).catch(() => {
+        ctx.log?.error?.('RFQ orphan attachment cleanup failed', { attachmentId: attachment.id });
+      });
+    }
     return json(500, { ok: false, error: 'SUBMISSION_SAVE_FAILED' });
   }
   await sendRfqNotification(ctx, id, data, attachment);
   return json(201, { ok: true, id });
 }
 
-export function createPlugin() {
+export function createPlugin(attachmentStorage = localRfqAttachments()) {
   return definePlugin({
   id: 'belaro-rfq',
   displayName: 'Belaro 询价表单',
@@ -196,7 +198,7 @@ export function createPlugin() {
       methods: ['POST'],
       request: { body: 'bytes', maxBytes: RFQ_REQUEST_LIMIT, headers: ['content-type'] },
       response: 'raw',
-      handler: handleRfqSubmission,
+      handler: route => handleRfqSubmission(route, attachmentStorage),
     },
     submissions: {
       permission: 'plugins:manage',
@@ -248,11 +250,15 @@ export function createPlugin() {
         const record = await ctx.storage.submissions.get(id);
         if (!record?.attachment) return json(404, { ok: false, error: 'NOT_FOUND' });
         try {
-          const bytes = await readFile(path.join(uploadDirectory(), record.attachment.storedName));
+          // 旧记录没有 storage 字段，按本地附件处理，不跨存储回退。
+          if ((record.attachment.storage || 'local') !== attachmentStorage.kind) {
+            return json(404, { ok: false, error: 'NOT_FOUND' });
+          }
+          const bytes = await attachmentStorage.get(record.attachment.storedName);
           return pluginResponse({
             status: 200,
             headers: {
-              'Content-Type': record.attachment.mimeType,
+              'Content-Type': 'application/octet-stream',
               'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(record.attachment.originalName)}`,
               'Cache-Control': 'private, no-store',
               'X-Content-Type-Options': 'nosniff',

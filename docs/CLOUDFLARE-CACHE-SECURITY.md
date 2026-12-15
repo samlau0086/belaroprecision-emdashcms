@@ -13,6 +13,8 @@
 
 新增的 [公开 HTML 快照](PUBLIC-SNAPSHOTS.md) 在 EmDash 初始化前直接读取 Workers Static Assets；管理员、预览与功能查询继续动态渲染。快照最终响应为 `private, no-cache`，动态 HTML 为 `private, no-store`。不得通过控制台规则强制覆盖这些指令，否则可能破坏登录态分流。下文 C1/C2 仍只缓存公开静态资源，C3/C4 继续适用。
 
+域名规范化单独使用 Redirect Rule：`www.belaroprecision.com` 以 301 跳到根域名，保留路径与查询参数。DNS 橙云占位记录、动态目标表达式、证书检查及验证命令见 [www 跳转根域名](DEPLOYMENT.md#www-跳转根域名)。该规则不是 Cache Rule，也不需要为 www 额外绑定 Worker；配置完成状态以实际控制台和验收结果为准。
+
 ## 2. Cache Rules
 
 打开域名的 **Caching → Cache Rules**，选择创建规则并使用表达式编辑器。按 C1 到 C4 排列，保护性 Bypass 放在最后；保存前检查与已有规则的冲突。以下表达式限定两个业务域名。

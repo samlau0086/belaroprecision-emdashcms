@@ -103,7 +103,7 @@ npx emdash seed seed/rfq.json --database ./data/emdash.db --uploads-dir ./data/u
 
 表单通过同源 `POST /_emdash/api/plugins/belaro-rfq/submit` 提交 multipart。EmDash 路由在读取请求体时限制实际字节数为 **8,388,608 bytes（8 MiB）**，不只检查 `Content-Length`；超限返回 HTTP 413。允许 PDF、STEP、STP、IGES、IGS、X_T、DWG、DXF、ZIP 扩展名，不执行上传内容。
 
-询盘存入插件的 `submissions` 私有存储，附件默认保存在 `data/private-rfq/`，不加入公开媒体库。`RFQ_PRIVATE_UPLOAD_DIR` 可改为其他私有持久目录。EmDash 后台左侧 RFQ 分组中的“RFQ 询盘”页面提供按状态筛选、当前页搜索、分页、询盘详情、处理状态更新和私有附件下载。列表 `/_emdash/api/plugins/belaro-rfq/submissions`、状态更新 `PATCH /_emdash/api/plugins/belaro-rfq/updateSubmission?id=<询盘ID>` 及附件 `/_emdash/api/plugins/belaro-rfq/attachment?id=<询盘ID>` 均要求 `plugins:manage` 权限；Cookie 会话调用还需 `X-EmDash-Request: 1`。处理状态为 `new`、`in_progress`、`quoted` 和 `closed`。
+询盘存入插件的 `submissions` 私有存储。Cloudflare 新附件使用 `PRIVATE_FILES` 私有 R2 绑定，Node 本地/容器使用 `data/private-rfq/` 或 `RFQ_PRIVATE_UPLOAD_DIR`，均不加入公开媒体库。构建按部署目标选择插件入口，R2 失败不回退到本地或公开存储；历史本地附件不会自动迁移。详情见 [RFQ 私有附件部署与故障排查](DEPLOYMENT.md#rfq-私有附件与-attachment_save_failed)。EmDash 后台左侧 RFQ 分组中的“RFQ 询盘”页面提供按状态筛选、当前页搜索、分页、询盘详情、处理状态更新和私有附件下载。列表 `/_emdash/api/plugins/belaro-rfq/submissions`、状态更新 `PATCH /_emdash/api/plugins/belaro-rfq/updateSubmission?id=<询盘ID>` 及附件 `/_emdash/api/plugins/belaro-rfq/attachment?id=<询盘ID>` 均要求 `plugins:manage` 权限；Cookie 会话调用还需 `X-EmDash-Request: 1`，后台下载按钮已携带该请求头。处理状态为 `new`、`in_progress`、`quoted` 和 `closed`。
 
 新询盘先写入 EmDash，再由 `email:send` capability 通过 EmDash 已配置并启用的邮件 provider 发送通知。设置服务端私密变量 `BELARO_RFQ_NOTIFICATION_TO` 为接收地址，并在 EmDash 的 Settings → Email 配好 provider；`.env.example` 不包含真实地址。通知包含询盘摘要、客户邮箱回复地址和后台入口，不附加图纸。未设置收件人/provider 时保存仍成功，询盘状态标记为 `not_configured`；发送异常时也不撤销询盘，标记为 `failed` 并记录不含客户字段的插件日志。状态 `sent` 表示 EmDash provider 接受了发送请求，不代表收件箱已投递。变更邮件 provider 或环境变量后需按部署方式重启服务。
 
