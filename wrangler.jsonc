@@ -1,6 +1,12 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "belaro-precision",
+	"main": "./src/worker.ts",
+	"assets": {
+		"binding": "ASSETS",
+		"run_worker_first": ["/__public-snapshots", "/__public-snapshots/*"],
+		"html_handling": "none"
+	},
 	"account_id": "daa82f70ae7842c9f91e9590dc112918",
 	"compatibility_date": "2026-12-14",
 	"compatibility_flags": [

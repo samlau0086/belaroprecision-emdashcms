@@ -1,6 +1,6 @@
 # Belaro Precision — Astro 企业网站
 
-> **当前架构状态（2026-12-15）**：项目默认仍以 Astro 6 SSR + Node standalone 使用本机 SQLite 和文件存储；另有 Cloudflare staging Worker `belaro-precision.belaroprecision.workers.dev`，已验证首页、中文首页、Blog、EmDash 管理页和 `/healthz` 返回 200。Staging D1 已有 EmDash 表结构，但尚未导入网站内容；R2 媒体与私有附件迁移、RFQ 私有 R2 适配及完整验收仍未完成，不能作为生产站点使用。EmDash 管理后台为 `/_emdash/admin`。42 个中英文业务及政策页面已接入网站区块，9,767 个文案和图片字段支持原生可视化编辑和字段批注。Blog 正文从 EmDash 读取；本机保存有 7 篇历史文章及 15 个独立媒体。RFQ 表单配置、字段布局、动态提示和选项读取 EmDash；询盘由原生插件接收，完整请求体上限 8 MiB。Cloudflare 迁移进度与验收边界见 [部署说明](docs/DEPLOYMENT.md)。
+> **当前架构状态（2026-12-15）**：本地默认使用 Astro 6 SSR + Node standalone、SQLite 和文件存储；Cloudflare Worker `belaro-precision` 使用 D1、R2、Session KV，正式域名为 `belaroprecision.com`。网站内容已导入，D1 已只读核实有 7 篇文章和 1,537 条网站区块。新增公开 HTML 快照构建与管理员动态分流，部署命令会先完成快照生成；线上生效状态以部署验收为准。RFQ 私有 R2、真实发信、外部媒体迁移和完整验收仍需完成。后台为 `/_emdash/admin`，RFQ 完整请求体上限 8 MiB。
 
 
 ## 1. 项目简介与当前状态
@@ -86,7 +86,7 @@ Git 提交边界：`wrangler.jsonc` 保留在版本管理中，用于记录 Clou
 └── node_modules/             # 本地依赖，Git 忽略
 ```
 
-目标部署平台为 Cloudflare。`codex/cloudflare-migration` 分支已有成功的 Cloudflare 构建和 staging Worker；首页、中文首页、Blog、管理页面及读取 CMS 设置的健康端点均通过 HTTP 验收。Staging 目前只有数据库结构、没有本机内容或媒体；RFQ 私有附件仍需改用 R2，生产资源与正式域名也尚未配置。按要求已移除 GitHub Actions 自动发布与专用部署脚本；当前没有自动部署入口。`Dockerfile` 与 `compose.yaml` 仅保留为手动 Node 容器运行工具，不用于 Cloudflare 发布。现状与后续适配条件见 [部署说明](docs/DEPLOYMENT.md)，EmDash 内容编辑和运行见 [迁移文档](docs/EMDASH-MIGRATION.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
+目标部署平台为 Cloudflare。Worker 使用名称带 staging 的 D1/R2 资源，网站内容已经导入，正式站点地址已配置；RFQ 私有附件仍需改用 R2。仓库没有 GitHub Actions 自动发布，推送代码不会触发本仓库自动部署；本地 `npm run deploy:cloudflare` 会先构建并生成公开快照，成功后再部署。`Dockerfile` 与 `compose.yaml` 仅供手动 Node 运行。详见 [部署说明](docs/DEPLOYMENT.md) 与 [公开快照操作指南](docs/PUBLIC-SNAPSHOTS.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
 
 Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-env.d.ts`、合并种子 `seed/site.json` 与 `seed/rfq.json`、运行数据、迁移和翻译备份、SQLite 文件及其 WAL/SHM 文件、根目录 `.tmp*` 临时产物、日志和测试报告。基础种子、网站区块种子及绑定、`.agents/` skills、`.mcp.json` 和 `.env.example` 继续版本管理。忽略规则不会自动移除已暂存文件；清理索引时仅移除生成文件的跟踪，保留本机文件及其他暂存内容。
 
@@ -472,9 +472,9 @@ npm run build
 node ./dist/server/entry.mjs
 ```
 
-当前默认应用仍为 Node standalone SSR，默认端口 3000；手动 Docker Compose 默认映射至宿主机 `127.0.0.1:8080`。Cloudflare staging 使用 `@astrojs/cloudflare`、EmDash D1/R2 适配器和 Wrangler，构建命令为 `npm run build:cloudflare`。Staging Worker 已部署并完成基本页面及 D1 读取检查；尚未导入本机内容和媒体，且 RFQ 私有附件仍依赖本地文件系统。GitHub Actions 自动发布和专用远程部署脚本已移除。推送代码不会由本仓库工作流触发部署。
+本地默认应用为 Node standalone SSR，默认端口 3000；手动 Docker Compose 映射至 `127.0.0.1:8080`。Cloudflare 使用 D1/R2 与 Wrangler：`npm run build:cloudflare` 只构建动态 Worker，`npm run build:cloudflare:public` 另外生成公开快照，`npm run deploy:cloudflare` 完成两者后部署。网站内容已导入，RFQ 私有附件仍依赖本地文件系统。推送代码不会由本仓库工作流触发部署。
 
-Cloudflare 生产上线仍需迁移现有内容、媒体及原加密密钥，完成 RFQ 私有 R2 适配、邮件配置和备份恢复验证。当前本机数据和功能保持原有 Node 运行方式，不能把已有 `dist/` 当成静态 Pages 站点上传后视为完整上线。适配条件、手动运行与数据保护说明见 [部署指南](docs/DEPLOYMENT.md)。
+公开页面采用“提前生成 HTML、管理员继续 SSR”的方式；构建时先导出线上 D1 普通数据表的临时副本，再在本机执行生产 Worker，不使用本机旧数据库，也不抓取线上前端页面。2026-12-15 已部署并在线核验 58 个公开页面均返回快照，会话请求继续动态渲染。后台发布、撤稿、导航和表单配置变更后，必须重新执行 `npm run deploy:cloudflare`，成功前公开站继续显示上一版。评论列表和提交 API 保持动态。`www.belaroprecision.com` 当前缺少 DNS 解析，需另行配置。详见 [公开快照操作指南](docs/PUBLIC-SNAPSHOTS.md)。媒体、原加密密钥、RFQ 私有 R2、邮件和备份恢复的剩余验收见 [部署指南](docs/DEPLOYMENT.md)。
 
 旧静态 Pages 和 Nginx 发布文件已移除；HTML 正文转换工具继续保留，当前 SSR 不以旧静态 Markdown 测试作为发布门槛，见 [Agent 内容说明](docs/AGENT-MARKDOWN.md)。
 

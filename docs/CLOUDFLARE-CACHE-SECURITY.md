@@ -11,6 +11,8 @@
 - Cache Rules 不等同于 Worker 生成响应的整页缓存实现；也不能自动代替 Worker 代码里的缓存读写和失效逻辑。静态资源、Worker 的子请求与 Worker 最终响应需要分别核对。
 - `Worker exceeded resource limits` 需要结合失败请求的 CPU、内存和日志定位。缓存可减少重复渲染，不能解决首次渲染本身过重的问题。响应经过时间不等于 CPU 时间。
 
+新增的 [公开 HTML 快照](PUBLIC-SNAPSHOTS.md) 在 EmDash 初始化前直接读取 Workers Static Assets；管理员、预览与功能查询继续动态渲染。快照最终响应为 `private, no-cache`，动态 HTML 为 `private, no-store`。不得通过控制台规则强制覆盖这些指令，否则可能破坏登录态分流。下文 C1/C2 仍只缓存公开静态资源，C3/C4 继续适用。
+
 ## 2. Cache Rules
 
 打开域名的 **Caching → Cache Rules**，选择创建规则并使用表达式编辑器。按 C1 到 C4 排列，保护性 Bypass 放在最后；保存前检查与已有规则的冲突。以下表达式限定两个业务域名。
