@@ -107,6 +107,14 @@ npx emdash seed seed/rfq.json --database ./data/emdash.db --uploads-dir ./data/u
 
 新询盘先写入 EmDash，再由 `email:send` capability 通过 EmDash 已配置并启用的邮件 provider 发送通知。设置服务端私密变量 `BELARO_RFQ_NOTIFICATION_TO` 为接收地址，并在 EmDash 的 Settings → Email 配好 provider；`.env.example` 不包含真实地址。通知包含询盘摘要、客户邮箱回复地址和后台入口，不附加图纸。未设置收件人/provider 时保存仍成功，询盘状态标记为 `not_configured`；发送异常时也不撤销询盘，标记为 `failed` 并记录不含客户字段的插件日志。状态 `sent` 表示 EmDash provider 接受了发送请求，不代表收件箱已投递。变更邮件 provider 或环境变量后需按部署方式重启服务。
 
+### RFQ 后台导航入口
+
+客户提交的询盘从后台左侧 **插件 → RFQ → RFQ 询盘** 打开；直达地址为 `/_emdash/admin/plugins/belaro-rfq/inquiries`。选择“全部状态”并刷新后，点击一条记录查看完整需求和附件。
+
+原生 React 插件需要同时声明构建配置的 `adminEntry` / `adminPages` 和运行时插件的 `admin.entry` / `admin.pages`。前者负责加载页面组件，后者进入 EmDash manifest，供侧栏生成导航。只写前者会出现“直链能打开、左侧没有入口”。
+
+项目使用 `src/plugins/rfq-admin-config.mjs` 共享两处声明，Node 和 Cloudflare 入口都通过同一个 RFQ 插件工厂返回导航元数据。该修复不修改询盘记录、不要求数据库迁移。重新执行 `npm run deploy:cloudflare` 成功后刷新后台，必要时使用 Ctrl+F5；仍缺失时检查插件启用状态及后台个人导航布局中的隐藏设置，不能只因缺少导航就重复初始化数据库或重新导入数据。
+
 ### Resend API 邮件配置
 
 项目通过 npm 固定安装 `emdash-resend-email` 0.1.0，并在 `astro.config.mjs` 的 EmDash `plugins` 中注册。插件 ID 和邮件提供商选项均为 `resend`。它使用 Resend HTTPS API，不需要 SMTP 账号；权限限定为邮件 transport hook 和访问 `api.resend.com`，API Key 不进入源码或构建产物。

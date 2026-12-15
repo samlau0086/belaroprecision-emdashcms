@@ -8,6 +8,7 @@ import { d1, r2 } from '@emdash-cms/cloudflare';
 import resend from 'emdash-resend-email';
 import { analyticsPlugin } from '@moorage/plugin-analytics';
 import { googleSettingsSchema } from './src/plugins/google-services.mjs';
+import { rfqAdmin } from './src/plugins/rfq-admin-config.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { buildMarkdown } from './scripts/agent-markdown.mjs';
@@ -148,8 +149,8 @@ export default defineConfig({
         description: '接收 RFQ 表单并在 EmDash 中保存询盘及私有附件。',
         version: '1.0.0',
         entrypoint: fileURLToPath(new URL(isCloudflareTarget ? './src/plugins/rfq-cloudflare.mjs' : './src/plugins/rfq.mjs', import.meta.url)).replaceAll('\\', '/'),
-        adminEntry: fileURLToPath(new URL('./src/plugins/rfq-admin.jsx', import.meta.url)).replaceAll('\\', '/'),
-        adminPages: [{ path: '/inquiries', label: 'RFQ 询盘', icon: 'inbox', group: 'RFQ' }],
+        adminEntry: fileURLToPath(new URL(rfqAdmin.entry, import.meta.url)).replaceAll('\\', '/'),
+        adminPages: rfqAdmin.pages,
       }],
       fonts: false,
     }),

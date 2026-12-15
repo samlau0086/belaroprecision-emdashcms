@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { definePlugin, pluginResponse } from 'emdash';
 import { parseRfqSettings, RFQ_REQUEST_LIMIT, safeRfqSubmission, validateRfqAttachment, validateRfqOptions } from '../lib/rfq-config.mjs';
 import { localRfqAttachments } from '../lib/rfq-attachments.mjs';
+import { rfqAdmin } from './rfq-admin-config.mjs';
 
 const submissionStatuses = new Set(['new', 'in_progress', 'quoted', 'closed']);
 const json = (status, value) => pluginResponse({
@@ -189,6 +190,7 @@ export function createPlugin(attachmentStorage = localRfqAttachments()) {
   description: '接收 RFQ 表单并在 EmDash 中保存询盘及私有附件。',
   version: '1.0.0',
   capabilities: ['content:read', 'email:send'],
+  admin: rfqAdmin,
   storage: {
     submissions: { indexes: ['status', 'createdAt', ['status', 'createdAt']] },
   },

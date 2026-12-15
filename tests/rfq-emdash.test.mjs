@@ -68,6 +68,16 @@ const validFields = {
   documents: ['FAI report'],
 };
 
+test('RFQ 原生插件同时声明 React 后台入口和侧栏询盘页面', () => {
+  const plugin = createPlugin();
+  assert.equal(plugin.admin.entry, './src/plugins/rfq-admin.jsx');
+  assert.deepEqual(plugin.admin.pages, [{
+    path: '/inquiries', label: 'RFQ 询盘', icon: 'inbox', group: 'RFQ',
+  }]);
+  assert.equal(plugin.routes.submissions.permission, 'plugins:manage');
+  assert.equal(plugin.routes.submissions.public, undefined);
+});
+
 function bucketFixture() {
   const objects = new Map();
   return {

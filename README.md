@@ -349,6 +349,8 @@ Resend API Key 在 EmDash 插件设置中加密保存；通知和系统邮件共
 
 ## 8. RFQ 架构与后台对接
 
+客户询盘在后台左侧 **插件 → RFQ → RFQ 询盘** 查看，也可直接访问 `/_emdash/admin/plugins/belaro-rfq/inquiries`。点击记录查看详情和下载附件。导航由 `src/plugins/rfq-admin-config.mjs` 统一声明，构建配置与原生插件的 `admin.entry` / `admin.pages` 共用，避免直链可打开但左侧没有入口。修改后需重新部署并刷新后台；详细排查见 [RFQ 后台导航](docs/EMDASH-MIGRATION.md#rfq-后台导航入口)。
+
 表单读取 EmDash `rfq_settings` 中的标题、说明、字段布局、选项与动态提示，英中分别配置。表单以同源 multipart 请求提交至 `POST /_emdash/api/plugins/belaro-rfq/submit`；服务端重新校验配置、必填字段、选项和附件。
 
 完整请求体限制为 8,388,608 bytes（8 MiB），超限返回 413。询盘存入插件私有存储，图纸保存于私有目录，不进入公开媒体库。后台 RFQ 询盘页面提供状态筛选、分页、详情、状态更新和受权限保护的附件下载。
