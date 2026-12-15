@@ -158,7 +158,7 @@ export default defineConfig({
       name: 'belaro-sitemap',
       hooks: {
         'astro:build:done': async ({ pages, dir }) => {
-          // SSR 路由没有静态 HTML；EmDash 在运行时提供站点地图。
+          // SSR 路由没有静态 HTML；Cloudflare 站点地图由公开快照构建生成，Node 保留 EmDash 运行时路由。
           if (pages.length === 0) return;
         for (const { pathname } of pages) {
           if (!pathname.startsWith('/zh-cn/')) continue;

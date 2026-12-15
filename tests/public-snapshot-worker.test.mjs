@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { unstable_dev } from 'wrangler';
 import { parseHTML } from 'linkedom';
+import { createHash } from 'node:crypto';
+import { sitemapUrl } from '../scripts/public-sitemap.mjs';
 
 const manifestPath = new URL('../dist/client/__public-snapshots/manifest.json', import.meta.url);
 
@@ -15,6 +17,34 @@ test('生产 Worker 的真实快照、静态资源与动态分流', { skip: !exi
     experimental: { disableExperimentalWarning: true, watch: false },
   });
   try {
+    await t.test('站点地图由静态资源返回，与快照清单和 canonical 一致', async () => {
+      const url = `${manifest.site}/sitemap.xml`;
+      const response = await worker.fetch(url);
+      assert.equal(response.status, 200);
+      assert.match(response.headers.get('content-type'), /application\/xml/);
+      assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+      assert.equal(response.headers.has('set-cookie'), false);
+      const xml = await response.text();
+      assert.equal(xml, readFileSync(new URL('../dist/client/sitemap.xml', import.meta.url), 'utf8'));
+      assert.equal(createHash('sha256').update(xml).digest('hex'), manifest.sitemap.sha256);
+      const urls = [...parseHTML(xml).document.querySelectorAll('loc')].map(element => element.textContent);
+      assert.equal(urls.length, manifest.sitemap.urlCount);
+      const expected = [];
+      for (const { path } of manifest.pages) {
+        const relative = path === '/' ? 'index.html' : `${path.slice(1, -1)}.html`;
+        const html = readFileSync(new URL(`../dist/client/__public-snapshots/${relative}`, import.meta.url), 'utf8');
+        const canonical = sitemapUrl(parseHTML(html).document, new Response(''), path, manifest.site);
+        if (canonical) expected.push(canonical);
+      }
+      assert.deepEqual(urls, [...new Set(expected)].sort());
+      const head = await worker.fetch(url, { method: 'HEAD' });
+      assert.equal(head.status, 200);
+      assert.equal(await head.text(), '');
+      const etag = response.headers.get('etag');
+      assert.ok(etag);
+      assert.equal((await worker.fetch(url, { headers: { 'If-None-Match': etag } })).status, 304);
+      assert.equal(await (await worker.fetch(url, { headers: { Cookie: 'astro-session=invalid-test-session' } })).text(), xml);
+    });
     await t.test('清单内所有公开页面都直接返回快照', async () => {
       assert.ok(manifest.pages.length >= 44);
       for (const { path } of manifest.pages) {

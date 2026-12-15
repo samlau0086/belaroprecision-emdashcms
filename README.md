@@ -155,7 +155,9 @@ Quality 页面按七项采购问题提供主题锚点、评审要点和询价入
 
 About 页面区分自有 CNC 加工能力和通过东莞、深圳供应商协调的二次工艺，并列出外协范围确认、图纸及批次交接、回件检查和偏差处理等需按订单确认的控制要求。联系方式复用 `src/config.ts`，不在 About 显示中文法定名称。页面已接入用户提供的车间场景图片作为加工与检验语境展示；设备型号清单和团队资料仍未公开，具体设备、人员及图片来源真实性仍须在供应商评审时核实。邮箱收件、WhatsApp 账号和现场地址未通过此次代码测试作外部核验。
 
-已实现页面 Title、Meta Description、Canonical、英文 `lang` 和图片 Alt。全站页脚提供隐私、Cookie 与使用条款入口。构建时根据 Astro 生成的页面自动生成 `/sitemap.xml`；`/robots.txt` 允许公开页面抓取并列出 sitemap，明确允许 OAI-SearchBot、Claude-SearchBot 和 PerplexityBot。通配规则和上述搜索爬虫规则均声明 `search=yes, ai-input=yes, ai-train=yes`，允许搜索、AI 回答及模型训练使用内容；默认通配抓取规则允许其他爬虫。Content Signals 是使用偏好声明，仍需核实线上 Cloudflare 配置是否覆盖该声明。容器 Nginx 为页面响应提供指向 sitemap 的 Link 头。已实现行业化自定义 404 页面；当前未实现 Open Graph、Twitter Card、结构化数据、分析统计、广告转化、自动报价、订单管理或站内登录。
+已实现页面 Title、Meta Description、Canonical、英文 `lang` 和图片 Alt。全站页脚提供隐私、Cookie 与使用条款入口。Cloudflare 的 `npm run build:cloudflare:public` 在公开快照全部校验后，根据同一批 HTML 的 canonical 与索引指令生成 `dist/client/sitemap.xml`，由 Static Assets 直接提供；排除 noindex、非规范别名及私有路由，URL 去重、排序并按 XML 转义，不伪造 lastmod。`public/_headers` 为该文件设置 XML 类型和 `public, max-age=0, must-revalidate`，支持 ETag 条件请求；地图生成失败会阻止部署。仅运行 `npm run build:cloudflare` 不生成这份地图，Node 开发及 standalone 仍保留 EmDash 运行时 sitemap。发布、撤稿或修改 canonical/noindex 后，须重新构建部署以同步公开页面和地图。详见 [静态站点地图](docs/PUBLIC-SNAPSHOTS.md#静态站点地图)。
+
+`/robots.txt` 允许公开页面抓取并列出 sitemap，明确允许 OAI-SearchBot、Claude-SearchBot 和 PerplexityBot。通配规则和上述搜索爬虫规则均声明 `search=yes, ai-input=yes, ai-train=yes`，允许搜索、AI 回答及模型训练使用内容；默认通配抓取规则允许其他爬虫。Content Signals 是使用偏好声明，仍需核实线上 Cloudflare 配置是否覆盖该声明。已实现行业化自定义 404 页面；当前未实现 Open Graph、Twitter Card、结构化数据、分析统计、广告转化、自动报价、订单管理或站内登录。
 
 Agent 可发现性上线验收：发布后通过正式域名检查 `/robots.txt`、`/sitemap.xml`、首页 Link 响应头和 `Accept: text/markdown` 内容协商；若 Cloudflare 的 robots 管理或缓存覆盖源站，需要在控制台检查现有规则并清除相关 URL 缓存。本仓库已在 Astro 构建阶段生成 Markdown，并由生产 Nginx 按 `Accept` 返回，无需 Cloudflare Markdown for Agents；实现和验证方式见 [docs/AGENT-MARKDOWN.md](docs/AGENT-MARKDOWN.md)。DNS-AID 需真实 Agent 服务及 DNS/DNSSEC 配置；OAuth、API catalog、MCP、WebMCP 等仅在实际提供对应服务时发布，不以虚构元数据刷分。检测分数取决于第三方规则和线上配置，不能保证达到特定分数。
 

@@ -62,12 +62,12 @@ test('生成器拒绝会话、旧快照、错误页、开发资源和用户信�
   const clean = '<html><head><title>公开页面</title></head><body><main>正文</main></body></html>';
   const response = new Response('', { headers: { 'content-type': 'text/html' } });
   assert.ok(validateSnapshot(clean, response, '/'));
+  assert.ok(validateSnapshot(clean.replace('</head>', '<meta name="robots" content="noindex"></head>'), response, '/about/'));
   assert.ok(validateSnapshot(clean.replace('</head>', '<meta name="robots" content="noindex"></head>'), response, '/zh-cn/blog/'));
   for (const html of [
     clean.replace('<main>', '<main data-user-email="private@example.com">'),
     clean.replace('<main>', '<main><script src="/@vite/client"></script>'),
     clean.replace('<main>', '<main><img src="http://localhost:8787/a.png">'),
-    clean.replace('</head>', '<meta name="robots" content="noindex"></head>'),
     '<html><title>Error</title></html>',
   ]) assert.throws(() => validateSnapshot(html, response, '/'));
   assert.throws(() => validateSnapshot(clean, htmlResponse(), '/'));

@@ -10,6 +10,7 @@ import { getPlatformProxy, unstable_dev } from 'wrangler';
 import { siteBusinessPaths, chinesePath } from '../src/lib/site-paths.mjs';
 import { publicPath, snapshotPrefix } from '../src/lib/public-snapshots.mjs';
 import { localizedBlogPath } from '../src/lib/blog-i18n.mjs';
+import { buildSitemap, sitemapUrl } from './public-sitemap.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const exec = promisify(execFile);
@@ -133,10 +134,8 @@ export function validateSnapshot(html, response, path) {
     throw new Error(`${path} 返回了会话或旧快照，停止生成`);
   }
   const { document } = parseHTML(html);
-  const emptyBlogListing = ['/blog/', '/zh-cn/blog/'].includes(path);
-  if (!document.querySelector('main') || !document.querySelector('title')?.textContent.trim() ||
-      !emptyBlogListing && document.querySelector('meta[name="robots"]')?.content.includes('noindex')) {
-    throw new Error(`${path} 缺少公开正文，或不允许索引`);
+  if (!document.querySelector('main') || !document.querySelector('title')?.textContent.trim()) {
+    throw new Error(`${path} 缺少公开正文`);
   }
   if (document.querySelector('[data-emdash-toolbar], [data-user-email]:not([data-user-email=""]), [data-user-name]:not([data-user-name=""])') ||
       html.includes('/@vite/client') || html.includes('<!-- EmDash Toolbar -->')) {
@@ -181,6 +180,7 @@ export async function buildPublicSnapshots() {
   let worker;
   const pages = new Set([...siteBusinessPaths, ...siteBusinessPaths.map(chinesePath), '/blog/', '/zh-cn/blog/']);
   const receipts = [];
+  const sitemapUrls = [];
   const requestPage = path => worker.fetch(new URL(path, site).href, {
     redirect: 'manual',
     headers: { 'X-Forwarded-Host': new URL(site).host, 'X-Forwarded-Proto': 'https' },
@@ -194,6 +194,8 @@ export async function buildPublicSnapshots() {
       const response = await requestPage(path);
       const html = await response.text();
       const document = validateSnapshot(html, response, path);
+      const canonical = sitemapUrl(document, response, path, site);
+      if (canonical) sitemapUrls.push(canonical);
       for (const element of document.querySelectorAll('script[src], link[rel="stylesheet"][href]')) {
         const url = new URL(element.getAttribute('src') || element.getAttribute('href'), site);
         if (url.origin === new URL(site).origin && url.pathname.startsWith('/_astro/')) {
@@ -209,11 +211,14 @@ export async function buildPublicSnapshots() {
       console.log(`已生成 ${receipts.length}：${path}`);
       if (pages.size > 10000) throw new Error('页面数量异常，停止生成');
     }
+    const sitemap = buildSitemap(sitemapUrls, site);
+    await writeFile(join(stage, 'sitemap.xml'), sitemap.xml, 'utf8');
     await writeFile(join(stage, 'manifest.json'), JSON.stringify({
       generatedAt: new Date().toISOString(), site,
       database: config.d1_databases.find(db => db.binding === 'DB').database_id,
       sourceCapturedAt: worker.sourceCapturedAt,
       sourceSha256: worker.sourceSha256,
+      sitemap: { path: '/sitemap.xml', urlCount: sitemap.urlCount, sha256: createHash('sha256').update(sitemap.xml).digest('hex') },
       pages: receipts,
     }, null, 2));
     // Windows 上先关闭静态资源监听器，释放目录句柄后再切换完整快照。
@@ -222,12 +227,18 @@ export async function buildPublicSnapshots() {
     await rm(previous, { recursive: true, force: true });
     let hadPrevious = false;
     try { await rename(target, previous); hadPrevious = true; } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    try { await rename(stage, target); } catch (error) {
+    let installed = false;
+    try {
+      await rename(stage, target);
+      installed = true;
+      await rename(join(target, 'sitemap.xml'), join(output, 'sitemap.xml'));
+    } catch (error) {
+      if (installed) await rename(target, stage);
       if (hadPrevious) await rename(previous, target);
       throw error;
     }
     await rm(previous, { recursive: true, force: true });
-    console.log(`公开快照生成完成：${receipts.length} 页；尚未部署`);
+    console.log(`公开快照生成完成：${receipts.length} 页，站点地图 ${sitemap.urlCount} 个 URL；尚未部署`);
   } finally {
     await worker?.dispose();
     await rm(stage, { recursive: true, force: true });
