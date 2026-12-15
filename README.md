@@ -1,6 +1,6 @@
 # Belaro Precision — Astro 企业网站
 
-> **当前架构状态（2026-12-14）**：项目已接入 EmDash 1.7，使用 Astro 6 SSR + Node standalone 运行，EmDash 管理后台为 `/_emdash/admin`，SQLite 与上传媒体保存在 `data/`。42 个中英文业务及政策页面已接入网站区块，9,767 个文案和图片字段支持原生可视化编辑和字段批注。Blog 正文从 EmDash `posts` 读取，7 篇历史文章及 15 个独立媒体已迁入本机。RFQ 表单配置、字段布局、动态提示和选项读取 EmDash `rfq_settings`；询盘由 EmDash 原生插件接收，专用后台页支持筛选、搜索、详情、状态更新和私有图纸下载；新询盘可通过 EmDash 邮件 provider 通知，完整请求体上限 8 MiB。旧后台代码、配置和工具已移除，当前仅支持 Node SSR 发布。初始化、编辑范围及验证步骤见 [EmDash 改造与维护](docs/EMDASH-MIGRATION.md)。
+> **当前架构状态（2026-12-15）**：项目默认仍以 Astro 6 SSR + Node standalone 使用本机 SQLite 和文件存储；另有 Cloudflare staging Worker `belaro-precision.belaroprecision.workers.dev`，已验证首页、中文首页、Blog、EmDash 管理页和 `/healthz` 返回 200。Staging D1 已有 EmDash 表结构，但尚未导入网站内容；R2 媒体与私有附件迁移、RFQ 私有 R2 适配及完整验收仍未完成，不能作为生产站点使用。EmDash 管理后台为 `/_emdash/admin`。42 个中英文业务及政策页面已接入网站区块，9,767 个文案和图片字段支持原生可视化编辑和字段批注。Blog 正文从 EmDash 读取；本机保存有 7 篇历史文章及 15 个独立媒体。RFQ 表单配置、字段布局、动态提示和选项读取 EmDash；询盘由原生插件接收，完整请求体上限 8 MiB。Cloudflare 迁移进度与验收边界见 [部署说明](docs/DEPLOYMENT.md)。
 
 
 ## 1. 项目简介与当前状态
@@ -9,7 +9,7 @@
 
 历史迁移采用数据库副本试导入、原始正文逐段校验、媒体 SHA256 校验及不覆盖内容的种子导入。当前数据库备份为 `data/backups/before-wxr-final/emdash.db`，迁移包为 `migration/verified-wxr-20261214-final/`。这些路径只在本机存在且已忽略提交；部署时需要同步实际数据库和 `data/uploads/`，不能只部署代码。详细步骤和验证边界见 [历史内容与清理记录](docs/CONTENT-MIGRATION.md)。
 
-网站采用 Astro SSR，由 Node.js standalone 服务运行；`/zh-cn/` 中文页面复用 Astro 页面模板和本地语言数据作为初始内容，随后在公共布局中读取 EmDash `site_sections` 的已发布或管理员草稿字段。RFQ 表单配置和询盘提交也由 EmDash 提供。模板和词典负责页面结构及默认内容；已迁入内容不会因修改词典自动更新。内部业务链接按当前语言增加 `/zh-cn/` 前缀；脚本、样式、代码及表单提交值保持稳定英文值。Blog 文章运行时使用 EmDash。
+网站生产默认采用 Astro SSR 和 Node.js standalone；Cloudflare staging 使用 Astro Cloudflare adapter、D1、R2 与 Session KV。`/zh-cn/` 中文页面复用 Astro 页面模板和本地语言数据作为初始内容，运行时再读取 EmDash 网站区块。模板和词典负责页面结构及默认内容；已迁入内容不会因修改词典自动更新。内部业务链接按当前语言增加 `/zh-cn/` 前缀；脚本、样式、代码及表单提交值保持稳定英文值。Blog 文章运行时使用 EmDash。
 
 Astro i18n 已声明 `en` 和 `zh-cn`，使 EmDash 后台能管理两种文章语言及分类。Blog 列表分别查询两个语言集合，文章按原生翻译组切换；没有中文译文的文章不生成虚假中文地址。现有 `site_sections`、首页与 `rfq_settings` 继续显式查询原生 `en` 记录，通过既有页面路径或自定义语言字段区分中英文，避免启用 i18n 后漏读已有业务内容。开发模式对原生正文编辑器统一预构建 TipTap/ProseMirror 依赖，避免重复插件实例导致正文空白。
 
@@ -56,13 +56,16 @@ EmDash 提供站点内容管理后台、SSR 集成和 SQLite 数据库；业务�
 
 ## 3. 目录结构
 
+Git 提交边界：`wrangler.jsonc` 保留在版本管理中，用于记录 Cloudflare 资源绑定及非敏感配置；真实密钥不得写入其中。Wrangler 本地密钥文件 `.dev.vars`、`.dev.vars.*`、EmDash 导出包 `*.emdash`，以及已有的 `data/`、`.wrangler/` 和 `.env` 文件均忽略提交；`.env.example` 与 `.dev.vars.example` 可作为不含真实密钥的示例文件提交。忽略规则不会自动取消对已跟踪文件的跟踪。
+
 ```text
 .
 ├── AGENTS.md                 # 项目开发规范
 ├── README.md                 # 项目说明与核查记录
 ├── package.json              # 依赖与 dev/build/preview 脚本
 ├── package-lock.json         # npm 依赖锁文件
-├── astro.config.mjs          # SSR、EmDash 与 Node adapter 配置
+├── astro.config.mjs          # SSR、EmDash 与 Node/Cloudflare adapter 配置
+├── wrangler.jsonc            # Cloudflare staging Worker、D1、R2 与 KV 绑定
 ├── src/live.config.ts        # EmDash Live Collection 配置
 ├── seed/seed.json            # EmDash 内容模型及示例记录
 ├── tsconfig.json             # TypeScript 严格配置及路径别名
@@ -83,7 +86,7 @@ EmDash 提供站点内容管理后台、SSR 集成和 SQLite 数据库；业务�
 └── node_modules/             # 本地依赖，Git 忽略
 ```
 
-目标部署平台为 Cloudflare，当前项目仍为 Node SSR、本地 SQLite 与文件存储，尚未完成 Workers、D1、R2 适配。按要求已移除 GitHub Actions 自动发布与专用部署脚本；当前没有自动部署入口。`Dockerfile` 与 `compose.yaml` 仅保留为手动 Node 容器运行工具，不用于自动发布。现状与后续适配条件见 [部署说明](docs/DEPLOYMENT.md)，EmDash 内容编辑和运行见 [迁移文档](docs/EMDASH-MIGRATION.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
+目标部署平台为 Cloudflare。`codex/cloudflare-migration` 分支已有成功的 Cloudflare 构建和 staging Worker；首页、中文首页、Blog、管理页面及读取 CMS 设置的健康端点均通过 HTTP 验收。Staging 目前只有数据库结构、没有本机内容或媒体；RFQ 私有附件仍需改用 R2，生产资源与正式域名也尚未配置。按要求已移除 GitHub Actions 自动发布与专用部署脚本；当前没有自动部署入口。`Dockerfile` 与 `compose.yaml` 仅保留为手动 Node 容器运行工具，不用于 Cloudflare 发布。现状与后续适配条件见 [部署说明](docs/DEPLOYMENT.md)，EmDash 内容编辑和运行见 [迁移文档](docs/EMDASH-MIGRATION.md)。当前没有 CHANGELOG.md 或嵌套 AGENTS.md。
 
 Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-env.d.ts`、合并种子 `seed/site.json` 与 `seed/rfq.json`、运行数据、迁移和翻译备份、SQLite 文件及其 WAL/SHM 文件、根目录 `.tmp*` 临时产物、日志和测试报告。基础种子、网站区块种子及绑定、`.agents/` skills、`.mcp.json` 和 `.env.example` 继续版本管理。忽略规则不会自动移除已暂存文件；清理索引时仅移除生成文件的跟踪，保留本机文件及其他暂存内容。
 
@@ -469,9 +472,9 @@ npm run build
 node ./dist/server/entry.mjs
 ```
 
-当前应用为 Node standalone SSR，默认端口 3000；手动 Docker Compose 默认映射至宿主机 `127.0.0.1:8080`。目标部署平台是 Cloudflare，但当前尚未完成对应适配；GitHub Actions 自动发布和专用远程部署脚本已移除。推送代码不会由本仓库工作流触发部署。
+当前默认应用仍为 Node standalone SSR，默认端口 3000；手动 Docker Compose 默认映射至宿主机 `127.0.0.1:8080`。Cloudflare staging 使用 `@astrojs/cloudflare`、EmDash D1/R2 适配器和 Wrangler，构建命令为 `npm run build:cloudflare`。Staging Worker 已部署并完成基本页面及 D1 读取检查；尚未导入本机内容和媒体，且 RFQ 私有附件仍依赖本地文件系统。GitHub Actions 自动发布和专用远程部署脚本已移除。推送代码不会由本仓库工作流触发部署。
 
-Cloudflare 上线需要适配 Workers、D1、R2 和 RFQ 私有附件存储，并迁移现有内容、媒体及原加密密钥。当前本机数据和功能保持原有 Node 运行方式，不能把已有 `dist/` 当成静态 Pages 站点上传后视为完整上线。适配条件、手动运行与数据保护说明见 [部署指南](docs/DEPLOYMENT.md)。
+Cloudflare 生产上线仍需迁移现有内容、媒体及原加密密钥，完成 RFQ 私有 R2 适配、邮件配置和备份恢复验证。当前本机数据和功能保持原有 Node 运行方式，不能把已有 `dist/` 当成静态 Pages 站点上传后视为完整上线。适配条件、手动运行与数据保护说明见 [部署指南](docs/DEPLOYMENT.md)。
 
 旧静态 Pages 和 Nginx 发布文件已移除；HTML 正文转换工具继续保留，当前 SSR 不以旧静态 Markdown 测试作为发布门槛，见 [Agent 内容说明](docs/AGENT-MARKDOWN.md)。
 

@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "belaro-precision",
+	"account_id": "daa82f70ae7842c9f91e9590dc112918",
+	"compatibility_date": "2026-12-14",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "belaro-precision-staging",
+			"database_id": "d6976864-5edc-4b9a-a04c-e3c48e320414",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "belaro-precision-media-staging",
+			"remote": true
+		},
+		{
+			"binding": "PRIVATE_FILES",
+			"bucket_name": "belaro-precision-private-staging",
+			"remote": true
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "ebad3cb36cfa49e3a95aec9061c9281c"
+		}
+	],
+	"vars": {
+		"DEPLOY_TARGET": "cloudflare",
+		"EMDASH_SITE_URL": "https://belaroprecision.com",
+		"EMDASH_D1_BINDING": "DB",
+		"EMDASH_R2_BINDING": "MEDIA"
+	}
+}

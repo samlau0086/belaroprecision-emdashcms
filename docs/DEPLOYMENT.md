@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-目标平台为 Cloudflare。当前代码仍使用 Astro 6、`@astrojs/node` standalone adapter、本地 SQLite 与文件存储，尚不能作为完整的 Cloudflare Workers 应用发布。
+目标平台为 Cloudflare。当前分支已接入 Astro 6 兼容的 `@astrojs/cloudflare`、EmDash 1.7.1 的 `@emdash-cms/cloudflare`、D1/R2 配置入口和 Wrangler 配置；完整生产迁移尚未完成，当前仍保留 Node、SQLite 和本地文件存储作为默认本地运行模式。Staging Worker `https://belaro-precision.belaroprecision.workers.dev` 已部署。首页、中文首页、Blog、管理后台和 `/healthz` 均返回 HTTP 200；`/healthz` 会查询 CMS 站点设置，证明 Worker 可运行时读取 D1。Staging D1 已安装表结构，但业务内容表当前均为 0 条记录。本机内容、媒体和 RFQ 附件尚未迁入。Cloudflare staging 另有 `SESSION` KV namespace，供 Astro/EmDash 管理员会话使用。
 
 按要求已移除 GitHub Actions 自动部署工作流、远程部署脚本与专用运行配置模板。当前没有仓库内自动部署入口，不要求配置 SSH 或远程服务器凭证；也没有尚未验证的 Cloudflare 发布工作流。此变更需提交并合并至实际发布分支后才影响 GitHub 上的工作流。已有平台后台配置的 Git 自动构建不由仓库文件控制，本次未修改线上平台设置。
 
@@ -10,15 +10,19 @@
 
 ## Cloudflare 适配条件
 
-EmDash 官方支持 Cloudflare Workers、D1 与 R2；当前项目尚未完成以下工作：
+Cloudflare 构建模式可通过 `npm run build:cloudflare` 验证，Wrangler 配置位于 `wrangler.jsonc`。当前尚未完成以下生产工作：
 
-1. 将 Astro adapter 接入 `@astrojs/cloudflare`，配置 `@emdash-cms/cloudflare`、Worker 入口及 Wrangler 绑定。
-2. 将当前本地 SQLite 切换为 D1，并验证现有内容模型、Blog、评论层级、投票和询盘数据迁移。
-3. 将 EmDash 本地媒体迁入 R2，验证媒体读取、上传、图片处理与前端可视化编辑。
-4. 将 `src/plugins/rfq.mjs` 对 `node:fs/promises` 的附件读写改为私有对象存储；附件下载必须继续检查后台身份和权限，不能直接作为公开媒体存放。保留完整请求体 8 MiB 上限及现有表单校验。
+1. 将本机 EmDash 内容包导入 staging D1；导入前先生成并审核 EmDash CLI 的差异方案。
+2. 将 EmDash 本地媒体迁入 staging R2，验证媒体读取、上传、图片处理与前端可视化编辑。
+3. 将 `src/plugins/rfq.mjs` 对 `node:fs/promises` 的附件读写改为私有 R2；附件下载必须继续检查后台身份和权限，不能直接作为公开媒体存放。保留完整请求体 8 MiB 上限及现有表单校验。
+4. 将历史 RFQ 私有附件迁入私有 staging R2，并验证原有权限边界。
 5. 配置正式站点地址、原有加密密钥、邮件通知和 Turnstile，完成 Cloudflare 环境下的真实集成验收及备份恢复验证。
 
-本机 SQLite 文件、`data/uploads/` 和 `data/private-rfq/` 不会因上传代码自动迁入 D1/R2。当前没有执行云端资源创建、数据导入、密钥上传或远程部署。后续只有在上述功能通过验收后，才应新增 Cloudflare 自动发布流程。
+本机 SQLite 文件、`data/uploads/` 和 `data/private-rfq/` 不会因上传代码自动迁入 D1/R2。当前已创建 staging KV 并部署 staging Worker，但尚未导入内容、媒体、私有附件或密钥。`wrangler.jsonc` 指向 staging 资源，不能直接用于生产发布。后续只有在上述功能通过验收后，才应配置生产资源和正式域名。
+
+### Staging 管理员初始化
+
+Staging 数据库尚无管理员账号。首次打开 [staging 管理后台](https://belaro-precision.belaroprecision.workers.dev/_emdash/admin/setup) 时，EmDash 会启动初始化流程并要求注册 Passkey。请由站点负责人本人在浏览器中完成首个管理员创建；不要把密码、Passkey 恢复信息或密钥发送到聊天中。完成后即可生成本机到 staging 的内容导入分析方案。导入会修改 staging D1，因此必须先审阅差异方案，再单独确认执行。
 
 适配依据：[EmDash 官方文档](https://docs.emdashcms.com/)。具体接口以项目所用版本及官方 Cloudflare 配置说明为准。
 
@@ -30,6 +34,14 @@ EmDash 官方支持 Cloudflare Workers、D1 与 R2；当前项目尚未完成以
 npm ci
 npm run dev
 ```
+
+Cloudflare 构建入口检查：
+
+```bash
+npm run build:cloudflare
+```
+
+该命令只验证 Worker 构建，不代表 D1/R2 已有数据，也不代表 RFQ 私有附件已经完成迁移。
 
 开发地址默认为 `http://localhost:4321/`，EmDash 管理后台为 `http://localhost:4321/_emdash/admin`。生产构建检查：
 

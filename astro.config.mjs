@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import emdash, { local } from 'emdash/astro';
 import { sqlite } from 'emdash/db';
+import { d1, r2 } from '@emdash-cms/cloudflare';
 import resend from 'emdash-resend-email';
 import { analyticsPlugin } from '@moorage/plugin-analytics';
 import { googleSettingsSchema } from './src/plugins/google-services.mjs';
@@ -13,6 +15,7 @@ import { parseHTML } from 'linkedom';
 import siteTranslations from './src/data/site-zh-cn.generated.json' with { type: 'json' };
 
 const site = 'https://belaroprecision.com';
+const isCloudflareTarget = process.env.DEPLOY_TARGET === 'cloudflare';
 
 function translateFormattedText(document, element) {
   if (element.querySelector('a,button,input,svg,code')) return false;
@@ -75,7 +78,9 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'zh-cn'],
   },
-  adapter: node({ mode: 'standalone' }),
+  adapter: isCloudflareTarget
+    ? cloudflare({ remoteBindings: process.env.CLOUDFLARE_REMOTE_BINDINGS !== 'false' })
+    : node({ mode: 'standalone' }),
   vite: {
     server: { strictPort: true },
     // 原生正文编辑器与后台共用同一组 ProseMirror 实例，避免开发模式重复插件键。
@@ -115,11 +120,18 @@ export default defineConfig({
     react({ exclude: /\/node_modules\// }),
     emdash({
       siteUrl: process.env.EMDASH_SITE_URL || undefined,
-      database: sqlite({ url: process.env.EMDASH_DATABASE_URL || 'file:./data/emdash.db' }),
-      storage: local({
-        directory: './data/uploads',
-        baseUrl: '/_emdash/api/media/file',
-      }),
+      database: isCloudflareTarget
+        ? d1({ binding: process.env.EMDASH_D1_BINDING || 'DB', session: 'disabled' })
+        : sqlite({ url: process.env.EMDASH_DATABASE_URL || 'file:./data/emdash.db' }),
+      storage: isCloudflareTarget
+        ? r2({
+          binding: process.env.EMDASH_R2_BINDING || 'MEDIA',
+          publicUrl: process.env.EMDASH_MEDIA_PUBLIC_URL || undefined,
+        })
+        : local({
+          directory: './data/uploads',
+          baseUrl: '/_emdash/api/media/file',
+        }),
       plugins: [resend, {
         ...analyticsPlugin(),
         entrypoint: fileURLToPath(new URL('./src/plugins/analytics.mjs', import.meta.url)).replaceAll('\\', '/'),
