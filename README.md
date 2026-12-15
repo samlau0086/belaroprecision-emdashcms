@@ -490,6 +490,7 @@ Cloudflare 生产上线仍需迁移现有内容、媒体及原加密密钥，完
 
 - [EmDash 内容编辑与邮件配置](docs/EMDASH-MIGRATION.md)
 - [SSR 部署](docs/DEPLOYMENT.md)
+- [Cloudflare 缓存与安全规则](docs/CLOUDFLARE-CACHE-SECURITY.md)
 - [Blog 多语言维护](docs/BLOG-I18N.md)
 - [Blog 评论与多层回复](docs/BLOG-COMMENTS.md)
 - [历史内容与清理记录](docs/CONTENT-MIGRATION.md)

@@ -10,6 +10,8 @@
 
 ## Cloudflare 适配条件
 
+控制台 Cache Rules、Security Rules、限流建议及 Worker 页面缓存的实现边界见 [Cloudflare 缓存与安全配置](CLOUDFLARE-CACHE-SECURITY.md)。该文档是待实施方案，不代表线上规则或整页缓存已经启用；资源超限仍需结合 Worker 日志确认原因。
+
 Cloudflare 构建模式可通过 `npm run build:cloudflare` 验证，Wrangler 配置位于 `wrangler.jsonc`。当前尚未完成以下生产工作：
 
 1. 将本机 EmDash 内容包导入 staging D1；导入前先生成并审核 EmDash CLI 的差异方案。
