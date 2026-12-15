@@ -51,23 +51,106 @@
 
 ## 3. Security Rules
 
-打开域名的 **Security → Security rules → Custom rules**。下列两条规则均采用 **Block**。
+打开域名的 **Security → Security rules → Custom rules**。下列四条规则均采用 **Block**，按 S1 到 S4 排列。它们是针对本项目路由的严格方案，不依赖固定 IP。不要在前面添加对整个后台或 API 的 Skip，否则后面的拦截可能不执行。
 
-### S1：禁止网站不使用的方法
-
-```text
-(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and http.request.method in {"TRACE" "TRACK" "CONNECT"})
-```
-
-保留 GET、HEAD、POST、OPTIONS、PUT、PATCH 和 DELETE，避免影响后台、上传及接口。
-
-### S2：拦截常见敏感文件及旧后台扫描
+### S1：按路径限制 HTTP 方法
 
 ```text
-(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and (lower(http.request.uri.path) eq "/.git" or starts_with(lower(http.request.uri.path), "/.git/") or starts_with(lower(http.request.uri.path), "/.env") or lower(http.request.uri.path) eq "/wp-admin" or starts_with(lower(http.request.uri.path), "/wp-admin/") or lower(http.request.uri.path) in {"/wp-login.php" "/xmlrpc.php" "/wp-config.php"}))
+(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and (
+  not (http.request.method in {"GET" "HEAD" "POST" "OPTIONS" "PUT" "PATCH" "DELETE"})
+  or (
+    not starts_with(http.request.uri.path, "/_emdash/api/")
+    and not starts_with(http.request.uri.path, "/api/blog/comments/")
+    and not (http.request.method in {"GET" "HEAD"})
+  )
+  or (
+    starts_with(http.request.uri.path, "/api/blog/comments/")
+    and not (http.request.method in {"GET" "HEAD" "POST"})
+  )
+  or (
+    http.request.uri.path eq "/_emdash/api/plugins/belaro-rfq/submit"
+    and http.request.method ne "POST"
+  )
+))
 ```
 
-本项目后台为 `/_emdash/admin`。保留 `/wp-content/`：历史媒体可能仍引用该路径。不要阻断所有 `.json`、所有含查询参数的请求或全部非 GET 请求，也不要按 User-Agent 名称将 CLI 一概拦截。
+普通页面、静态资源、健康检查和后台页面只接受 GET/HEAD；评论接口只接受 GET/HEAD/POST；RFQ submit 只接受 POST。EmDash API 保留 GET/HEAD/POST/OPTIONS/PUT/PATCH/DELETE，由应用继续逐接口校验方法、身份与权限。TRACE、TRACK、CONNECT、WebDAV 等其他方法全站拦截。允许一种方法不代表允许匿名访问。
+
+这里刻意不对所有 EmDash API 逐条建立方法白名单，以免遗漏 CMS、OAuth、迁移或插件路由。后续新增 Astro Actions、其他 `/api/` 路由、跨域预检或 WebDAV 等功能前，必须同步调整规则；当前页面并不需要跨域 OPTIONS。不要先全站禁止 PUT/PATCH/DELETE，再通过跳过全部安全检查修复后台。
+
+### S2：屏蔽所有 PHP 及其他非本项目脚本入口
+
+```text
+(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and (
+  lower(url_decode(raw.http.request.uri.path, "r")) contains ".php"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".phtml"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".pht"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".phar"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".asp"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".jsp"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".cgi"
+  or lower(url_decode(raw.http.request.uri.path, "r")) contains ".fcgi"
+))
+```
+
+不区分请求方法、登录状态或扩展名是否位于末尾。路径中只要出现 `.php` 就拦截，包括 `.PHP`、`.php7`、`.php/extra` 和 `.php.jpg`；同时拦截本项目不使用的 ASP、JSP、CGI 等脚本入口。使用原始路径递归 URL 解码后转小写，覆盖百分号编码形式。
+
+这是有意采用的激进路径匹配：正常文章 slug 或公开附件名若含有这些片段也会被拦截，需要改名。只检查路径，不因查询参数或正文提到 PHP 就封禁，例如 `/blog/?q=php` 不应受影响。不向本地或线上真实写入脚本做测试。
+
+### S3：屏蔽敏感文件、隐藏路径及源码目录
+
+```text
+(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and (
+  (
+    lower(url_decode(raw.http.request.uri.path, "r")) contains "/."
+    and not starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/.well-known/")
+    and lower(url_decode(raw.http.request.uri.path, "r")) ne "/_emdash/.well-known/auth"
+  )
+  or lower(url_decode(raw.http.request.uri.path, "r")) in {"/package.json" "/package-lock.json" "/wrangler.json" "/wrangler.jsonc" "/astro.config.mjs" "/tsconfig.json" "/compose.yaml" "/dockerfile" "/readme.md" "/agents.md"}
+  or lower(url_decode(raw.http.request.uri.path, "r")) in {"/src" "/node_modules" "/data" "/migration" "/translation-work" "/seed" "/scripts" "/tests"}
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/src/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/node_modules/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/data/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/migration/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/translation-work/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/seed/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/scripts/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/tests/")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".db")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".sqlite")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".sqlite3")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".sql")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".emdash")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".bak")
+  or ends_with(lower(url_decode(raw.http.request.uri.path, "r")), ".map")
+))
+```
+
+普通路径中的隐藏文件及目录全部封禁，覆盖 `.env`、`.git`、`.dev.vars` 等探测；根目录源码配置、数据库、迁移包、备份和 source map 也不应公开。
+
+保留根目录 `/.well-known/` 协议路径及 EmDash 已核实的 `/_emdash/.well-known/auth`，否则会破坏 CLI 登录发现。此处仅是不匹配该隐藏路径条件，并非跳过其他 WAF、方法限制或应用鉴权。后续 EmDash 升级新增发现端点时，需同步检查。根目录 `.well-known` 路径仍必须由应用仅提供明确的公开协议文件，不得作为任意文件下载入口。
+
+### S4：屏蔽旧后台和非本项目管理入口
+
+```text
+(http.host in {"belaroprecision.com" "www.belaroprecision.com"} and (
+  lower(url_decode(raw.http.request.uri.path, "r")) in {"/wp-admin" "/wp-json" "/phpmyadmin" "/pma" "/adminer" "/cgi-bin" "/server-status" "/server-info"}
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/wp-admin/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/wp-json/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/phpmyadmin/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/pma/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/adminer/")
+  or starts_with(lower(url_decode(raw.http.request.uri.path, "r")), "/cgi-bin/")
+))
+```
+
+本项目后台为 `/_emdash/admin`。保留 `/wp-content/` 的历史静态媒体，但其中 PHP 路径仍由 S2 拦截。不要依赖 User-Agent 白名单，不阻断全部 `.json` 或含查询参数的请求，不将未知路由全部替换为 WAF Block；普通不存在页面继续返回 404，避免破坏 SEO、资源加载及未来新增页面。
+
+### 表达式与路径规范化
+
+在控制台逐条校验表达式，检查已有 URL Rewrite 和 Normalize incoming URLs 设置。路径规则不是应用权限校验的替代品，也不是覆盖所有编码及路径变体的完整证明。本文使用官方支持的 `lower()`、`url_decode(..., "r")` 与原始路径字段，未使用依赖正则套餐的 `matches` 运算符。
+
+官方依据：[Rules language 函数](https://developers.cloudflare.com/ruleset-engine/rules-language/functions/)、[原始路径字段](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/raw.http.request.uri.path/)、[URL normalization](https://developers.cloudflare.com/rules/normalization/settings/)。
 
 ## 4. 限流与基础安全设置
 
@@ -105,6 +188,8 @@
 - 公开页面缓存应由所选实现提供命中标记或日志。比较命中与未命中的 Worker CPU、D1 查询及失败率，不只看全站命中率。
 - 验证两个域名、中英文页面和影响内容的查询参数没有互相混用响应。
 - 验证后台登录、CLI、可视化编辑、预览及发布后内容更新。
+- 逐条核对安全规则的预期：PHP 大小写及编码路径、`/.env`、`/src/`、公开页面的 POST 应被 Block；首页 GET、静态资源 GET、EmDash 发现 GET、后台 API 的合法 PATCH/PUT 和评论 POST 不应因方法规则被拦截。后者仍应执行应用鉴权，不能用未授权写入验证功能。
+- 核对历史 `/wp-content/` 静态图仍可读取，`/blog/?q=php` 不因 PHP 路径规则被误封；附件名或 slug 包含 `.php` 等片段时按激进规则预期拒绝。
 - 在受控测试下验证 RFQ、评论限流及正常提交；真实 RFQ 可能保存询盘并发邮件，不作为无副作用的探测请求。
 - 未授权请求必须无法读取私有附件；用户 A 的会话和响应不得命中用户 B 的公共缓存。
 - 误拦截时从 Security Events 定位具体规则，停用本次新增的问题规则；缓存异常时先关闭新增缓存入口，再按所选实现清理缓存。
