@@ -221,6 +221,47 @@ test('RFQ EmDash 插件拒绝超过 8 MiB 的请求体', async () => {
   assert.equal(stored, undefined);
 });
 
+test('RFQ 配置 Turnstile 后必须提交匹配 action 与 hostname 的有效令牌', async () => {
+  const previousSecret = process.env.BELARO_TURNSTILE_SECRET_KEY;
+  const previousHostname = process.env.BELARO_TURNSTILE_HOSTNAME;
+  const previousFetch = globalThis.fetch;
+  process.env.BELARO_TURNSTILE_SECRET_KEY = 'test-secret';
+  process.env.BELARO_TURNSTILE_HOSTNAME = 'belaroprecision.com';
+  globalThis.fetch = async (_url, options) => {
+    const body = new URLSearchParams(options.body);
+    assert.equal(body.get('secret'), 'test-secret');
+    assert.equal(body.get('response'), 'valid-token');
+    return Response.json({
+      success: true,
+      action: 'rfq',
+      hostname: 'belaroprecision.com',
+    });
+  };
+  try {
+    const missing = await submit(validFields);
+    assert.equal(missing.result.status, 400);
+    assert.match(missing.result.body.value, /VERIFICATION_FAILED/);
+
+    const accepted = await submit({ ...validFields, turnstileToken: 'valid-token' });
+    assert.equal(accepted.result.status, 201);
+
+    globalThis.fetch = async () => Response.json({
+      success: true,
+      action: 'comment',
+      hostname: 'belaroprecision.com',
+    });
+    const wrongAction = await submit({ ...validFields, turnstileToken: 'valid-token' });
+    assert.equal(wrongAction.result.status, 400);
+    assert.match(wrongAction.result.body.value, /VERIFICATION_FAILED/);
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousSecret === undefined) delete process.env.BELARO_TURNSTILE_SECRET_KEY;
+    else process.env.BELARO_TURNSTILE_SECRET_KEY = previousSecret;
+    if (previousHostname === undefined) delete process.env.BELARO_TURNSTILE_HOSTNAME;
+    else process.env.BELARO_TURNSTILE_HOSTNAME = previousHostname;
+  }
+});
+
 test('RFQ EmDash 插件保存合法询盘并拒绝缺失必填和伪造选项', async () => {
   const accepted = await submit(validFields);
   assert.equal(accepted.result.status, 201);

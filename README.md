@@ -141,6 +141,8 @@ Git 忽略依赖、构建缓存、EmDash 自动生成的 `.emdash/` 与 `emdash-
 2026 年 11 月 11 日遮罩验证：`npm run build` 通过，生成 14 页；`node --test tests/site-navigation.test.mjs tests/site-typography.test.mjs` 两项通过，覆盖 320–1440px 的八种宽度、滚动后展开时页头及菜单的位置、遮罩点击、Escape、背景滚动与交互恢复、菜单独立滚动、同页锚点和桌面断点切换。补充首屏菜单位置断言后单独重跑导航测试通过；390px 首屏及滚动后遮罩截图已复核。全站最小字号仍为 16px，无横向溢出。构建和浏览器测试在沙箱外执行，测试阻断外部网络；未进行真实手机设备验收或生产部署，未执行项目尚未配置的独立类型检查与 ESLint。
 
 2026 年 11 月 10 日验证：`npm run build` 通过，生成 14 个页面；`node --test tests/site-navigation.test.mjs` 通过，覆盖 320、390、700、701、1024、1100、1101、1440px，以及按钮键盘操作、视窗高度变化、平滑滚动、减少动态效果、菜单滚动、锚点、侧栏与无 JavaScript 行为。首页和 Machined Parts 两项既有浏览器测试通过，390px 与 1440px 滚动截图已复核。构建与首次测试受沙箱 `spawn EPERM` 阻止，获准在沙箱外重试；测试阻断外部网络，未部署。项目没有独立类型检查与 ESLint 脚本，本次未执行这两项。
+首页 SEO 标题由路由模板单独维护，不使用 EmDash 页面条目的编辑器标签；英文标题为 `CNC Machining for OEM Parts | Belaro Precision`，中文标题按页面语言本地化。EmDash 首页标题字段仅作为内容管理标签，避免泛化的 “Home” 覆盖搜索结果标题。首页由轮播首屏提供唯一 H1，后续业务主题以顺序明确的 H2/H3 组织；首页描述、Canonical、hreflang 和 Open Graph 仍由公共布局输出。调整标题或内容主题时，应保持 title、H1、描述和实际页面服务一致。
+
 首页采购区域下方展示两项对外优势：完整的图纸询价以 24 小时内报价回复为目标，并支持无最低起订量（No MOQ）。这些内容是报价与订单沟通承诺，具体回复仍取决于资料完整度与项目评审。
 
 首页四步 RFQ 流程为“提交图纸、技术评审与报价、确认生产、检验交付”，使用橙色顶部边框和白色卡片，卡片间以箭头连接。宽度大于 900px 时横向排列、箭头向右；900px 及以下纵向排列、箭头向下。流程使用有序列表，装饰箭头对辅助技术隐藏，无需 JavaScript。
@@ -158,6 +160,8 @@ About 页面区分自有 CNC 加工能力和通过东莞、深圳供应商协调
 已实现页面 Title、Meta Description、Canonical、英文 `lang` 和图片 Alt。全站页脚提供隐私、Cookie 与使用条款入口。Cloudflare 的 `npm run build:cloudflare:public` 在公开快照全部校验后，根据同一批 HTML 的 canonical 与索引指令生成 `dist/client/sitemap.xml`，由 Static Assets 直接提供；排除 noindex、非规范别名及私有路由，URL 去重、排序并按 XML 转义，不伪造 lastmod。`public/_headers` 为该文件设置 XML 类型和 `public, max-age=0, must-revalidate`，支持 ETag 条件请求；地图生成失败会阻止部署。仅运行 `npm run build:cloudflare` 不生成这份地图，Node 开发及 standalone 仍保留 EmDash 运行时 sitemap。发布、撤稿或修改 canonical/noindex 后，须重新构建部署以同步公开页面和地图。详见 [静态站点地图](docs/PUBLIC-SNAPSHOTS.md#静态站点地图)。
 
 `/robots.txt` 允许公开页面抓取并列出 sitemap，明确允许 OAI-SearchBot、Claude-SearchBot 和 PerplexityBot。通配规则和上述搜索爬虫规则均声明 `search=yes, ai-input=yes, ai-train=yes`，允许搜索、AI 回答及模型训练使用内容；默认通配抓取规则允许其他爬虫。Content Signals 是使用偏好声明，仍需核实线上 Cloudflare 配置是否覆盖该声明。已实现行业化自定义 404 页面；当前未实现 Open Graph、Twitter Card、结构化数据、分析统计、广告转化、自动报价、订单管理或站内登录。
+
+2026 年 12 月 17 日依据正式 sitemap 对 58 个页面进行 SEO 页面结构审计，修复博客文章重复 H1、空文章描述、分类归档泛化标题/主标题及错误 hreflang，并补齐部分中文业务页 SEO 标题映射。修复源码不等于生产已更新；Cloudflare 公开页面须重新生成快照并部署。审计证据、范围与未测项目见 [Sitemap SEO 审计](docs/SEO-AUDIT.md)。
 
 Agent 可发现性上线验收：发布后通过正式域名检查 `/robots.txt`、`/sitemap.xml`、首页 Link 响应头和 `Accept: text/markdown` 内容协商；若 Cloudflare 的 robots 管理或缓存覆盖源站，需要在控制台检查现有规则并清除相关 URL 缓存。本仓库已在 Astro 构建阶段生成 Markdown，并由生产 Nginx 按 `Accept` 返回，无需 Cloudflare Markdown for Agents；实现和验证方式见 [docs/AGENT-MARKDOWN.md](docs/AGENT-MARKDOWN.md)。DNS-AID 需真实 Agent 服务及 DNS/DNSSEC 配置；OAuth、API catalog、MCP、WebMCP 等仅在实际提供对应服务时发布，不以虚构元数据刷分。检测分数取决于第三方规则和线上配置，不能保证达到特定分数。
 
@@ -338,8 +342,8 @@ Google 服务使用 `@moorage/plugin-analytics` 0.4.4 与本地 `belaro-google-s
 | `EMDASH_ENCRYPTION_KEY` | 加密邮件等插件凭据，必须安全备份 |
 | `BELARO_RFQ_NOTIFICATION_TO` | RFQ 通知收件地址，留空不发送 |
 | `RFQ_PRIVATE_UPLOAD_DIR` | 私有图纸目录，默认 `data/private-rfq/` |
-| `PUBLIC_TURNSTILE_SITE_KEY` | 可选的公开 Turnstile Site Key |
-| `BELARO_TURNSTILE_SECRET_KEY`、`BELARO_TURNSTILE_HOSTNAME` | RFQ 服务端验证，配置 Secret 时需配对 hostname |
+| `PUBLIC_TURNSTILE_SITE_KEY` | RFQ 与评论使用的公开 Turnstile Site Key；RFQ 启用时需与服务端配置成套设置 |
+| `BELARO_TURNSTILE_SECRET_KEY`、`BELARO_TURNSTILE_HOSTNAME` | RFQ 服务端验证；正式环境需配置 Secret 和准确 hostname，并与公开 Site Key 配套 |
 | `EMDASH_TURNSTILE_SECRET_KEY` | 评论服务端 Turnstile 验证 |
 | `PUBLIC_GTM_ID` | 已停用；GTM 容器标识改在 EmDash 的 Analytics & Cookies 配置 |
 | `PUBLIC_LIVECHAT_ENABLED`、`PUBLIC_LIVECHAT_SCRIPT_URL`、`PUBLIC_LIVECHAT_CHANNEL_ID` | 客服加载与频道配置 |

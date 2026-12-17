@@ -4,7 +4,7 @@ import { blogCopy, blogIndexPath, htmlLanguage, normalizeBlogSlug } from '../lib
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import { articlePath, categoryPath, plainText } from '../lib/blog-utils.mjs';
+import { articlePath, blogExcerpt, categoryPath, plainText } from '../lib/blog-utils.mjs';
 import '../styles/blog-heading.css';
 import { Image as EmDashImage } from 'emdash/ui';
 import { Image } from 'astro:assets';
@@ -13,6 +13,12 @@ import machinedBlockImage from '../assets/images/machined-parts/machined-block-m
 const { posts, categories, category, locale = 'en-us', alternates = [] } = Astro.props;
 const copy = blogCopy[locale];
 const displayedPosts = category ? posts.filter(post => (post.categories?.nodes || []).some(item => item.slug === category.slug)) : posts;
+const pageTitle = category
+  ? `${category.name} | ${copy.blog} | Belaro Precision`
+  : `${copy.blog} | Belaro Precision`;
+const pageDescription = category
+  ? `${category.name}${locale === 'zh-cn' ? '：' : ':'} ${copy.description}`
+  : copy.description;
 const imageUrl = post => {
   try {
     const source = post.featuredImage?.node?.sourceUrl;
@@ -23,7 +29,7 @@ const imageUrl = post => {
 };
 ---
 
-<BaseLayout lang={htmlLanguage(locale)} alternates={alternates} noindex={!posts.length} title={category ? `${category.name} | ${copy.blog} | Belaro Precision` : `${copy.blog} | Belaro Precision`} description={category ? `${category.name} — ${copy.description}` : copy.description}>
+<BaseLayout lang={htmlLanguage(locale)} alternates={alternates} noindex={!posts.length} title={pageTitle} description={pageDescription}>
   <Header alternates={alternates} />
   <main class="blog-page" data-blog-root>
     <section class="blog-heading" aria-labelledby="blog-title">
@@ -62,7 +68,7 @@ const imageUrl = post => {
               <p class="blog-card-category">{(post.categories?.nodes || []).map(category => category.name).join(' · ')}</p>
               <h2>{validSlug ? <a href={articlePath(post.slug, locale)}>{title}</a> : title}</h2>
               {validDate && <time class="blog-card-date" datetime={post.date}>{new Intl.DateTimeFormat(htmlLanguage(locale), { dateStyle: 'medium' }).format(new Date(post.date))}</time>}
-              <p class="blog-card-excerpt">{plainText(post.excerpt)}</p>
+              <p class="blog-card-excerpt">{blogExcerpt(post.excerpt, post.content, title)}</p>
               {validSlug && <a class="blog-card-read" href={articlePath(post.slug, locale)} aria-label={`${copy.read}: ${title}`}>{copy.read}<span aria-hidden="true">↗</span></a>}
             </div>
           </article>;

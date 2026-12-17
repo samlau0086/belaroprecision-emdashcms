@@ -31,6 +31,9 @@ test('EmDash 文章的媒体、语言切换及原生编辑在桌面和手机可�
         assert.equal(response.status(), 200);
         assert.equal(await page.locator('[data-article-title]').textContent(), post.data.title);
         assert.ok((await page.locator('[data-article-content]').textContent()).length > 500);
+        assert.equal(await page.locator('main h1').count(), 1, `${post.slug} 应只有文章主标题一个 H1`);
+        assert.ok((await page.locator('meta[name="description"]').getAttribute('content'))?.trim().length,
+          `${post.slug} 应提供非空的文章描述`);
         const group = post.translationOf ?? post.id;
         const translations = seed.content.posts.filter(item => (item.translationOf ?? item.id) === group);
         for (const translated of translations) {

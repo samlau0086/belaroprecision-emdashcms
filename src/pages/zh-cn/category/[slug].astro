@@ -3,10 +3,10 @@ import BlogListing from '../../../components/BlogListing.astro';
 import { blogPageProps } from '../../../lib/blog-routes';
 import { blogCategories } from '../../../lib/blog-utils.mjs';
 export const prerender = false;
-const { posts, alternates } = await blogPageProps('zh-cn');
+const { posts } = await blogPageProps('zh-cn');
 const category = blogCategories(posts).find(item => item.slug === Astro.params.slug);
 if (!category) return Astro.redirect('/zh-cn/404/');
 const filteredPosts = posts.filter(post => post.categories.nodes.some(item => item.slug === category.slug));
 ---
-<BlogListing posts={filteredPosts} categories={blogCategories(posts)} locale="zh-cn" alternates={alternates} />
+<BlogListing posts={filteredPosts} categories={blogCategories(posts)} category={category} locale="zh-cn" />
 

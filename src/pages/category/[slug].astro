@@ -3,9 +3,9 @@ import BlogListing from '../../components/BlogListing.astro';
 import { blogPageProps } from '../../lib/blog-routes';
 import { blogCategories } from '../../lib/blog-utils.mjs';
 export const prerender = false;
-const { posts, alternates } = await blogPageProps('en-us');
+const { posts } = await blogPageProps('en-us');
 const category = blogCategories(posts).find(item => item.slug === Astro.params.slug);
 if (!category) return Astro.redirect('/404');
 const filteredPosts = posts.filter(post => post.categories.nodes.some(item => item.slug === category.slug));
 ---
-<BlogListing posts={filteredPosts} categories={blogCategories(posts)} locale="en-us" alternates={alternates} />
+<BlogListing posts={filteredPosts} categories={blogCategories(posts)} category={category} locale="en-us" />

@@ -229,7 +229,10 @@ const validDefaultProcess = formOptions.process.some(option => option.value === 
     script.defer = true;
     script.addEventListener('load', () => {
       const api = window.turnstile;
-      if (!api || !turnstileWidget) return;
+      if (!api || !turnstileWidget) {
+        if (status) status.textContent = copy.unavailable;
+        return;
+      }
       api.render(turnstileWidget, {
         sitekey: turnstileSiteKey,
         action: 'rfq',
@@ -242,6 +245,14 @@ const validDefaultProcess = formOptions.process.some(option => option.value === 
         'expired-callback': () => { turnstileToken = ''; if (submitButton) submitButton.disabled = true; },
         'error-callback': () => { turnstileToken = ''; if (submitButton) submitButton.disabled = true; },
       });
+    });
+    script.addEventListener('error', () => {
+      turnstileToken = '';
+      if (submitButton) submitButton.disabled = true;
+      if (status) {
+        status.textContent = copy.unavailable;
+        status.dataset.state = 'error';
+      }
     });
     document.head.append(script);
   }

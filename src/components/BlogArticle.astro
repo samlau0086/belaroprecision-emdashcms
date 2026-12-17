@@ -7,18 +7,21 @@ import Footer from './Footer.astro';
 import BlogTableOfContents from './BlogTableOfContents.astro';
 import { PortableText, Image } from 'emdash/ui';
 import BlogComments from './BlogComments.astro';
-import { articleBreadcrumbCategory, articlePath, categoryPath, plainText } from '../lib/blog-utils.mjs';
+import { articleBreadcrumbCategory, articlePath, blogArticleExcerpt, categoryPath, demoteArticleHeadings, plainText } from '../lib/blog-utils.mjs';
 import '../styles/blog-heading.css';
 
 const { post, locale = 'en-us', alternates = [] } = Astro.props;
 const copy = blogCopy[locale];
 const title = post ? plainText(post.title) : copy.article;
 const image = post?.data.featured_image;
-const blocks = post?.content;
+const blocks = demoteArticleHeadings(post?.content);
+const description = post
+  ? blogArticleExcerpt(post.excerpt, blocks, title, `${title}. ${copy.description}`)
+  : copy.description;
 const breadcrumbCategory = articleBreadcrumbCategory(post?.categories?.nodes);
 ---
 
-<BaseLayout lang={htmlLanguage(locale)} alternates={alternates} title={`${title} | Belaro Precision`} canonical={post ? new URL(articlePath(post.slug, locale), Astro.site).href : undefined} description={post ? plainText(post.excerpt).slice(0, 160) : copy.description}>
+<BaseLayout lang={htmlLanguage(locale)} alternates={alternates} title={`${title} | Belaro Precision`} canonical={post ? new URL(articlePath(post.slug, locale), Astro.site).href : undefined} description={description}>
   <Header alternates={alternates} />
   <main class="article-page" data-locale={locale}>
     <div class="article-shell">

@@ -132,7 +132,7 @@ npx emdash seed seed/rfq.json --database ./data/emdash.db --uploads-dir ./data/u
 
 Resend 回归测试运行 `node --test tests/resend-email.test.mjs`，使用模拟 HTTP，不发送真实邮件。若需验证本机开发后台的提供商注册及设置字段，在 PowerShell 中先设置 `$env:RESEND_TEST_URL='http://127.0.0.1:4321'` 再运行同一命令；该检查仅允许本机地址，使用开发认证读取配置结构，不修改邮件设置。生产构建和本机注册验证均已通过，真实邮件投递仍需配置凭据后人工测试。
 
-启用 Turnstile 时，公开 `PUBLIC_TURNSTILE_SITE_KEY` 与服务端 `BELARO_TURNSTILE_SECRET_KEY` 应同时配置，`BELARO_TURNSTILE_HOSTNAME` 必须为实际站点 hostname（不含协议和路径）。服务端验证 token 的成功状态、`action=rfq` 和 hostname；Secret 留空时不校验。生产反向代理的请求体限制不得低于 8 MiB。数据库与私有附件目录需要一起持久化和备份。
+RFQ 正式环境应启用 Turnstile：构建时配置公开 `PUBLIC_TURNSTILE_SITE_KEY`，运行环境同时配置服务端 `BELARO_TURNSTILE_SECRET_KEY` 和准确的 `BELARO_TURNSTILE_HOSTNAME`（仅 hostname，不含协议和路径）。服务端验证 token 的成功状态、`action=rfq` 和 hostname；Secret 留空时服务端不校验，因此不能视为已启用人机验证。Site Key 缺失时前端不会展示验证控件，三项配置必须成套设置；修改 Site Key 后需重新构建部署。生产反向代理的请求体限制不得低于 8 MiB。数据库与私有附件目录需要一起持久化和备份。
 
 单元测试使用 `node --test tests/rfq-emdash.test.mjs tests/rfq-contact-storage.test.mjs`；对本机隔离开发服务执行 HTTP 边界及私有接口回归时，设置 `RFQ_TEST_URL=http://127.0.0.1:<端口>` 后运行 `node --test tests/rfq-http-boundary.test.mjs`。集成测试只接受 loopback 地址，检查 8 MiB、超限、chunked 请求、方法限制及未授权询盘列表，不创建有效询盘。
 

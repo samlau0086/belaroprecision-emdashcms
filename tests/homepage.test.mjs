@@ -26,6 +26,12 @@ test('首页九个模块：内容顺序、能力边界、链接、FAQ 与响应�
     await page.route('**/*', route => route.request().url().startsWith(baseUrl) ? route.continue() : route.abort());
     await page.goto(baseUrl);
 
+    assert.equal(await page.title(), 'CNC Machining for OEM Parts | Belaro Precision');
+    assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),
+      'Drawing-based CNC milling and turning for industrial OEM parts, low-volume production and repeat orders.');
+    assert.equal(await page.locator('h1').count(), 1);
+    assert.match(await page.locator('h1').innerText(), /CNC|machining/i);
+    assert.equal(await page.locator('h2').count() > 0, true);
     assert.deepEqual(await page.locator('main > [data-home-module]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-home-module'))), [
       'hero',
       'procurement-fit',
@@ -37,7 +43,6 @@ test('首页九个模块：内容顺序、能力边界、链接、FAQ 与响应�
       'production-flow',
       'faq-rfq',
     ]);
-    assert.equal(await page.locator('h1').count(), 1);
     assert.deepEqual(await page.locator('.hero-proof strong').allTextContents(), [
       'Fast Response & Lead Times',
       'Broad Material Capabilities',

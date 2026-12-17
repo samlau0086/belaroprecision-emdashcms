@@ -17,10 +17,13 @@ const { entry: homePage } = Astro.url.pathname.startsWith('/zh-cn/')
   ? { entry: undefined }
   : await getEmDashEntry('pages', 'home', { locale: 'en' });
 const machinedParts = localizeMachinedParts(t);
+const homeTitle = Astro.url.pathname.startsWith('/zh-cn/')
+  ? '面向 OEM 零件的 CNC 加工 | Belaro Precision'
+  : 'CNC Machining for OEM Parts | Belaro Precision';
 
 const representativeParts = [machinedParts[0], machinedParts[1], machinedParts[2], machinedParts[3]];
 ---
-<BaseLayout title={homePage?.data.title ?? t('content.page.base_layout.title_1')} description={homePage?.data.description ?? t('content.page.base_layout.description_1')}>
+<BaseLayout title={homeTitle} description={homePage?.data.description ?? t('content.page.base_layout.description_1')}>
   <Header />
   <main>
     <HeroSlider homePage={homePage} />
