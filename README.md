@@ -15,6 +15,8 @@ Astro i18n 已声明 `en` 和 `zh-cn`，使 EmDash 后台能管理两种文章�
 
 后台开发模式同时预构建管理主入口，并排除 `node_modules` 的 React 热更新转换，避免大型依赖重复转换。每个工作区只启动一个开发服务，等待终端显示 `ready` 后访问 `http://localhost:4321/_emdash/admin`；端口占用时直接报错。加载停滞排查及只读浏览器回归命令见 [后台加载排查](docs/EMDASH-MIGRATION.md#后台停留在-loading-emdash)。
 
+Blog 中英文列表及分类归档的条目图片使用对应文章的 EmDash `featured_image` 封面字段；没有可用封面地址时，统一显示 `src/assets/images/blog/no-image-placeholder.webp`，源图为用户提供的根目录 `NoImagePlaceHolder.webp`。占位图通过 Astro Image 生成响应式资源，不再使用零件图片代替文章封面。
+
 ### Blog 评论与回复（2026-12-14）
 
 文章页已接入 EmDash 多层回复，回复本身可以继续回复，支持选择回复对象和取消回复。赞同与反对互斥，支持撤回、方向切换和刷新恢复；匿名投票按浏览器 Cookie 识别，每 10 分钟限制 60 次请求。评论继续使用 EmDash 原生审核、反垃圾及提交限流，列表分页加载，手机端限制视觉缩进。详情、接口、可选 CAPTCHA 和验证命令见 [Blog 评论维护](docs/BLOG-COMMENTS.md)。
